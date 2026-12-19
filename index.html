@@ -113,6 +113,26 @@
 
     footer{margin-top:46px;padding:28px 0 42px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--subtle)}
 
+    /* Warm-Style Custom Circle Cursor & Middle-Click Autoscroll Disc */
+    .cursor{position:fixed;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--accent);opacity:0;pointer-events:none;z-index:9999;will-change:transform;transform:translate(-100px,-100px);transition:opacity 0.24s ease,width 0.28s cubic-bezier(0.22,1,0.36,1),height 0.28s cubic-bezier(0.22,1,0.36,1),background-color 0.22s ease,box-shadow 0.22s ease;display:flex;align-items:center;justify-content:center}
+    html.cursor-on .cursor{opacity:0.72}
+    .cursor.is-over{width:64px;height:64px;opacity:0.96;background:var(--ink);box-shadow:0 10px 28px rgba(28,27,25,0.28),0 0 0 1.5px rgba(216,180,114,0.65)}
+    .cursor.is-over.is-dark-target{background:var(--gold);box-shadow:0 10px 28px rgba(0,0,0,0.42),0 0 0 1.5px rgba(255,255,255,0.35)}
+    .cursor.is-over.is-dark-target .cursor__label{color:var(--dark)}
+    .cursor.is-text{width:2px;height:24px;border-radius:0;opacity:0.85}
+    .cursor__label{color:#FFFFFF;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;opacity:0;transition:opacity 0.16s ease;white-space:nowrap;user-select:none}
+    .cursor.is-over.has-label .cursor__label{opacity:1}
+    .cursor.is-text .cursor__label{opacity:0}
+
+    .autoscroll-disc{position:fixed;top:0;left:0;width:44px;height:44px;border-radius:50%;background:rgba(28,27,25,0.94);border:1.5px solid var(--gold);box-shadow:0 8px 24px rgba(28,27,25,0.38),0 0 0 4px rgba(142,111,71,0.16);pointer-events:none;z-index:10005;opacity:0;transform:translate(-100px,-100px) translate(-50%,-50%) scale(0.6);transition:opacity 0.15s ease,transform 0.18s cubic-bezier(0.22,1,0.36,1);display:flex;align-items:center;justify-content:center}
+    .autoscroll-disc.is-active{opacity:1}
+    .autoscroll-disc svg{width:24px;height:24px;overflow:visible}
+    .autoscroll-disc__up,.autoscroll-disc__dn{fill:none;stroke:#F6F3EC;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0.45;transition:opacity 0.15s ease,transform 0.15s ease,stroke 0.15s ease}
+    .autoscroll-disc.is-up .autoscroll-disc__up{opacity:1;stroke:var(--gold);transform:translateY(-1.5px)}
+    .autoscroll-disc.is-dn .autoscroll-disc__dn{opacity:1;stroke:var(--gold);transform:translateY(1.5px)}
+    .autoscroll-disc__dot{fill:var(--gold)}
+    @media(pointer:coarse),(prefers-reduced-motion:reduce){.cursor,.autoscroll-disc{display:none!important}}
+
     @media(max-width:960px){
       .hero-grid{grid-template-columns:1fr}
       .standards-frame{grid-template-columns:1fr}
@@ -137,9 +157,10 @@
   </style>
 </head>
 <body>
+  <div class="cursor" aria-hidden="true"><span class="cursor__label" data-cursor-label></span></div>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" data-cursor="Home">
         <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
           <rect x="2" y="2" width="24" height="24" rx="6" fill="none" stroke="#8E6F47" stroke-width="1.5"/>
           <path d="M8 20 V8 H13 M20 8 V20 H15 M8 14 H20" fill="none" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round"/>
@@ -151,9 +172,9 @@
         </div>
       </a>
       <nav class="nav-links" aria-label="Portfolio navigation">
-        <a class="txt" href="#work">Live Work</a>
-        <a class="txt" href="#standards">How We Work</a>
-        <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Upwork Profile &rarr;</a>
+        <a class="txt" href="#work" data-cursor="Work">Live Work</a>
+        <a class="txt" href="#standards" data-cursor="Rules">How We Work</a>
+        <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" data-cursor="Upwork">Upwork Profile &rarr;</a>
       </nav>
     </div>
   </header>
@@ -171,8 +192,8 @@
             <span class="badge">Fixed-Price Milestones</span>
           </div>
           <div class="hero-actions">
-            <a class="cta-pill" href="#work">Explore 7 live builds &darr;</a>
-            <a class="ghost-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hire us on Upwork &rarr;</a>
+            <a class="cta-pill" href="#work" data-cursor="Explore">Explore 7 live builds &darr;</a>
+            <a class="ghost-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" data-cursor="Upwork">Hire us on Upwork &rarr;</a>
           </div>
         </div>
 
@@ -189,10 +210,10 @@
           </div>
           <div class="tel-jump-label">QUICK LAUNCH LIVE DEMOS</div>
           <div class="tel-jumps">
-            <a class="tel-jump" href="pulseboard/index.html"><span>Pulseboard</span><span>&rarr;</span></a>
-            <a class="tel-jump" href="aura-medspa/index.html"><span>Aura MedSpa</span><span>&rarr;</span></a>
-            <a class="tel-jump" href="nodeframe/index.html"><span>Nodeframe</span><span>&rarr;</span></a>
-            <a class="tel-jump" href="crestline-dental/index.html"><span>Crestline 75p</span><span>&rarr;</span></a>
+            <a class="tel-jump" href="pulseboard/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Pulseboard</span><span>&rarr;</span></a>
+            <a class="tel-jump" href="aura-medspa/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Aura MedSpa</span><span>&rarr;</span></a>
+            <a class="tel-jump" href="nodeframe/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Nodeframe</span><span>&rarr;</span></a>
+            <a class="tel-jump" href="crestline-dental/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Crestline 75p</span><span>&rarr;</span></a>
           </div>
         </aside>
       </div>
@@ -206,10 +227,10 @@
           <h2 class="sec-title" style="margin-bottom:0;">Open &amp; inspect <em>every build.</em></h2>
         </div>
         <div class="filter-group" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (7)</button>
-          <button class="filter-btn" type="button" data-filter="webapp" aria-pressed="false">Web Apps (2)</button>
-          <button class="filter-btn" type="button" data-filter="multipage" aria-pressed="false">Brand &amp; Redesigns (4)</button>
-          <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python &amp; QA (1)</button>
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-cursor="Filter">All (7)</button>
+          <button class="filter-btn" type="button" data-filter="webapp" aria-pressed="false" data-cursor="Filter">Web Apps (2)</button>
+          <button class="filter-btn" type="button" data-filter="multipage" aria-pressed="false" data-cursor="Filter">Brand &amp; Redesigns (4)</button>
+          <button class="filter-btn" type="button" data-filter="python" aria-pressed="false" data-cursor="Filter">Python &amp; QA (1)</button>
         </div>
       </div>
 
@@ -247,7 +268,7 @@
           <div class="proj-body">
             <div class="proj-meta"><span>CASE 02 &middot; MULTI-LOCATION REDESIGN</span><span>75 PAGES &middot; 44-RULE 301 MAP</span></div>
             <h3>Crestline Dental Group: Dual-Hub Site Architecture</h3>
-            <p>Fictional two-location dental group comparing Editorial Style A and Warm Style B: 36 pages each, pure inline SVG architectural plates, interactive dual-office map explorer, 11 before/after sliders per style, and a 44-rule 301 redirect map.</p>
+            <p>Fictional two-location dental group comparing Editorial Style A and Warm Style B: 36 pages each, static architectural inline SVG clinician plates, 10 individual anatomical before/after smile sliders per style, live Google Map embed, and a 44-rule 301 redirect map.</p>
             <div class="chips">
               <span class="chip">75 HTML Pages</span><span class="chip">Inline SVG Art</span><span class="chip">301 Redirects</span><span class="chip">Reference Concept</span>
             </div>
@@ -483,6 +504,182 @@
         });
       });
     });
+
+    /* Warm-Style Custom Circle Cursor + Middle-Click Autoscroll Disc */
+    (function initHubCursor() {
+      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!finePointer || prefersReduced) return;
+
+      const cursor = document.querySelector('.cursor');
+      const label = cursor ? cursor.querySelector('[data-cursor-label]') : null;
+      if (!cursor) return;
+
+      const root = document.documentElement;
+      const hide = document.createElement('style');
+      hide.textContent = 'html, html *{cursor:none!important} ::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-thumb{cursor:none!important} html.autoscroll-on .cursor{opacity:0!important;visibility:hidden!important}';
+      document.head.appendChild(hide);
+
+      const disc = document.createElement('div');
+      disc.className = 'autoscroll-disc';
+      disc.setAttribute('aria-hidden', 'true');
+      disc.innerHTML = '<svg viewBox="0 0 24 24"><path class="autoscroll-disc__up" d="M8 7l4-4 4 4"/><circle class="autoscroll-disc__dot" cx="12" cy="12" r="2.2"/><path class="autoscroll-disc__dn" d="M8 17l4 4 4-4"/></svg>';
+      document.body.appendChild(disc);
+
+      const lerp = (a, b, t) => a + (b - a) * t;
+      let autoScrollActive = false, autoOriginX = 0, autoOriginY = 0, autoCurX = 0, autoCurY = 0, autoDownTime = 0, autoRaf = null;
+      let live = false, off = false;
+      const m = { x: -100, y: -100 }, d = { x: -100, y: -100 };
+      let raf = null;
+
+      const show = (state) => {
+        const want = (off || autoScrollActive) ? false : state;
+        if (want === live) return;
+        live = want;
+        root.classList.toggle('cursor-on', want);
+      };
+
+      let edgeX = root.clientWidth, edgeY = root.clientHeight;
+      const measure = () => { edgeX = root.clientWidth; edgeY = root.clientHeight; };
+      window.addEventListener('resize', measure, { passive: true });
+      const inGutter = (x, y) => {
+        const hasVert = root.scrollHeight > window.innerHeight;
+        return (window.innerWidth > edgeX && x >= edgeX - 4) || (hasVert && x >= window.innerWidth - 15) || (window.innerHeight > edgeY && y >= edgeY - 4);
+      };
+
+      const tick = () => {
+        measure();
+        d.x = lerp(d.x, m.x, 0.85);
+        d.y = lerp(d.y, m.y, 0.85);
+        cursor.style.transform = `translate(${d.x.toFixed(2)}px, ${d.y.toFixed(2)}px) translate(-50%,-50%)`;
+        const settled = Math.abs(m.x - d.x) < 0.1 && Math.abs(m.y - d.y) < 0.1;
+        raf = settled ? null : requestAnimationFrame(tick);
+      };
+
+      const stopAutoScroll = (e) => {
+        if (!autoScrollActive) return;
+        autoScrollActive = false;
+        root.classList.remove('autoscroll-on');
+        root.style.scrollBehavior = '';
+        disc.classList.remove('is-active', 'is-up', 'is-dn');
+        disc.style.transform = `translate(${autoCurX.toFixed(1)}px, ${autoCurY.toFixed(1)}px) translate(-50%,-50%) scale(0.6)`;
+        if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = null; }
+        const fx = (e && typeof e.clientX === 'number') ? e.clientX : autoCurX;
+        const fy = (e && typeof e.clientY === 'number') ? e.clientY : autoCurY;
+        m.x = d.x = fx; m.y = d.y = fy;
+        cursor.style.transform = `translate(${fx.toFixed(2)}px, ${fy.toFixed(2)}px) translate(-50%,-50%)`;
+        show(true);
+        if (!raf) raf = requestAnimationFrame(tick);
+      };
+
+      const tickAutoScroll = () => {
+        if (!autoScrollActive) return;
+        const dy = autoCurY - autoOriginY;
+        const absDy = Math.abs(dy);
+        if (absDy > 8) {
+          const sign = dy > 0 ? 1 : -1;
+          const speed = Math.min(48, Math.pow((absDy - 8) / 8.5, 1.35));
+          window.scrollBy({ top: sign * speed, left: 0, behavior: 'instant' });
+          disc.classList.toggle('is-dn', sign > 0);
+          disc.classList.toggle('is-up', sign < 0);
+        } else {
+          disc.classList.remove('is-up', 'is-dn');
+        }
+        autoRaf = requestAnimationFrame(tickAutoScroll);
+      };
+
+      window.addEventListener('mousedown', (e) => {
+        if (e.button === 1) {
+          e.preventDefault();
+          if (autoScrollActive) { stopAutoScroll(e); }
+          else {
+            autoScrollActive = true;
+            autoOriginX = autoCurX = m.x = d.x = e.clientX;
+            autoOriginY = autoCurY = m.y = d.y = e.clientY;
+            autoDownTime = performance.now();
+            root.classList.add('autoscroll-on');
+            root.style.scrollBehavior = 'auto';
+            show(false);
+            disc.style.transform = `translate(${autoCurX.toFixed(1)}px, ${autoCurY.toFixed(1)}px) translate(-50%,-50%) scale(1)`;
+            disc.classList.add('is-active');
+            disc.classList.remove('is-up', 'is-dn');
+            if (!autoRaf) autoRaf = requestAnimationFrame(tickAutoScroll);
+          }
+        } else if (autoScrollActive) {
+          e.preventDefault();
+          stopAutoScroll(e);
+        }
+      }, { passive: false });
+
+      window.addEventListener('mouseup', (e) => {
+        if (e.button === 1 && autoScrollActive) {
+          if (performance.now() - autoDownTime > 240 && Math.hypot(e.clientX - autoOriginX, e.clientY - autoOriginY) > 18) stopAutoScroll(e);
+        }
+      }, { passive: true });
+      window.addEventListener('auxclick', (e) => { if (e.button === 1) e.preventDefault(); }, { passive: false });
+      window.addEventListener('wheel', () => { if (autoScrollActive) stopAutoScroll(); }, { passive: true });
+      window.addEventListener('keydown', (e) => { if (autoScrollActive && (e.key === 'Escape' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) stopAutoScroll(); });
+
+      const CLICKY = 'a, button, [data-cursor]';
+      const TEXTY = 'input:not([type="hidden"]), textarea';
+      const setState = (el) => {
+        const texty = el && el.closest ? el.closest(TEXTY) : null;
+        const clicky = !texty && el && el.closest ? el.closest(CLICKY) : null;
+        const darkZone = el && el.closest ? !!el.closest('.telemetry-card, .proj-visual') : false;
+        cursor.classList.toggle('is-text', !!texty);
+        cursor.classList.toggle('is-over', !!clicky);
+        cursor.classList.toggle('is-active', !!clicky);
+        cursor.classList.toggle('is-dark-target', darkZone || (clicky && clicky.hasAttribute('data-cursor-dark')));
+        let txt = '';
+        if (clicky) {
+          if (clicky.hasAttribute('data-cursor')) {
+            txt = clicky.getAttribute('data-cursor');
+          } else if (clicky.matches('[data-upwork-profile-link]')) {
+            txt = 'Upwork';
+          } else if (clicky.matches('.proj-visual')) {
+            txt = 'Open';
+          } else if (clicky.matches('.proj-link')) {
+            const href = clicky.getAttribute('href') || '';
+            if (href.includes('rejuvenation')) txt = 'Menu';
+            else if (href.includes('treatments')) txt = 'Calc';
+            else if (href.includes('audit')) txt = 'Audit';
+            else if (href.includes('directions')) txt = 'Themes';
+            else txt = 'Launch';
+          } else {
+            txt = 'Open';
+          }
+        }
+        cursor.classList.toggle('has-label', !!txt);
+        if (label) label.textContent = txt;
+      };
+
+      const resetCursorState = () => { setState(null); show(false); };
+
+      window.addEventListener('mousemove', (e) => {
+        if (autoScrollActive) {
+          autoCurX = m.x = d.x = e.clientX;
+          autoCurY = m.y = d.y = e.clientY;
+          disc.style.transform = `translate(${autoCurX.toFixed(1)}px, ${autoCurY.toFixed(1)}px) translate(-50%,-50%) scale(1)`;
+          return;
+        }
+        if (off) return;
+        if (inGutter(e.clientX, e.clientY)) { show(false); return; }
+        m.x = e.clientX; m.y = e.clientY;
+        show(true);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+
+      document.addEventListener('mouseover', (e) => {
+        if (inGutter(e.clientX, e.clientY)) { show(false); return; }
+        setState(e.target);
+        show(true);
+      }, { passive: true });
+      document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) resetCursorState(); });
+      document.addEventListener('mouseleave', resetCursorState);
+      document.addEventListener('pointerleave', resetCursorState);
+      window.addEventListener('blur', resetCursorState);
+      window.addEventListener('touchstart', () => { off = true; resetCursorState(); hide.remove(); }, { once: true, passive: true });
+    })();
   </script>
 </body>
 </html>

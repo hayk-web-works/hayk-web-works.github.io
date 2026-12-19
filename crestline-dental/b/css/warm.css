@@ -413,3 +413,64 @@ html.hs-modal-open .crestline-ref-pill {
   font-weight: 700;
   margin-bottom: 3px;
 }
+
+/* === 2026-12-19 HIGH-CONTRAST SLIDER & STATIC PORTRAIT POLISH === */
+.portrait__frame svg.hs-frame__svg,
+.hs-frame__clip svg.hs-frame__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.hs-doc-svg, .hs-doc-svg * {
+  animation: none !important;
+}
+/* Razor-sharp Before/After comparison divider & handle on light and dark regions */
+.ba-slider__stage {
+  border: 1px solid rgba(30,38,35,0.16) !important;
+}
+.ba-slider__handle {
+  z-index: 4 !important;
+}
+.ba-slider__handle::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: -1.5px !important;
+  width: 3px !important;
+  background: #1E3D36 !important;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.94), 0 0 12px rgba(0, 0, 0, 0.38) !important;
+  opacity: 1 !important;
+}
+.ba-slider__knob {
+  width: 44px !important;
+  height: 44px !important;
+  margin: -22px 0 0 -22px !important;
+  background: #1E3D36 !important;
+  color: #FFFFFF !important;
+  border: 2.5px solid #FFFFFF !important;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36), 0 0 0 1px rgba(27, 23, 19, 0.25) !important;
+}
+.ba-slider__knob svg {
+  stroke: #FFFFFF !important;
+  color: #FFFFFF !important;
+}
+.ba-tag {
+  background: rgba(27, 23, 19, 0.9) !important;
+  color: #FAF8F3 !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+}
+.ba-tag--after {
+  background: #264B41 !important;
+  color: #FFFFFF !important;
+}
+.hs-gal-badge {
+  background: rgba(27, 23, 19, 0.88) !important;
+  color: #FAF8F3 !important;
+}
+.hs-gal-badge--after {
+  background: #264B41 !important;
+  color: #FFFFFF !important;
+}

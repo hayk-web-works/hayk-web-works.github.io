@@ -61,7 +61,7 @@ const label = document.getElementById('cur-label');
 if (!dot || !ring) return;
 const root = document.documentElement;
 const hide = document.createElement('style');
-hide.textContent ='html, html *{cursor:none!important} [data-cursor-off], [data-cursor-off] *{cursor:auto!important} [data-cursor-off] .map__shield, [data-cursor-off] .map__shield *{cursor:pointer!important} ::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-thumb, ::-webkit-scrollbar-button, ::-webkit-scrollbar-corner, ::-webkit-resizer{cursor:none!important} html.autoscroll-on #cur-dot, html.autoscroll-on #cur-ring, html.autoscroll-on .cursor{opacity:0!important;visibility:hidden!important}';
+hide.textContent ='html, html *{cursor:none!important} html [data-cursor-off], html [data-cursor-off] *, html .hs-map.is-live, html .hs-map.is-live *{cursor:auto!important} [data-cursor-off] .map__shield, [data-cursor-off] .map__shield *{cursor:pointer!important} ::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-thumb, ::-webkit-scrollbar-button, ::-webkit-scrollbar-corner, ::-webkit-resizer{cursor:none!important} html.autoscroll-on #cur-dot, html.autoscroll-on #cur-ring, html.autoscroll-on .cursor{opacity:0!important;visibility:hidden!important}';
 document.head.appendChild(hide); 
 const disc = document.createElement('div');
 disc.className ='autoscroll-disc';

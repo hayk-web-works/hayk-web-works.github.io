@@ -747,19 +747,19 @@ html.menu-open {
    ============================================================================ */
 .hero-full {
   position: relative;
-  min-height: 100svh;
+  min-height: clamp(640px, 88svh, 840px);
   display: flex;
-  align-items: flex-end;
-  padding: 8.5rem 0 clamp(3.5rem, 7vw, 5.5rem);
+  align-items: center;
+  padding: clamp(7.5rem, 11vh, 9rem) 0 clamp(3rem, 5.5vh, 4.5rem);
   overflow: hidden;
 }
 
 .hero-sub {
   position: relative;
-  min-height: 68svh;
+  min-height: clamp(380px, 50svh, 520px);
   display: flex;
-  align-items: flex-end;
-  padding: 8.5rem 0 clamp(3rem, 6vw, 4.5rem);
+  align-items: center;
+  padding: clamp(7.5rem, 11vh, 9rem) 0 clamp(2.5rem, 5vh, 4rem);
   overflow: hidden;
 }
 
@@ -790,8 +790,8 @@ html.menu-open {
 }
 
 .stats-bar {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-  padding-top: 2rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.5rem;
   border-top: 1px solid var(--rule-subtle);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

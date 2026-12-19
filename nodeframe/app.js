@@ -3034,6 +3034,32 @@ function drawLaserPulse(from, c1, c2, to, theme, phase){
   ctx.restore();
 }
 
+var hoveredEdgeId = null;
+
+function drawEdgeDeleteBadge(midPt){
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(midPt.x, midPt.y, 11, 0, Math.PI * 2);
+  ctx.fillStyle = '#18141E';
+  ctx.shadowColor = 'rgba(251, 113, 133, 0.55)';
+  ctx.shadowBlur = 12;
+  ctx.fill();
+  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = '#FB7185';
+  ctx.stroke();
+  ctx.shadowBlur = 0;
+  ctx.strokeStyle = '#FFFFFF';
+  ctx.lineWidth = 1.9;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(midPt.x - 3.8, midPt.y - 3.8);
+  ctx.lineTo(midPt.x + 3.8, midPt.y + 3.8);
+  ctx.moveTo(midPt.x + 3.8, midPt.y - 3.8);
+  ctx.lineTo(midPt.x - 3.8, midPt.y + 3.8);
+  ctx.stroke();
+  ctx.restore();
+}
+
 function drawEdges(){
   var theme = THEMES[state.themeKey];
   for (var i=0;i<state.edges.length;i++){
@@ -3045,9 +3071,33 @@ function drawEdges(){
     var toWorld = getPortWorldPos(toNode, edge.toSide);
     var fromScreen = worldToScreen(fromWorld.x, fromWorld.y);
     var toScreen = worldToScreen(toWorld.x, toWorld.y);
-    var cps = drawBezierEdge(fromScreen, edge.fromSide, toScreen, edge.toSide, theme, false);
-    if (theme.laserPulse){
-      drawLaserPulse(fromScreen, cps.c1, cps.c2, toScreen, theme, hashStringToUnit(edge.id));
+    var isHovered = (!app.readerMode && hoveredEdgeId === edge.id);
+    if (isHovered){
+      var cpsH = computeBezierControlPoints(fromScreen, edge.fromSide, toScreen, edge.toSide);
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(fromScreen.x, fromScreen.y);
+      ctx.bezierCurveTo(cpsH.c1.x, cpsH.c1.y, cpsH.c2.x, cpsH.c2.y, toScreen.x, toScreen.y);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(251, 113, 133, 0.32)';
+      ctx.shadowColor = '#FB7185';
+      ctx.shadowBlur = 16;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(fromScreen.x, fromScreen.y);
+      ctx.bezierCurveTo(cpsH.c1.x, cpsH.c1.y, cpsH.c2.x, cpsH.c2.y, toScreen.x, toScreen.y);
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = '#FB7185';
+      ctx.shadowBlur = 0;
+      ctx.stroke();
+      ctx.restore();
+      var mid = pointOnCubicBezier(fromScreen, cpsH.c1, cpsH.c2, toScreen, 0.5);
+      drawEdgeDeleteBadge(mid);
+    } else {
+      var cps = drawBezierEdge(fromScreen, edge.fromSide, toScreen, edge.toSide, theme, false);
+      if (theme.laserPulse){
+        drawLaserPulse(fromScreen, cps.c1, cps.c2, toScreen, theme, hashStringToUnit(edge.id));
+      }
     }
   }
   if (pendingConnection){
@@ -3067,16 +3117,34 @@ function findEdgeAtScreenPoint(sx, sy){
     var fromScreen = worldToScreen(fromWorld.x, fromWorld.y);
     var toScreen = worldToScreen(toWorld.x, toWorld.y);
     var cps = computeBezierControlPoints(fromScreen, edge.fromSide, toScreen, edge.toSide);
+    var mid = pointOnCubicBezier(fromScreen, cps.c1, cps.c2, toScreen, 0.5);
+    if (Math.hypot(sx - mid.x, sy - mid.y) <= 15) return edge.id;
     var path = new Path2D();
     path.moveTo(fromScreen.x, fromScreen.y);
     path.bezierCurveTo(cps.c1.x, cps.c1.y, cps.c2.x, cps.c2.y, toScreen.x, toScreen.y);
     ctx.save();
-    ctx.lineWidth = 14;
+    ctx.lineWidth = 18;
     var hit = ctx.isPointInStroke(path, sx, sy);
     ctx.restore();
     if (hit) return edge.id;
   }
   return null;
+}
+
+function removeEdgeById(edgeId){
+  if (!edgeId || app.readerMode) return false;
+  var before = state.edges.length;
+  state.edges = state.edges.filter(function(ed){ return ed.id !== edgeId; });
+  if (state.edges.length !== before){
+    if (hoveredEdgeId === edgeId) hoveredEdgeId = null;
+    canvas.style.cursor = '';
+    canvas.title = '';
+    if (typeof scheduleAutoSave === 'function') scheduleAutoSave();
+    else if (typeof persistAppNow === 'function') persistAppNow();
+    if (typeof showToast === 'function') showToast('Connection removed.', 'info');
+    return true;
+  }
+  return false;
 }
 
 /* =====================================================================
@@ -3832,10 +3900,31 @@ canvas.addEventListener('pointerdown', function(e){
 });
 
 canvas.addEventListener('pointermove', function(e){
-  if (!isPanning) return;
-  state.camera.x = panCameraStart.x + (e.clientX - panStart.x);
-  state.camera.y = panCameraStart.y + (e.clientY - panStart.y);
-  applyCameraTransform();
+  if (isPanning){
+    state.camera.x = panCameraStart.x + (e.clientX - panStart.x);
+    state.camera.y = panCameraStart.y + (e.clientY - panStart.y);
+    applyCameraTransform();
+    return;
+  }
+  if (app.readerMode || pendingConnection){
+    if (hoveredEdgeId !== null){ hoveredEdgeId = null; canvas.style.cursor = ''; canvas.title = ''; }
+    return;
+  }
+  var rect = canvas.getBoundingClientRect();
+  var hit = findEdgeAtScreenPoint(e.clientX - rect.left, e.clientY - rect.top);
+  if (hit !== hoveredEdgeId){
+    hoveredEdgeId = hit;
+    canvas.style.cursor = hit ? 'pointer' : '';
+    canvas.title = hit ? 'Click wire (or right-click) to disconnect' : '';
+  }
+});
+
+canvas.addEventListener('pointerleave', function(){
+  if (hoveredEdgeId !== null){
+    hoveredEdgeId = null;
+    canvas.style.cursor = '';
+    canvas.title = '';
+  }
 });
 
 function endPan(e){
@@ -3845,10 +3934,10 @@ function endPan(e){
   try { canvas.releasePointerCapture(e.pointerId); } catch(err){ /* already released */ }
 
   var dist = Math.hypot(e.clientX - panStart.x, e.clientY - panStart.y);
-  if (dist < 4){
+  if (dist < 5){
     var rect = canvas.getBoundingClientRect();
     var hitId = findEdgeAtScreenPoint(e.clientX - rect.left, e.clientY - rect.top);
-    if (hitId) state.edges = state.edges.filter(function(ed){ return ed.id !== hitId; });
+    if (hitId) removeEdgeById(hitId);
   }
 }
 canvas.addEventListener('pointerup', endPan);
@@ -3861,7 +3950,13 @@ canvas.addEventListener('dblclick', function(e){
   createNode('basic', pos.x, pos.y);
 });
 
-canvas.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+canvas.addEventListener('contextmenu', function(e){
+  e.preventDefault();
+  if (app.readerMode) return;
+  var rect = canvas.getBoundingClientRect();
+  var hitId = findEdgeAtScreenPoint(e.clientX - rect.left, e.clientY - rect.top);
+  if (hitId) removeEdgeById(hitId);
+});
 
 function zoomAt(sx, sy, factor){
   var newScale = clamp(state.camera.scale * factor, MIN_ZOOM, MAX_ZOOM);
@@ -4529,24 +4624,42 @@ if (_origEnterWorkspace){
   };
 }
 
+function restoreFreshDemo(stayOnCanvas){
+  if (typeof autoSaveTimer !== 'undefined' && autoSaveTimer){
+    clearTimeout(autoSaveTimer);
+    autoSaveTimer = null;
+  }
+  clearPersistedSnapshots().then(function(){
+    app.workspaceStore = {};
+    app.topLevelWorkspaceIds = [];
+    app.folderStore = {};
+    app.topLevelFolderIds = [];
+    app.tasks = [];
+    app.currentFolderId = null;
+    app.navigationStack = [];
+    state.id = null;
+    hoveredEdgeId = null;
+    seedStarterWorkspace();
+    if (stayOnCanvas && app.topLevelWorkspaceIds.length){
+      var wsId = app.topLevelWorkspaceIds[0];
+      app.navigationStack = [wsId];
+      showView('canvas');
+      loadWorkspaceIntoLiveState(app.workspaceStore[wsId]);
+    } else {
+      showView('dashboard');
+    }
+    persistAppNow();
+    showToast('Clean demo workspace restored.', 'success');
+  });
+}
+
 var resetDemoBtn = document.getElementById('btn-reset-demo');
 if (resetDemoBtn){
-  resetDemoBtn.addEventListener('click', function(){
-    clearPersistedSnapshots().then(function(){
-      app.workspaceStore = {};
-      app.topLevelWorkspaceIds = [];
-      app.folderStore = {};
-      app.topLevelFolderIds = [];
-      app.tasks = [];
-      app.currentFolderId = null;
-      app.navigationStack = [];
-      state.id = null;
-      seedStarterWorkspace();
-      persistAppNow();
-      showView('dashboard');
-      showToast('Demo workspace restored.', 'success');
-    });
-  });
+  resetDemoBtn.addEventListener('click', function(){ restoreFreshDemo(false); });
+}
+var resetDemoCanvasBtn = document.getElementById('btn-reset-demo-canvas');
+if (resetDemoCanvasBtn){
+  resetDemoCanvasBtn.addEventListener('click', function(){ restoreFreshDemo(true); });
 }
 
 /* =====================================================================
