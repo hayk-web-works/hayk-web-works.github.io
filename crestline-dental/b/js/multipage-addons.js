@@ -1563,3 +1563,169 @@ win.HSOpenBooking = function (note) { return openBooking({ note: note ||''}); };
 if (doc.readyState ==='loading') doc.addEventListener('DOMContentLoaded', boot);
 else boot();
 })();
+
+
+/* === 2026-12-19 UPGRADES: INTERACTIVE LOCAL MAP EXPLORER + CARZ3 LEGAL TOC + MENU SCROLL RESET === */
+(function () {
+  document.addEventListener('DOMContentLoaded', function () {
+    // 1. Reset horizontal scroll on drawer open so left text is never clipped
+    var menuEl = document.getElementById('menu') || document.getElementById('mobile-menu');
+    if (menuEl) {
+      var obs = new MutationObserver(function () {
+        if (menuEl.getAttribute('data-open') === 'true' || menuEl.classList.contains('is-open')) {
+          menuEl.scrollLeft = 0;
+          requestAnimationFrame(function () { menuEl.scrollLeft = 0; });
+        }
+      });
+      obs.observe(menuEl, { attributes: true, attributeFilter: ['data-open', 'class'] });
+    }
+
+    // 2. CarZ3-style Legal Sticky TOC Scroll-Spy
+    var toc = document.querySelector('[data-cz-toc]');
+    if (toc) {
+      var links = Array.prototype.slice.call(toc.querySelectorAll('a[href^="#"]'));
+      var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      var setActive = function (id) {
+        links.forEach(function (a) {
+          a.classList.toggle('is-active', a.getAttribute('href') === '#' + id);
+        });
+      };
+      if ('IntersectionObserver' in window && sections.length) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) setActive(entry.target.id);
+          });
+        }, { rootMargin: '-18% 0px -65% 0px', threshold: 0.05 });
+        sections.forEach(function (sec) { io.observe(sec); });
+      }
+      links.forEach(function (a) {
+        a.addEventListener('click', function () {
+          setActive(a.getAttribute('href').slice(1));
+        });
+      });
+    }
+
+    // 3. Interactive Dual-Office Architectural Map Explorer (replaces dead Google iframe button)
+    var OFFICES = {
+      northbrook: {
+        name: 'Northbrook · Suite 210',
+        addr: '420 Crestline Commons, Suite 210, Northbrook, IL 60062',
+        hours: 'Mon–Fri 8–5 · Sat 8–1',
+        roads: ['CRESTLINE COMMONS DR', 'NORTHBROOK PKWY', 'DUNDEE RD'],
+        pins: [
+          { id: 'main', x: 205, y: 112, label: 'P1', title: 'Suite 210 Main Entrance', note: '420 Crestline Commons · Ground-level accessible lobby, elevator to Suite 210.' },
+          { id: 'park', x: 118, y: 162, label: 'P',  title: 'Complimentary Patient Parking', note: '38 dedicated front-lot patient bays directly beside the west canopy.' },
+          { id: 'ada',  x: 274, y: 158, label: 'A',  title: 'Step-Free Drop-Off & Ramp', note: 'Covered drop-off lane with zero-threshold entry doors.' },
+          { id: 'rail', x: 332, y: 76,  label: 'M',  title: 'Northbrook Metra Station', note: '4-minute drive east via Dundee Rd · Ride-share pickup at west canopy.' }
+        ]
+      },
+      oakridge: {
+        name: 'Oakridge · Suite 104',
+        addr: '185 Oakridge Avenue, Suite 104, Oakridge, IL 60065',
+        hours: 'Mon–Fri 8–5 · Sat 8–1',
+        roads: ['OAKRIDGE AVENUE', 'MEADOW LANE', 'CENTRAL BLVD'],
+        pins: [
+          { id: 'main', x: 212, y: 116, label: 'P2', title: 'Suite 104 Practice Entry', note: '185 Oakridge Ave · First-floor clinical wing with private check-in.' },
+          { id: 'park', x: 132, y: 168, label: 'P',  title: 'Rear Courtyard Parking', note: '24 complimentary surface spaces with direct rear entrance access.' },
+          { id: 'ada',  x: 288, y: 156, label: 'A',  title: 'Accessible Front Walkway', note: 'Wide heated sidewalk directly from Oakridge Ave patient drop-off.' }
+        ]
+      }
+    };
+
+    document.querySelectorAll('[data-hs-map]').forEach(function (box) {
+      if (box.__hsInteractiveMap) return;
+      box.__hsInteractiveMap = true;
+      var btn = box.querySelector('[data-hs-map-load]');
+      var frame = box.querySelector('[data-hs-map-frame]');
+      if (!btn || !frame) return;
+      btn.textContent = 'Explore interactive map';
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (box.getAttribute('data-loaded') === 'true') return;
+        var activeKey = 'northbrook';
+        var zoom = 1;
+        var selectedPin = OFFICES[activeKey].pins[0];
+
+        function renderMap() {
+          var off = OFFICES[activeKey];
+          if (!selectedPin || off.pins.indexOf(selectedPin) === -1) selectedPin = off.pins[0];
+          var pinsSvg = off.pins.map(function (p) {
+            var act = p.id === selectedPin.id;
+            return (
+              '<g class="hs-imap__pin" data-pin="' + p.id + '" role="button" tabindex="0" aria-label="' + p.title + '">' +
+              (act ? '<circle cx="' + p.x + '" cy="' + p.y + '" r="18" fill="currentColor" fill-opacity="0.14"/>' : '') +
+              '<circle cx="' + p.x + '" cy="' + p.y + '" r="' + (act ? 11 : 9) + '" fill="' + (act ? '#7D561F' : '#1B1713') + '" stroke="#FFFFFF" stroke-width="2"/>' +
+              '<text x="' + p.x + '" y="' + (p.y + 3.5) + '" text-anchor="middle" fill="#FFFFFF" font-size="8.5" font-weight="700" font-family="ui-monospace,monospace">' + p.label + '</text>' +
+              '</g>'
+            );
+          }).join('');
+
+          frame.innerHTML =
+            '<div class="hs-imap">' +
+              '<div class="hs-imap__bar">' +
+                '<div class="hs-imap__tabs">' +
+                  '<button type="button" class="hs-imap__tab ' + (activeKey === 'northbrook' ? 'is-active' : '') + '" data-off="northbrook">Northbrook · 210</button>' +
+                  '<button type="button" class="hs-imap__tab ' + (activeKey === 'oakridge' ? 'is-active' : '') + '" data-off="oakridge">Oakridge · 104</button>' +
+                '</div>' +
+                '<div class="hs-imap__ctrls">' +
+                  '<button type="button" class="hs-imap__btn" data-zoom="in" aria-label="Zoom in">+</button>' +
+                  '<button type="button" class="hs-imap__btn" data-zoom="out" aria-label="Zoom out">&minus;</button>' +
+                  '<button type="button" class="hs-imap__btn" data-zoom="reset" aria-label="Reset zoom">1x</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="hs-imap__stage">' +
+                '<div class="hs-imap__canvas" style="transform:scale(' + zoom.toFixed(2) + ')">' +
+                  '<svg viewBox="0 0 400 220" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">' +
+                    '<rect width="400" height="220" fill="transparent"/>' +
+                    '<path d="M0 78 H400 M0 156 H400 M122 0 V220 M276 0 V220" stroke="rgba(27,23,19,0.12)" stroke-width="14"/>' +
+                    '<path d="M0 78 H400 M0 156 H400 M122 0 V220 M276 0 V220" stroke="rgba(125,86,31,0.32)" stroke-width="1" stroke-dasharray="4 4"/>' +
+                    '<rect x="148" y="92" width="106" height="48" rx="6" fill="rgba(125,86,31,0.12)" stroke="rgba(125,86,31,0.55)" stroke-width="1.2"/>' +
+                    '<text x="16" y="70" fill="rgba(27,23,19,0.55)" font-size="7.5" font-family="ui-monospace,monospace" letter-spacing="1.2">' + off.roads[0] + '</text>' +
+                    '<text x="16" y="148" fill="rgba(27,23,19,0.55)" font-size="7.5" font-family="ui-monospace,monospace" letter-spacing="1.2">' + off.roads[2] + '</text>' +
+                    '<text x="284" y="24" fill="rgba(27,23,19,0.55)" font-size="7.5" font-family="ui-monospace,monospace" letter-spacing="1.2">' + off.roads[1] + '</text>' +
+                    pinsSvg +
+                  '</svg>' +
+                '</div>' +
+              '</div>' +
+              '<div class="hs-imap__foot">' +
+                '<div><strong>' + selectedPin.title + '</strong> &middot; ' + selectedPin.note + '</div>' +
+              '</div>' +
+            '</div>';
+
+          frame.querySelectorAll('[data-off]').forEach(function (t) {
+            t.addEventListener('click', function () {
+              activeKey = t.getAttribute('data-off');
+              selectedPin = OFFICES[activeKey].pins[0];
+              zoom = 1;
+              renderMap();
+            });
+          });
+          frame.querySelectorAll('[data-zoom]').forEach(function (z) {
+            z.addEventListener('click', function () {
+              var a = z.getAttribute('data-zoom');
+              if (a === 'in') zoom = Math.min(1.6, zoom + 0.2);
+              else if (a === 'out') zoom = Math.max(1.0, zoom - 0.2);
+              else zoom = 1.0;
+              var cv = frame.querySelector('.hs-imap__canvas');
+              if (cv) cv.style.transform = 'scale(' + zoom.toFixed(2) + ')';
+            });
+          });
+          frame.querySelectorAll('[data-pin]').forEach(function (g) {
+            var pick = function () {
+              var pid = g.getAttribute('data-pin');
+              selectedPin = OFFICES[activeKey].pins.filter(function (x) { return x.id === pid; })[0] || selectedPin;
+              renderMap();
+            };
+            g.addEventListener('click', pick);
+            g.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+          });
+        }
+
+        frame.removeAttribute('hidden');
+        box.setAttribute('data-loaded', 'true');
+        box.classList.add('is-live');
+        renderMap();
+      });
+    });
+  });
+})();

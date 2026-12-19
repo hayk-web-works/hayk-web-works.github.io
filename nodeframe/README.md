@@ -10,7 +10,7 @@ A zero-dependency Vanilla JavaScript spatial workspace featuring an infinite pan
   - *Build:* Code Snippet, Sandboxed Terminal, AI Prompt
   - *Media:* Sketch, Media, Bookmark
 - **Offline-First Storage:** Automatic debounced snapshots persisted to `IndexedDB` (`nodeframe_offline_db`) with `localStorage` fallback plus one-click full JSON Export/Import and `Reset Demo`.
-- **Theme Engine:** Built-in `Core` (dark), `Daylight` (high-contrast architectural light), and `Aurora Pulse` (animated traveling edge pulses + ambient motes), plus a live `+ Create Skin` color builder.
+- **Theme Engine:** Built-in `Core` (dark), `Cobalt Crimson` (high-contrast architectural light), and `Aurora Pulse` (animated traveling edge pulses + ambient motes), plus a live `+ Create Skin` color builder.
 - **Navigation & Accessibility:** `Ctrl/Cmd+K` quick-jump palette, guided canvas tour, Reader Mode (view-only lock), and responsive layout tested at `1440x900` and `390x844`.
 
 ## Run Locally

@@ -3727,10 +3727,6 @@ h6,
 .hero__hook {
   color: rgba(26, 21, 20, 0.88) !important;
 }
-#cur-ring, #cur-dot {
-  display: none !important;
-}
-
 /* Performance: the full-screen grain overlay is a fixed multiply-blend layer that phones must
    re-composite every frame. At 2.2% opacity it is not visible on small or touch screens, so it
    is kept for desktop only. */
@@ -3748,3 +3744,80 @@ h6,
 /* Accessibility (WCAG AA contrast): text on light surfaces uses deeper tones.
    Champagne stays on borders, icons, hover states and dark sections. */
 :root { --gold-ink: #7f6418; --gold-display: #a8862a; --espresso-muted: rgba(26, 21, 20, 0.62); --champagne-pale: #f3e3b8; }
+
+/* === 2026-12-19 AURELIA CURSOR, TRANSITION & MOBILE POLISH === */
+/* Smooth single-veil page transition (replaces glitchy 5-column black stripes) */
+.page-wipe {
+  display: block !important;
+  background: var(--alabaster) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 180ms ease !important;
+}
+.page-wipe__panel,
+.page-wipe__accent {
+  display: none !important;
+}
+.page-wipe.wipe-in {
+  opacity: 0.96 !important;
+}
+.page-wipe.wipe-out {
+  opacity: 0 !important;
+}
+
+/* Refined luxury mobile layout (375px - 768px): compact balanced Hero + crisp 2x2 Trust Grid */
+@media (max-width: 768px) {
+  .hero {
+    min-height: min(84svh, 640px) !important;
+    padding-top: calc(var(--concept-h, 42px) + 84px) !important;
+    padding-bottom: 44px !important;
+  }
+  .hero__content {
+    padding-inline: 18px !important;
+  }
+  .hero .display-xl {
+    font-size: clamp(2.05rem, 8.2vw, 2.75rem) !important;
+    line-height: 1.1 !important;
+  }
+  .hero__hook {
+    font-size: 1rem !important;
+    margin-bottom: 24px !important;
+  }
+  .hero__actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 10px !important;
+  }
+  .hero__actions a {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+  .section-sm {
+    padding-block: 28px !important;
+  }
+  .trust-row {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px 14px !important;
+    padding: 22px 6px !important;
+    text-align: center !important;
+  }
+  .trust-item__sep {
+    display: none !important;
+  }
+  .trust-item {
+    padding: 12px 8px !important;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(26, 21, 20, 0.08);
+    border-radius: 12px;
+  }
+  .trust-item__number {
+    font-size: clamp(1.3rem, 5.2vw, 1.65rem) !important;
+    line-height: 1.15 !important;
+  }
+  .trust-item__label {
+    font-size: 10px !important;
+    letter-spacing: 0.14em !important;
+    margin-top: 4px;
+  }
+}

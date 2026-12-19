@@ -101,20 +101,11 @@ body[data-theme="aurora"] .node::before{
   background:linear-gradient(90deg, transparent, #2dd4bf 35%, #818cf8 65%, transparent);
   border-radius:2px; opacity:.9; pointer-events:none;
 }
-body[data-theme="daylight"] .node{
-  backdrop-filter:none; -webkit-backdrop-filter:none;
-}
-body[data-theme="daylight"] .aiprompt-text,
-body[data-theme="daylight"] .codesnippet-code,
-body[data-theme="daylight"] .codesnippet-lang,
-body[data-theme="daylight"] .terminal-code,
-body[data-theme="daylight"] .terminal-output,
-body[data-theme="daylight"] .flowchart-source,
-body[data-theme="daylight"] .skin-name-input{
-  background:#F8F5EE; color:#1C1B19;
-}
-body[data-theme="daylight"] .dock-label{
-  background:#1C1B19; color:#F7F4ED;
+/* Cobalt Crimson: signature gold trim along the top edge of every node */
+body[data-theme="cobalt"] .node::before{
+  content:''; position:absolute; top:0; left:14px; right:14px; height:2px;
+  background:linear-gradient(90deg, transparent, #EDBB00 50%, transparent);
+  border-radius:2px; opacity:.88; pointer-events:none;
 }
 
 .node-header{

@@ -28,7 +28,7 @@ const MAGNET_TEXT   = 0.18;    // inner text parallax factor
 const STAGGER_WORD  = 30;      // ms delay per word in reveal
 const STAGGER_CHAR  = 18;      // ms delay per char in reveal
 const CALC_DURATION = 600;     // ms for price counter animation
-const WIPE_DURATION = 720;     // ms for full page wipe in+out
+const WIPE_DURATION = 190;     // ms for full page wipe in+out
 
 /* ── REDUCED MOTION & POINTER GATES ─────────────────────── */
 const prefersReducedMotion = window.matchMedia(
@@ -581,7 +581,7 @@ const Router = (() => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       if (!isInternal(a.href)) return;
       const href = a.getAttribute('href');
-      if (href && href !== '#') {
+      if (href && href !== '#') { if (window.innerWidth <= 900) return;
         e.preventDefault();
         navigate(href);
       }

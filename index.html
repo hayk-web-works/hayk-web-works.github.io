@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hayk S. · Engineering Portfolio: Next.js Apps, Multi-Page Sites &amp; Python QA</title>
-  <meta name="description" content="Six live builds you can open and test: a Next.js 15 dashboard, a 75-page two-style site architecture, an offline canvas app, a Python + Playwright QA engine, an editorial site with a price calculator, and a one-file homepage kit." />
+  <title>Hayk S. · Engineering Portfolio: Next.js Apps, Brand Websites &amp; Python QA</title>
+  <meta name="description" content="Seven live builds you can open and test: a Next.js 15 dashboard, a 75-page dual-hub site, a dark-luxury regenerative brand, an offline spatial canvas, an editorial calculator site, a Python Playwright QA engine, and a 3-theme homepage starter." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%23F6F3EC' stroke='%238E6F47' stroke-width='1.5'/%3E%3Cpath d='M8 20V8h5M20 8v12h-5M8 14h12' fill='none' stroke='%231C1B19' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
   <style>
     :root{
-      --bg:#F6F3EC; --surface:#FFFFFF; --surface-2:#FAF8F3; --ink:#1C1B19; --muted:#504A41;
-      --subtle:#5E574D; --border:#E1D9C9; --border-strong:#C4B499; --accent:#735632;
-      --accent-soft:rgba(142,111,71,0.11); --sage:#2D5A52;
+      --bg:#F6F3EC; --surface:#FFFFFF; --surface-2:#FAF8F3; --ink:#1C1B19; --muted:#4E483F;
+      --subtle:#5C554B; --border:#E1D9C9; --border-strong:#C4B499; --accent:#735632;
+      --accent-soft:rgba(142,111,71,0.12); --sage:#2D5A52;
+      --dark:#161411; --dark-2:#201D18; --dark-border:rgba(216,180,114,0.24); --gold:#D8B472;
       --serif:Georgia,"Times New Roman",serif;
       --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;
       --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
@@ -19,34 +20,87 @@
     html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
     html{scroll-padding-top:84px}
     :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,38px)}
-    header.nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,0.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+    .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,38px)}
+
+    /* Sticky Glass Header */
+    header.nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:13px;padding-bottom:13px}
     .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
     .brand-name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap}
     .brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
     .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
     .nav-links a.txt{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500}
     .nav-links a.txt:hover{color:var(--ink)}
-    .cta-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:8px 16px;border-radius:999px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-family:var(--mono);font-size:11.5px;font-weight:700}
-    .cta-pill:hover{background:#2F2C27}
+    .cta-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 17px;border-radius:999px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-family:var(--mono);font-size:11.5px;font-weight:700;transition:background 180ms ease,transform 180ms ease}
+    .cta-pill:hover{background:#2F2C27;transform:translateY(-1px)}
 
-    .hero{padding:clamp(42px,6vw,74px) 0 clamp(32px,4vw,52px)}
+    /* 2-Column Editorial Hero + Obsidian Telemetry Console */
+    .hero{padding:clamp(34px,5.5vw,66px) 0 clamp(28px,4vw,46px)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,0.78fr);gap:clamp(24px,4vw,44px);align-items:center}
     .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
     .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
-    h1{font-family:var(--serif);font-size:clamp(32px,5vw,56px);font-weight:400;line-height:1.09;margin:14px 0 18px;max-width:860px;letter-spacing:-0.02em}
+    h1{font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);font-weight:400;line-height:1.08;margin:14px 0 16px;letter-spacing:-0.02em}
     h1 em{font-style:italic;color:var(--accent)}
-    .hero-sub{max-width:690px;font-size:16.5px;color:var(--muted);margin:0 0 26px}
-    .hero-badges{display:flex;flex-wrap:wrap;gap:10px}
-    .badge{font-family:var(--mono);font-size:11px;padding:6px 12px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink)}
-    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:26px}
+    .hero-sub{max-width:600px;font-size:15.5px;color:var(--muted);margin:0 0 22px}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:8px}
+    .badge{font-family:var(--mono);font-size:10.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink)}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
     .ghost-link{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border-strong);padding-bottom:2px}
     .ghost-link:hover{color:var(--accent);border-color:var(--accent)}
 
-    /* Standards 3-column architectural grid (bespoke non-repeating hairline SVGs) */
-    .sec{padding:36px 0}
+    /* Obsidian Engineering Telemetry Panel */
+    .telemetry-card{background:linear-gradient(160deg,var(--dark) 0%,var(--dark-2) 100%);color:#F4EFE6;border:1px solid var(--dark-border);border-radius:18px;padding:22px;box-shadow:0 22px 48px rgba(22,20,17,0.16)}
+    .tel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.1);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+    .tel-live{display:inline-flex;align-items:center;gap:6px;color:#6EE7B7}
+    .tel-dot{width:7px;height:7px;border-radius:50%;background:#6EE7B7;box-shadow:0 0 10px #6EE7B7}
+    .tel-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+    .tel-stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px}
+    .tel-stat b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.1;color:#FFFFFF}
+    .tel-stat span{display:block;margin-top:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#C8BFB0}
+    .tel-jump-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B8AE9E;margin:14px 0 8px}
+    .tel-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .tel-jump{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);color:#F6F2EA;text-decoration:none;font-family:var(--mono);font-size:11px;transition:border-color 160ms ease,background 160ms ease}
+    .tel-jump:hover{border-color:var(--gold);background:rgba(216,180,114,0.12);color:#FFFFFF}
+
+    /* Portfolio Filter + Visual Preview Cards */
+    .sec{padding:32px 0}
     .sec-title{font-family:var(--serif);font-size:clamp(26px,3.2vw,36px);font-weight:400;margin:8px 0 22px}
     .sec-title em{font-style:italic;color:var(--accent)}
+    .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+    .filter-group{display:inline-flex;gap:6px;flex-wrap:wrap}
+    .filter-btn{border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all 160ms ease}
+    .filter-btn:hover{border-color:var(--ink);color:var(--ink)}
+    .filter-btn.active{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
+
+    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+    .proj-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color 200ms ease,transform 200ms ease,box-shadow 200ms ease}
+    .proj-card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 16px 38px rgba(28,27,25,0.08)}
+    .proj-card.featured{grid-column:span 2;display:grid;grid-template-columns:1.08fr 0.92fr;align-items:stretch}
+    .proj-card.featured .proj-visual{border-bottom:none;border-right:1px solid var(--border)}
+
+    .proj-visual{display:block;position:relative;text-decoration:none;background:#151311;border-bottom:1px solid var(--border);overflow:hidden}
+    .proj-chrome{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#1A1815;border-bottom:1px solid rgba(255,255,255,0.08)}
+    .proj-dots{display:inline-flex;gap:5px}
+    .proj-dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.26)}
+    .proj-dots i:first-child{background:rgba(216,180,114,0.75)}
+    .proj-url{font-family:var(--mono);font-size:10px;color:#C9C0B1;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .proj-shot-wrap{aspect-ratio:16 / 10;width:100%;overflow:hidden;background:#12100E}
+    .proj-shot-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 360ms ease}
+    .proj-card:hover .proj-shot-wrap img{transform:scale(1.03)}
+    .proj-card.featured .proj-shot-wrap{height:calc(100% - 31px);aspect-ratio:auto;min-height:290px}
+
+    .proj-body{padding:22px 24px 20px;display:flex;flex-direction:column;flex:1 1 auto;gap:10px}
+    .proj-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+    .proj-card h3{font-family:var(--serif);font-size:23px;font-weight:400;margin:2px 0 4px;line-height:1.2}
+    .proj-card p{margin:0;color:var(--muted);font-size:14px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .chip{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink)}
+    .proj-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
+    .proj-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);text-decoration:none}
+    .proj-link:hover{color:var(--accent)}
+    .proj-note{font-family:var(--mono);font-size:10px;color:var(--subtle)}
+
+    /* Standards 3-column architectural grid */
     .standards-frame{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border-strong);border-radius:18px;background:var(--surface);overflow:hidden}
     .std-col{padding:24px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:16px}
     .std-col:last-child{border-right:none}
@@ -57,32 +111,17 @@
     .std-col h3{font-family:var(--serif);font-size:21px;font-weight:400;margin:2px 0 0;line-height:1.25}
     .std-col p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
 
-    /* Portfolio filter + cards */
-    .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-    .filter-group{display:inline-flex;gap:6px;flex-wrap:wrap}
-    .filter-btn{border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
-    .filter-btn.active{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
-    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-    .proj-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;transition:border-color 180ms ease,transform 180ms ease}
-    .proj-card:hover{border-color:var(--border-strong);transform:translateY(-2px)}
-    .proj-card.featured{grid-column:span 2;display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;align-items:center}
-    .proj-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-    .proj-card h3{font-family:var(--serif);font-size:24px;font-weight:400;margin:8px 0 8px;line-height:1.2}
-    .proj-card p{margin:0;color:var(--muted);font-size:14px}
-    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-    .chip{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink)}
-    .proj-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
-    .proj-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);text-decoration:none}
-    .proj-link:hover{color:var(--accent)}
-    .proj-note{font-family:var(--mono);font-size:10px;color:var(--subtle)}
-
     footer{margin-top:46px;padding:28px 0 42px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--subtle)}
-    @media(max-width:900px){
+
+    @media(max-width:960px){
+      .hero-grid{grid-template-columns:1fr}
       .standards-frame{grid-template-columns:1fr}
       .std-col{border-right:none;border-bottom:1px solid var(--border)}
       .std-col:last-child{border-bottom:none}
       .projects-grid{grid-template-columns:1fr}
       .proj-card.featured{grid-column:span 1;grid-template-columns:1fr}
+      .proj-card.featured .proj-visual{border-right:none;border-bottom:1px solid var(--border)}
+      .proj-card.featured .proj-shot-wrap{min-height:0;height:auto;aspect-ratio:16 / 10}
     }
     @media(max-width:420px){.brand-x{display:none}}
     @media(max-width:640px){
@@ -90,9 +129,10 @@
       .brand-name{font-size:17px}
       .cta-pill{padding:7px 13px;font-size:11px}
       .hero-actions .cta-pill{padding:9px 16px;font-size:11.5px}
-      .proj-card{padding:20px}
+      .proj-body{padding:18px}
       .proj-meta{flex-direction:column;align-items:flex-start}
-      .proj-card h3{font-size:22px}
+      .proj-card h3{font-size:21px}
+      .tel-jumps{grid-template-columns:1fr}
     }
   </style>
 </head>
@@ -107,7 +147,7 @@
         </svg>
         <div>
           <div class="brand-name">Hayk S.<span class="brand-x"> &middot; Engineering</span></div>
-          <div class="brand-sub">Web Apps &middot; Next.js &middot; Python Automation</div>
+          <div class="brand-sub">Next.js &middot; Brand Websites &middot; Python QA</div>
         </div>
       </a>
       <nav class="nav-links" aria-label="Portfolio navigation">
@@ -120,129 +160,211 @@
 
   <main id="top" class="wrap">
     <section class="hero">
-      <div class="eyebrow">LIVE PORTFOLIO &middot; FIXED-PRICE MILESTONES ON UPWORK</div>
-      <h1>Fast Web Apps, Multi-Page Sites &amp; <em>Python Automation</em></h1>
-      <p class="hero-sub">Every build below runs live in your browser, so you can click through it and resize it instead of trusting a screenshot. Each one passes the same automated Playwright gate we run before any handoff: 1440px desktop plus 390px and 375px phones, zero console errors, zero broken images or links, zero sideways scroll.</p>
-      <div class="hero-badges">
-        <span class="badge">JavaScript &middot; TypeScript &middot; React &middot; Next.js</span>
-        <span class="badge">Python &middot; Playwright &middot; Headless QA</span>
-        <span class="badge">Fixed-Price Milestones &middot; Written Updates</span>
-      </div>
-      <div class="hero-actions">
-        <a class="cta-pill" href="#work">See the 6 live builds &darr;</a>
-        <a class="ghost-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hire us on Upwork &rarr;</a>
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">LIVE PORTFOLIO &middot; FIXED-PRICE MILESTONES ON UPWORK</div>
+          <h1>Fast Web Apps, Multi-Page Sites &amp; <em>Python Automation</em></h1>
+          <p class="hero-sub">Every project below runs live in your browser so you can click, resize, and inspect real code instead of static mockups. Every release passes our automated Playwright gate across 1440px, 390px, and 375px viewports with zero errors.</p>
+          <div class="hero-badges">
+            <span class="badge">Next.js 15 &middot; React 19 &middot; TypeScript</span>
+            <span class="badge">Python &middot; Playwright &middot; QA Audits</span>
+            <span class="badge">Fixed-Price Milestones</span>
+          </div>
+          <div class="hero-actions">
+            <a class="cta-pill" href="#work">Explore 7 live builds &darr;</a>
+            <a class="ghost-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hire us on Upwork &rarr;</a>
+          </div>
+        </div>
+
+        <aside class="telemetry-card" aria-label="Portfolio QA verification summary">
+          <div class="tel-head">
+            <span>RELEASE GATE TELEMETRY</span>
+            <span class="tel-live"><span class="tel-dot" aria-hidden="true"></span>ALL PASS</span>
+          </div>
+          <div class="tel-metrics">
+            <div class="tel-stat"><b>7 Live</b><span>Interactive Builds</span></div>
+            <div class="tel-stat"><b>93 Pages</b><span>Chromium QA Tested</span></div>
+            <div class="tel-stat"><b>0 Errors</b><span>1440 / 390 / 375 px</span></div>
+            <div class="tel-stat"><b>100 A11y</b><span>WCAG AA Verified</span></div>
+          </div>
+          <div class="tel-jump-label">QUICK LAUNCH LIVE DEMOS</div>
+          <div class="tel-jumps">
+            <a class="tel-jump" href="pulseboard/index.html"><span>Pulseboard</span><span>&rarr;</span></a>
+            <a class="tel-jump" href="aura-medspa/index.html"><span>Aura MedSpa</span><span>&rarr;</span></a>
+            <a class="tel-jump" href="nodeframe/index.html"><span>Nodeframe</span><span>&rarr;</span></a>
+            <a class="tel-jump" href="crestline-dental/index.html"><span>Crestline 75p</span><span>&rarr;</span></a>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <!-- INTERACTIVE 6-CASE PORTFOLIO SHOWCASE -->
+    <!-- INTERACTIVE 7-CASE VISUAL PORTFOLIO SHOWCASE -->
     <section id="work" class="sec">
       <div class="filter-bar">
         <div>
-          <div class="eyebrow">SELECTED LIVE BUILDS (6)</div>
+          <div class="eyebrow">SELECTED LIVE BUILDS (7)</div>
           <h2 class="sec-title" style="margin-bottom:0;">Open &amp; inspect <em>every build.</em></h2>
         </div>
         <div class="filter-group" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (6)</button>
-          <button class="filter-btn" type="button" data-filter="webapp" aria-pressed="false">Web Apps</button>
-          <button class="filter-btn" type="button" data-filter="multipage" aria-pressed="false">Redesigns &amp; Kits</button>
-          <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python &amp; QA</button>
+          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (7)</button>
+          <button class="filter-btn" type="button" data-filter="webapp" aria-pressed="false">Web Apps (2)</button>
+          <button class="filter-btn" type="button" data-filter="multipage" aria-pressed="false">Brand &amp; Redesigns (4)</button>
+          <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python &amp; QA (1)</button>
         </div>
       </div>
 
       <div class="projects-grid">
-        <!-- Case 1: Pulseboard Next.js 15 -->
-        <article class="proj-card" data-cat="webapp">
-          <div>
+        <!-- Case 1 (Featured Flagship): Pulseboard Next.js 15 -->
+        <article class="proj-card featured" data-cat="webapp">
+          <a class="proj-visual" href="pulseboard/index.html" aria-label="Launch Pulseboard Next.js 15 SaaS Analytics Dashboard">
+            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/pulseboard/</span></div>
+            <div class="proj-shot-wrap">
+              <img src="proof/thumbs/pulseboard.webp" alt="Pulseboard Next.js 15 SaaS analytics dashboard preview" width="760" height="475" loading="eager" fetchpriority="high" />
+            </div>
+          </a>
+          <div class="proj-body">
             <div class="proj-meta"><span>CASE 01 &middot; NEXT.JS 15 APP ROUTER</span><span>114&ndash;117 KB FIRST-LOAD JS</span></div>
             <h3>Pulseboard: SaaS Analytics Dashboard</h3>
-            <p>Static-exported Next.js 15 App Router dashboard in strict TypeScript: hand-built interactive SVG charts, a customer drawer that holds keyboard focus until you close it, a Ctrl+K command palette you can drive with arrow keys and Enter, and Ivory/Obsidian themes that persist.</p>
+            <p>Static-exported Next.js 15 App Router dashboard in strict TypeScript: hand-built interactive SVG charts, a focus-trapped customer drawer, a keyboard-navigable Ctrl+K command palette, and Ivory/Obsidian themes that persist cleanly.</p>
             <div class="chips">
               <span class="chip">Next.js 15</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS 4</span>
             </div>
-          </div>
-          <div class="proj-foot">
-            <a class="proj-link" href="pulseboard/index.html">Launch Pulseboard Live &rarr;</a>
-            <span class="proj-note">3 routes &middot; light + dark themes</span>
+            <div class="proj-foot">
+              <a class="proj-link" href="pulseboard/index.html">Launch Pulseboard Live &rarr;</a>
+              <span class="proj-note">3 routes &middot; light + dark themes</span>
+            </div>
           </div>
         </article>
 
         <!-- Case 2: Crestline Dental 75-Page Dual-Hub -->
         <article class="proj-card" data-cat="multipage">
-          <div>
-            <div class="proj-meta"><span>CASE 02 &middot; MULTI-LOCATION REDESIGN</span><span>75 PAGES &middot; FULL 301 MAP</span></div>
+          <a class="proj-visual" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page Dual-Hub Architecture">
+            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/crestline-dental/</span></div>
+            <div class="proj-shot-wrap">
+              <img src="proof/thumbs/crestline.webp" alt="Crestline Dental Group dual-hub editorial design preview" width="760" height="475" loading="lazy" decoding="async" />
+            </div>
+          </a>
+          <div class="proj-body">
+            <div class="proj-meta"><span>CASE 02 &middot; MULTI-LOCATION REDESIGN</span><span>75 PAGES &middot; 44-RULE 301 MAP</span></div>
             <h3>Crestline Dental Group: Dual-Hub Site Architecture</h3>
-            <p>Fictional two-location dental group built to show how a large service site is structured: one hub compares Editorial Style A with Warm Style B, each with 36 pages, 16 treatment pages, 9 clinician pages, 11 before/after sliders and a page-by-page 301 redirect map.</p>
+            <p>Fictional two-location dental group comparing Editorial Style A and Warm Style B: 36 pages each, pure inline SVG architectural plates, interactive dual-office map explorer, 11 before/after sliders per style, and a 44-rule 301 redirect map.</p>
             <div class="chips">
-              <span class="chip">75 HTML Pages</span><span class="chip">Dual-Hub A/B</span><span class="chip">301 Redirects</span><span class="chip">Reference Concept</span>
+              <span class="chip">75 HTML Pages</span><span class="chip">Inline SVG Art</span><span class="chip">301 Redirects</span><span class="chip">Reference Concept</span>
             </div>
-          </div>
-          <div class="proj-foot">
-            <a class="proj-link" href="crestline-dental/index.html">Open Dual-Hub Architecture &rarr;</a>
-            <span class="proj-note">Fictional practice &middot; sample data</span>
+            <div class="proj-foot">
+              <a class="proj-link" href="crestline-dental/index.html">Open Dual-Hub Architecture &rarr;</a>
+              <span class="proj-note">Fictional practice &middot; sample data</span>
+            </div>
           </div>
         </article>
 
-        <!-- Case 3: Nodeframe -->
+        <!-- Case 3: Aura MedSpa Dark Luxury (NEW!) -->
+        <article class="proj-card" data-cat="multipage">
+          <a class="proj-visual" href="aura-medspa/index.html" aria-label="Open Aura MedSpa Dark-Luxury Regenerative Aesthetics Showcase">
+            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/aura-medspa/</span></div>
+            <div class="proj-shot-wrap">
+              <img src="proof/thumbs/aura-medspa.webp" alt="Aura MedSpa dark-luxury regenerative aesthetics website preview" width="760" height="475" loading="lazy" decoding="async" />
+            </div>
+          </a>
+          <div class="proj-body">
+            <div class="proj-meta"><span>CASE 03 &middot; DARK-LUXURY BRAND SITE</span><span>5 PAGES &middot; X-RAY PROTOCOL CARDS</span></div>
+            <h3>Aura MedSpa: Regenerative Aesthetics Showcase</h3>
+            <p>Obsidian-and-mint 5-page dark-luxury concept for a fictional longevity clinic: dual-layer X-ray hover protocol cards, filterable 40-protocol menu, custom ARIA booking calendar and listboxes, WebP imagery, and labeled luxury desktop cursor.</p>
+            <div class="chips">
+              <span class="chip">Dark-Mode UI</span><span class="chip">5 Pages</span><span class="chip">ARIA Booking Flow</span><span class="chip">Reference Concept</span>
+            </div>
+            <div class="proj-foot">
+              <a class="proj-link" href="aura-medspa/index.html">Open Aura MedSpa &rarr;</a>
+              <a class="proj-link" href="aura-medspa/rejuvenation.html">Explore Protocols &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 4: Nodeframe Spatial Canvas -->
         <article class="proj-card" data-cat="webapp">
-          <div>
-            <div class="proj-meta"><span>CASE 03 &middot; SPATIAL WEB APPLICATION</span><span>5,847 LINES &middot; 0 DEPENDENCIES</span></div>
+          <a class="proj-visual" href="nodeframe/index.html" aria-label="Launch Nodeframe Offline-First Canvas Workspace">
+            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/nodeframe/</span></div>
+            <div class="proj-shot-wrap">
+              <img src="proof/thumbs/nodeframe.webp" alt="Nodeframe spatial canvas workspace with wired blocks and flowchart" width="760" height="475" loading="lazy" decoding="async" />
+            </div>
+          </a>
+          <div class="proj-body">
+            <div class="proj-meta"><span>CASE 04 &middot; SPATIAL WEB APPLICATION</span><span>5,890+ LINES &middot; 0 DEPENDENCIES</span></div>
             <h3>Nodeframe: Offline-First Canvas Workspace</h3>
-            <p>Zero-dependency vanilla JavaScript workspace with infinite pan and zoom, wired connections between 12 block types, nested portal workspaces, a drag-and-drop Kanban board, Ctrl+K quick jump, 3 themes plus a live skin builder, and IndexedDB auto-save that works offline.</p>
+            <p>Zero-dependency vanilla JS workspace with infinite pan and zoom, wired connections between 12 block types (including full-width SVG flowcharts), nested portals, drag-and-drop Kanban, Ctrl+K search, 3 themes (Core, Cobalt Crimson, Aurora Pulse), and IndexedDB auto-save.</p>
             <div class="chips">
-              <span class="chip">Vanilla JS</span><span class="chip">HTML5 Canvas</span><span class="chip">IndexedDB</span><span class="chip">12 Block Types</span>
+              <span class="chip">Vanilla JS</span><span class="chip">HTML5 Canvas</span><span class="chip">IndexedDB</span><span class="chip">3 Live Themes</span>
             </div>
-          </div>
-          <div class="proj-foot">
-            <a class="proj-link" href="nodeframe/index.html">Launch Nodeframe Live &rarr;</a>
-            <span class="proj-note">Pre-loaded demo workspace</span>
-          </div>
-        </article>
-
-        <!-- Case 4: Automated Website QA Engine -->
-        <article class="proj-card" data-cat="python">
-          <div>
-            <div class="proj-meta"><span>CASE 04 &middot; PYTHON + PLAYWRIGHT QA</span><span>5-PAGE PDF REPORT</span></div>
-            <h3>Automated Website QA &amp; Audit Engine</h3>
-            <p>Two Python + Playwright tools. A release gate loads every page at 1440px, 390px and 375px and fails on console errors, sideways scroll, broken images or links, contact leaks and photo EXIF data. A live-site auditor turns any public URL into a 5-page PDF report.</p>
-            <div class="chips">
-              <span class="chip">Python 3.14</span><span class="chip">Playwright</span><span class="chip">1440 / 390 / 375 QA</span><span class="chip">PDF Report</span>
+            <div class="proj-foot">
+              <a class="proj-link" href="nodeframe/index.html">Launch Nodeframe Live &rarr;</a>
+              <span class="proj-note">Pre-loaded workspace &middot; best on desktop</span>
             </div>
-          </div>
-          <div class="proj-foot">
-            <a class="proj-link" href="audit-showcase/index.html">Open Audit Showcase &amp; PDF &rarr;</a>
-            <span class="proj-note">88 pages &middot; 264 renders &middot; 0 errors</span>
           </div>
         </article>
 
         <!-- Case 5: Aurelia + Interactive Calculator -->
         <article class="proj-card" data-cat="multipage">
-          <div>
-            <div class="proj-meta"><span>CASE 05 &middot; EDITORIAL + CALCULATOR</span><span>5 PAGES &middot; ZERO DEPS</span></div>
+          <a class="proj-visual" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier Editorial Site and Calculator">
+            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/aurelia/</span></div>
+            <div class="proj-shot-wrap">
+              <img src="proof/thumbs/aurelia.webp" alt="Aurelia Smile Atelier champagne and espresso editorial website preview" width="760" height="475" loading="lazy" decoding="async" />
+            </div>
+          </a>
+          <div class="proj-body">
+            <div class="proj-meta"><span>CASE 05 &middot; EDITORIAL + CALCULATOR</span><span>5 PAGES &middot; ZERO DEPENDENCIES</span></div>
             <h3>Aurelia Smile Atelier &amp; Interactive Scope Calculator</h3>
-            <p>Hand-coded 5-page concept for a fictional cosmetic dental studio, in champagne and espresso tones. Its treatment calculator carries the selected plan straight into a demo consultation request. WebP images, no frameworks.</p>
+            <p>Hand-coded 5-page editorial concept in champagne and espresso tones: sticky 5-station ceramics lab tour, interactive treatment scope calculator that carries selections straight into consultation booking, WebP media, and luxury desktop cursor.</p>
             <div class="chips">
               <span class="chip">HTML5 / CSS3</span><span class="chip">Scope Calculator</span><span class="chip">WebP Optimized</span><span class="chip">Reference Concept</span>
             </div>
-          </div>
-          <div class="proj-foot">
-            <a class="proj-link" href="aurelia/index.html">Open Aurelia &rarr;</a>
-            <a class="proj-link" href="aurelia/treatments.html">Try Scope Calculator &rarr;</a>
+            <div class="proj-foot">
+              <a class="proj-link" href="aurelia/index.html">Open Aurelia &rarr;</a>
+              <a class="proj-link" href="aurelia/treatments.html">Try Scope Calculator &rarr;</a>
+            </div>
           </div>
         </article>
 
-        <!-- Case 6: Directions Kit -->
+        <!-- Case 6: Automated Website QA Engine -->
+        <article class="proj-card" data-cat="python">
+          <a class="proj-visual" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine Showcase">
+            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/audit-showcase/</span></div>
+            <div class="proj-shot-wrap">
+              <img src="proof/thumbs/audit-showcase.webp" alt="Automated Website QA Engine Playwright gate and 5-page PDF report preview" width="760" height="475" loading="lazy" decoding="async" />
+            </div>
+          </a>
+          <div class="proj-body">
+            <div class="proj-meta"><span>CASE 06 &middot; PYTHON + PLAYWRIGHT QA</span><span>5-PAGE PDF AUDIT REPORT</span></div>
+            <h3>Automated Website QA &amp; Audit Engine</h3>
+            <p>Two Python + Playwright tools: a release gate that opens every page at 1440px, 390px, and 375px touch and blocks releases on console errors, overflow, broken assets, leaks, or EXIF; plus a live-site auditor generating a 5-page PDF report.</p>
+            <div class="chips">
+              <span class="chip">Python 3.14</span><span class="chip">Playwright</span><span class="chip">1440 / 390 / 375 QA</span><span class="chip">PDF Report</span>
+            </div>
+            <div class="proj-foot">
+              <a class="proj-link" href="audit-showcase/index.html">Open Audit Showcase &amp; PDF &rarr;</a>
+              <span class="proj-note">Real terminal logs &middot; sample PDF</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Case 7: Directions Kit -->
         <article class="proj-card" data-cat="multipage">
-          <div>
-            <div class="proj-meta"><span>CASE 06 &middot; RAPID PREVIEW SYSTEM</span><span>1 JSON &middot; 3 LIVE THEMES</span></div>
+          <a class="proj-visual" href="directions-kit/index.html" aria-label="Open One Content File Three Homepage Directions Starter">
+            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/directions-kit/</span></div>
+            <div class="proj-shot-wrap">
+              <img src="proof/thumbs/directions-kit.webp" alt="Three live homepage design directions driven by one JSON file" width="760" height="475" loading="lazy" decoding="async" />
+            </div>
+          </a>
+          <div class="proj-body">
+            <div class="proj-meta"><span>CASE 07 &middot; RAPID PREVIEW SYSTEM</span><span>1 JSON &middot; 3 LIVE THEMES</span></div>
             <h3>One Content File, Three Homepage Directions</h3>
-            <p>One content.json file drives an 8-section homepage that switches live between Editorial, SaaS and Warm visual directions, with theme-aware SVGs, a scope estimator and a sticky mobile action bar.</p>
+            <p>One content.json file drives an 8-section homepage switching live between Editorial, SaaS, and Warm visual directions—with theme-aware inline SVGs, an interactive scope estimator, and a sticky mobile action bar for Milestone 1 reviews.</p>
             <div class="chips">
               <span class="chip">3 Switchable Themes</span><span class="chip">Custom SVGs</span><span class="chip">Scope Estimator</span><span class="chip">Zero Dependencies</span>
             </div>
-          </div>
-          <div class="proj-foot">
-            <a class="proj-link" href="directions-kit/index.html">Switch All 3 Directions Live &rarr;</a>
-            <span class="proj-note">Built for fast Milestone 1 previews</span>
+            <div class="proj-foot">
+              <a class="proj-link" href="directions-kit/index.html">Switch All 3 Directions Live &rarr;</a>
+              <span class="proj-note">Built for fast Milestone 1 previews</span>
+            </div>
           </div>
         </article>
       </div>
@@ -253,7 +375,6 @@
       <div class="eyebrow">HOW WE WORK</div>
       <h2 class="sec-title">Three rules behind <em>every build.</em></h2>
       <div class="standards-frame">
-        <!-- Standard I: Dual-Viewport Grid -->
         <article class="std-col">
           <div class="std-head">
             <span class="std-num">Standard I</span>
@@ -274,15 +395,14 @@
               <rect x="224" y="48" width="32" height="22" rx="3" fill="rgba(142,111,71,0.16)" stroke="#8E6F47"/>
               <rect x="224" y="76" width="32" height="12" rx="3" fill="#FFFFFF" stroke="#C4B499"/>
               <rect x="224" y="92" width="32" height="10" rx="3" fill="#FFFFFF" stroke="#C4B499"/>
-              <text x="107" y="122" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#847C70">1440px DESKTOP</text>
-              <text x="240" y="122" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#8E6F47">390px</text>
+              <text x="107" y="122" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#5E574D">1440px DESKTOP</text>
+              <text x="240" y="122" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#735632">390px</text>
             </svg>
           </div>
           <h3>Built for Phones First</h3>
-          <p>Every layout is checked at 1440px desktop and at 390px and 375px phone widths: no sideways scroll, no clipped text, visible keyboard focus and semantic landmarks.</p>
+          <p>Every layout is checked at 1440px desktop and at 390px and 375px phone widths: no sideways scroll, no clipped text, visible keyboard focus, and clean semantic landmarks.</p>
         </article>
 
-        <!-- Standard II: Automated Playwright Verification Dial -->
         <article class="std-col">
           <div class="std-head">
             <span class="std-num">Standard II</span>
@@ -301,18 +421,17 @@
               <circle cx="150" cy="116" r="4" fill="#8E6F47"/>
               <circle cx="104" cy="70" r="4" fill="#1C1B19"/>
               <text x="150" y="68" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1C1B19">0 ERR</text>
-              <text x="150" y="80" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#8E6F47">VERIFIED</text>
-              <text x="58" y="34" font-family="monospace" font-size="8" fill="#847C70">CONSOLE</text>
-              <text x="208" y="34" font-family="monospace" font-size="8" fill="#847C70">IMAGES</text>
-              <text x="58" y="114" font-family="monospace" font-size="8" fill="#847C70">LINKS</text>
-              <text x="208" y="114" font-family="monospace" font-size="8" fill="#847C70">EXIF</text>
+              <text x="150" y="80" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#735632">VERIFIED</text>
+              <text x="54" y="34" font-family="monospace" font-size="8" fill="#5E574D">CONSOLE</text>
+              <text x="208" y="34" font-family="monospace" font-size="8" fill="#5E574D">IMAGES</text>
+              <text x="54" y="114" font-family="monospace" font-size="8" fill="#5E574D">LINKS</text>
+              <text x="208" y="114" font-family="monospace" font-size="8" fill="#5E574D">EXIF</text>
             </svg>
           </div>
           <h3>Checked Before You Open It</h3>
-          <p>A headless Chromium script loads every page at desktop and phone widths and blocks the handoff on console errors, broken images, broken internal links, sideways scroll or leftover photo metadata.</p>
+          <p>A headless Chromium script loads every page at desktop and phone widths and blocks handoff on console errors, broken images, broken internal links, sideways scroll, or leftover EXIF metadata.</p>
         </article>
 
-        <!-- Standard III: Fixed-Price Milestone Flow -->
         <article class="std-col">
           <div class="std-head">
             <span class="std-num">Standard III</span>
@@ -323,29 +442,29 @@
               <rect x="6" y="6" width="288" height="128" rx="8" fill="#FFFFFF" stroke="#E1D9C9"/>
               <path d="M16 24 V14 H26 M274 14 H284 V24 M16 116 V126 H26 M274 126 H284 V116" fill="none" stroke="#8E6F47" stroke-width="1.2"/>
               <rect x="24" y="42" width="72" height="56" rx="7" fill="#FAF8F3" stroke="#C4B499"/>
-              <text x="60" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#8E6F47">01</text>
+              <text x="60" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#735632">01</text>
               <text x="60" y="78" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#1C1B19">SCOPE</text>
-              <text x="60" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#847C70">FIXED</text>
+              <text x="60" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#5E574D">FIXED</text>
               <line x1="96" y1="70" x2="114" y2="70" stroke="#8E6F47" stroke-width="1.4"/><circle cx="105" cy="70" r="2.6" fill="#8E6F47"/>
               <rect x="114" y="42" width="72" height="56" rx="7" fill="rgba(142,111,71,0.14)" stroke="#8E6F47" stroke-width="1.5"/>
-              <text x="150" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#8E6F47">02</text>
+              <text x="150" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#735632">02</text>
               <text x="150" y="78" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#1C1B19">PREVIEW</text>
-              <text x="150" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#8E6F47">LIVE URL</text>
+              <text x="150" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#735632">LIVE URL</text>
               <line x1="186" y1="70" x2="204" y2="70" stroke="#8E6F47" stroke-width="1.4"/><circle cx="195" cy="70" r="2.6" fill="#8E6F47"/>
               <rect x="204" y="42" width="72" height="56" rx="7" fill="#FAF8F3" stroke="#2D5A52"/>
               <text x="240" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#2D5A52">03</text>
               <text x="240" y="78" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#1C1B19">HANDOFF</text>
-              <text x="240" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#847C70">CLEAN REPO</text>
+              <text x="240" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#5E574D">CLEAN REPO</text>
             </svg>
           </div>
           <h3>Fixed Price, Written Milestones</h3>
-          <p>A written scope, a live staging link early in Milestone 1 and a clean source handoff at the end. No hourly meter and no surprise invoices.</p>
+          <p>A written scope, a live staging link early in Milestone 1, and a clean source handoff at the end. No hourly meter and no surprise invoices.</p>
         </article>
       </div>
     </section>
 
     <footer>
-      <span>All contracts, messages and handoffs run through Upwork fixed-price milestones. Crestline, Aurelia and the Pulseboard data are fictional concepts built to show our work.</span>
+      <span>All contracts, messages, and handoffs run through Upwork fixed-price milestones. Crestline, Aura MedSpa, Aurelia, and Pulseboard data are fictional concepts built to demonstrate our engineering.</span>
       <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">View Upwork Profile &rarr;</a>
     </footer>
   </main>

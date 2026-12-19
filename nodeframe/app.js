@@ -8,7 +8,7 @@ var MIN_ZOOM = 0.1;
 var MAX_ZOOM = 4;
 var GRID_BASE_SPACING = 40;
 var STORAGE_VERSION = 2;
-var THEME_ORDER = ['core','daylight','aurora'];
+var THEME_ORDER = ['core','cobalt','aurora'];
 var MINIMIZED_WIDTH = 168;
 var MINIMIZED_HEIGHT = 40;
 
@@ -88,42 +88,47 @@ var THEMES = {
     chromeOverlayMid: 'rgba(255,255,255,0.07)',
     chromeOverlayStrong: 'rgba(255,255,255,0.10)'
   },
-  daylight: {
-    /* Architectural studio light palette: crisp warm paper, high-contrast
-       charcoal typography, and precision bronze-gold registration lines. */
-    name: 'Daylight', glow: false, laserPulse: false, bgSpotlight: false, bgSpotlightCenter: null,
-    kitStripes: false, sparkle: false, edgeGradientStops: null,
-    bg: '#F4F1EA',
-    gridDot: 'rgba(28,27,25,0.12)',
-    gridDotStrong: 'rgba(142,111,71,0.22)',
-    nodeBg: '#FFFFFF',
-    nodeBorder: '#D5CBB8',
-    nodeGlow: '#8E6F47',
-    nodeShadowColor: 'rgba(28,27,25,0.10)',
-    nodeBoxShadow: '0 8px 24px rgba(28,27,25,0.08), 0 1px 2px rgba(28,27,25,0.06)',
-    nodeHeaderText: '#1C1B19',
-    nodeBodyText: '#3F3B34',
-    nodePlaceholder: '#7E7669',
-    edgeColor: '#8E6F47',
-    edgeGlow: 'transparent',
-    portFill: '#FFFFFF',
-    portBorder: '#8E6F47',
-    portGlow: 'transparent',
-    panelBg: 'rgba(255,255,255,0.92)',
-    panelBorder: 'rgba(142,111,71,0.32)',
-    panelText: '#1C1B19',
-    accent: '#8E6F47',
-    accent2: '#6B5232',
-    accentSoft: 'rgba(142,111,71,0.12)',
-    selectionRing: '#8E6F47',
-    scrollbarThumb: 'rgba(142,111,71,0.35)',
-    headerBorder: 'rgba(28,27,25,0.10)',
-    chromeBg: 'rgba(255,255,255,0.88)',
-    chromeBorder: 'rgba(28,27,25,0.14)',
-    chromeBorderHover: 'rgba(142,111,71,0.45)',
-    chromeOverlayWeak: 'rgba(28,27,25,0.03)',
-    chromeOverlayMid: 'rgba(28,27,25,0.06)',
-    chromeOverlayStrong: 'rgba(28,27,25,0.09)'
+  cobalt: {
+    /* Spectacle dark-stadium palette: deep midnight navy, subtle vertical
+       crimson-and-cobalt ambient stripes, drifting gold sparkle particles,
+       tri-color gradient edges with traveling laser pulse, and a gold trim
+       along the top of every node. */
+    name: 'Cobalt Crimson', glow: true, laserPulse: true,
+    kitStripes: true, sparkle: true,
+    edgeGradientStops: [[0,'#004D98'],[0.5,'#EDBB00'],[1,'#A50044']],
+    bg: '#001433',
+    bgSpotlight: true,
+    bgSpotlightCenter: '#0d2d5c',
+    gridDot: 'rgba(165,0,68,0.28)',
+    gridDotStrong: 'rgba(0,77,152,0.34)',
+    nodeBg: 'rgba(0,20,51,0.92)',
+    nodeBorder: '#A50044',
+    nodeGlow: '#004D98',
+    nodeShadowColor: 'rgba(0,0,0,0.65)',
+    nodeBoxShadow: '0 0 24px 1px #004D98, 0 0 58px -10px #EDBB00, 0 20px 46px rgba(0,0,0,0.65)',
+    nodeHeaderText: '#fdf3e0',
+    nodeBodyText: '#cfe0f5',
+    nodePlaceholder: '#7f9cc4',
+    edgeColor: '#EDBB00',
+    edgeGlow: '#A50044',
+    portFill: '#001433',
+    portBorder: '#EDBB00',
+    portGlow: '#A50044',
+    panelBg: 'rgba(0,17,40,0.82)',
+    panelBorder: 'rgba(165,0,68,0.52)',
+    panelText: '#fdf3e0',
+    accent: '#A50044',
+    accent2: '#EDBB00',
+    accentSoft: 'rgba(165,0,68,0.22)',
+    selectionRing: '#EDBB00',
+    scrollbarThumb: 'rgba(0,77,152,0.55)',
+    headerBorder: 'rgba(255,255,255,0.10)',
+    chromeBg: 'rgba(12,18,34,0.72)',
+    chromeBorder: 'rgba(255,255,255,0.12)',
+    chromeBorderHover: 'rgba(237,187,0,0.42)',
+    chromeOverlayWeak: 'rgba(255,255,255,0.04)',
+    chromeOverlayMid: 'rgba(255,255,255,0.07)',
+    chromeOverlayStrong: 'rgba(255,255,255,0.11)'
   },
   aurora: {
     /* Spectral midnight slate with traveling laser-pulse signals along
@@ -272,6 +277,7 @@ window.addEventListener('resize', resizeCanvas);
    Theme engine — unchanged from Phase 1
    ===================================================================== */
 function applyTheme(key){
+  if (key === 'daylight' || key === 'barca') key = 'cobalt';
   var theme = THEMES[key];
   if (!theme) return;
   state.themeKey = key;
@@ -1993,38 +1999,81 @@ function buildFlowchartBody(node){
       return;
     }
     var positions = layoutFlowchart(parsed.nodes, parsed.edges);
-    var boxW = 108, boxH = 34, colGap = 28, rowGap = 50;
     var maxCols = 1, maxRow = 0;
     Object.keys(positions).forEach(function(n){
       var p = positions[n];
       if (p.count > maxCols) maxCols = p.count;
       if (p.row > maxRow) maxRow = p.row;
     });
-    var svgW = Math.max(240, maxCols * (boxW + colGap));
-    var svgH = (maxRow + 1) * (boxH + rowGap) + 20;
-    var centers = {};
-    parsed.nodes.forEach(function(n){
-      var p = positions[n];
-      var rowWidth = p.count * (boxW + colGap) - colGap;
-      var startX = (svgW - rowWidth) / 2;
-      var x = startX + p.col * (boxW + colGap);
-      var y = 16 + p.row * (boxH + rowGap);
-      centers[n] = { x: x + boxW/2, y: y + boxH/2, boxX: x, boxY: y };
-    });
     var markerId = 'fc-arrow-' + node.id;
-    var svg = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">';
-    svg += '<defs><marker id="' + markerId + '" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--accent-2)"/></marker></defs>';
-    parsed.edges.forEach(function(e){
-      var a = centers[e[0]], b = centers[e[1]];
-      if (!a || !b) return;
-      svg += '<line x1="' + a.x + '" y1="' + (a.y+boxH/2) + '" x2="' + b.x + '" y2="' + (b.y-boxH/2-4) + '" stroke="var(--accent-2)" stroke-width="1.5" marker-end="url(#' + markerId + ')" opacity="0.75"/>';
-    });
-    parsed.nodes.forEach(function(n){
-      var c = centers[n];
-      svg += '<rect x="' + c.boxX + '" y="' + c.boxY + '" width="' + boxW + '" height="' + boxH + '" rx="7" fill="var(--accent-soft)" stroke="var(--accent-2)" stroke-width="1.3"/>';
-      svg += '<text x="' + c.x + '" y="' + (c.y+4) + '" text-anchor="middle" font-size="10.5" fill="var(--node-header-text)" font-family="var(--font-sans)">' + escapeHtml(n).slice(0,14) + '</text>';
-    });
-    svg += '</svg>';
+    var svg = '';
+    var isLinearChain = (maxCols === 1 && parsed.nodes.length >= 3 && parsed.edges.length === parsed.nodes.length - 1);
+
+    if (isLinearChain){
+      /* Bold 2-row horizontal pipeline (left-to-right top row, smooth drop, bottom row) */
+      var nCount = parsed.nodes.length;
+      var topCols = Math.ceil(nCount / 2);
+      var boxW = 132, boxH = 44, gapX = 28, gapY = 48, padX = 16, padY = 18;
+      var svgW = padX * 2 + topCols * boxW + (topCols - 1) * gapX;
+      var rowsUsed = nCount > topCols ? 2 : 1;
+      var svgH = padY * 2 + rowsUsed * boxH + (rowsUsed - 1) * gapY;
+      var centers = {};
+      parsed.nodes.forEach(function(n, idx){
+        var row = idx < topCols ? 0 : 1;
+        var rowItems = row === 0 ? topCols : (nCount - topCols);
+        var colInRow = row === 0 ? idx : (idx - topCols);
+        var rowW = rowItems * boxW + (rowItems - 1) * gapX;
+        var startX = (svgW - rowW) / 2;
+        var bx = startX + colInRow * (boxW + gapX);
+        var by = padY + row * (boxH + gapY);
+        centers[n] = { x: bx + boxW/2, y: by + boxH/2, boxX: bx, boxY: by, row: row, idx: idx };
+      });
+      svg = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">';
+      svg += '<defs><marker id="' + markerId + '" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--accent-2)"/></marker></defs>';
+      parsed.edges.forEach(function(e){
+        var a = centers[e[0]], b = centers[e[1]];
+        if (!a || !b) return;
+        if (a.row === b.row){
+          svg += '<line x1="' + (a.boxX + boxW) + '" y1="' + a.y + '" x2="' + (b.boxX - 4) + '" y2="' + b.y + '" stroke="var(--accent-2)" stroke-width="2" marker-end="url(#' + markerId + ')" opacity="0.88"/>';
+        } else {
+          var midY = a.boxY + boxH + gapY / 2;
+          svg += '<path d="M' + a.x + ',' + (a.boxY + boxH) + ' L' + a.x + ',' + midY + ' L' + b.x + ',' + midY + ' L' + b.x + ',' + (b.boxY - 4) + '" fill="none" stroke="var(--accent-2)" stroke-width="2" stroke-linejoin="round" marker-end="url(#' + markerId + ')" opacity="0.88"/>';
+        }
+      });
+      parsed.nodes.forEach(function(n, idx){
+        var c = centers[n];
+        svg += '<rect x="' + c.boxX + '" y="' + c.boxY + '" width="' + boxW + '" height="' + boxH + '" rx="9" fill="var(--accent-soft)" stroke="var(--accent-2)" stroke-width="1.6"/>';
+        svg += '<text x="' + c.x + '" y="' + (c.y - 5) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--accent-2)" font-family="ui-monospace,monospace">0' + (idx + 1) + '</text>';
+        svg += '<text x="' + c.x + '" y="' + (c.y + 11) + '" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--node-header-text)" font-family="var(--font-sans)">' + escapeHtml(n).slice(0,16) + '</text>';
+      });
+      svg += '</svg>';
+    } else {
+      var boxW = 128, boxH = 40, colGap = 24, rowGap = 40;
+      var svgW = Math.max(280, maxCols * (boxW + colGap) + 16);
+      var svgH = (maxRow + 1) * (boxH + rowGap) + 12;
+      var centers = {};
+      parsed.nodes.forEach(function(n){
+        var p = positions[n];
+        var rowWidth = p.count * (boxW + colGap) - colGap;
+        var startX = (svgW - rowWidth) / 2;
+        var x = startX + p.col * (boxW + colGap);
+        var y = 14 + p.row * (boxH + rowGap);
+        centers[n] = { x: x + boxW/2, y: y + boxH/2, boxX: x, boxY: y };
+      });
+      svg = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet">';
+      svg += '<defs><marker id="' + markerId + '" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="var(--accent-2)"/></marker></defs>';
+      parsed.edges.forEach(function(e){
+        var a = centers[e[0]], b = centers[e[1]];
+        if (!a || !b) return;
+        svg += '<line x1="' + a.x + '" y1="' + (a.y+boxH/2) + '" x2="' + b.x + '" y2="' + (b.y-boxH/2-4) + '" stroke="var(--accent-2)" stroke-width="1.8" marker-end="url(#' + markerId + ')" opacity="0.85"/>';
+      });
+      parsed.nodes.forEach(function(n){
+        var c = centers[n];
+        svg += '<rect x="' + c.boxX + '" y="' + c.boxY + '" width="' + boxW + '" height="' + boxH + '" rx="8" fill="var(--accent-soft)" stroke="var(--accent-2)" stroke-width="1.5"/>';
+        svg += '<text x="' + c.x + '" y="' + (c.y+4.5) + '" text-anchor="middle" font-size="12" font-weight="600" fill="var(--node-header-text)" font-family="var(--font-sans)">' + escapeHtml(n).slice(0,16) + '</text>';
+      });
+      svg += '</svg>';
+    }
     svgWrap.innerHTML = svg;
   }
 
@@ -2800,7 +2849,7 @@ function drawGrid(){
   }
   ctx.fillRect(0, 0, w, h);
 
-  
+  if (theme.kitStripes) drawCobaltStripes(w, h);
 
   var spacing = GRID_BASE_SPACING;
   var screenSpacing = spacing * state.camera.scale;
@@ -2844,11 +2893,24 @@ function drawGrid(){
   }
   ctx.fill();
 
-  if (theme.sparkle) drawAuroraParticles(w, h);
+  if (theme.sparkle) drawAmbientParticles(w, h, theme);
+}
+
+function drawCobaltStripes(w, h){
+  var stripeWidth = 52;
+  ctx.save();
+  ctx.globalAlpha = 0.06;
+  for (var x = -stripeWidth; x < w + stripeWidth; x += stripeWidth * 2){
+    ctx.fillStyle = '#A50044';
+    ctx.fillRect(x, 0, stripeWidth, h);
+    ctx.fillStyle = '#004D98';
+    ctx.fillRect(x + stripeWidth, 0, stripeWidth, h);
+  }
+  ctx.restore();
 }
 
 /* =====================================================================
-   Aurora Pulse ambient particles — subtle upward-drifting telemetry motes
+   Ambient drift particles — gold motes on Cobalt Crimson, teal on Aurora
    ===================================================================== */
 var auroraParticles = null;
 function ensureAuroraParticles(w, h){
@@ -2863,17 +2925,18 @@ function ensureAuroraParticles(w, h){
     });
   }
 }
-function drawAuroraParticles(w, h){
+function drawAmbientParticles(w, h, theme){
   ensureAuroraParticles(w, h);
   var dt = lastDt || 0;
+  var gold = !!(theme && theme.kitStripes);
   ctx.save();
   auroraParticles.forEach(function(p){
     p.y -= p.speed * dt;
     if (p.y < -8){ p.y = h + 8; p.x = Math.random()*w; }
-    var twinkle = 0.25 + 0.35 * (0.5 + 0.5*Math.sin(animClock*2 + p.phase));
+    var twinkle = (gold ? 0.30 : 0.25) + 0.35 * (0.5 + 0.5*Math.sin(animClock*2 + p.phase));
     ctx.globalAlpha = twinkle;
-    ctx.fillStyle = '#2DD4BF';
-    ctx.shadowColor = '#38BDF8';
+    ctx.fillStyle = gold ? '#F0C674' : '#2DD4BF';
+    ctx.shadowColor = gold ? '#EDBB00' : '#38BDF8';
     ctx.shadowBlur = 7;
     ctx.beginPath();
     ctx.arc(p.x, p.y, p.size, 0, Math.PI*2);
@@ -4294,7 +4357,7 @@ function seedStarterWorkspace(){
       {
         id: nSpec2, type: 'flowchart', x: 50, y: -150, width: 340, height: 255, minimized: false,
         title: 'Design Token Pipeline', z: 2, taskId: null,
-        content: 'Tokens JSON -> CSS Vars\nCSS Vars -> Core Theme\nCSS Vars -> Daylight Theme\nCSS Vars -> Aurora Pulse'
+        content: 'Tokens JSON -> CSS Vars\nCSS Vars -> Core Theme\nCSS Vars -> Cobalt Crimson\nCSS Vars -> Aurora Pulse'
       }
     ],
     edges: [
@@ -4321,7 +4384,7 @@ function seedStarterWorkspace(){
     nextZ: 7,
     nodes: [
       {
-        id: nFlow, type: 'flowchart', x: -560, y: -275, width: 340, height: 265, minimized: false,
+        id: nFlow, type: 'flowchart', x: -580, y: -275, width: 365, height: 265, minimized: false,
         title: 'Launch Roadmap', z: 1, taskId: null,
         content: 'Architecture -> Beta Build\nBeta Build -> Playwright QA\nPlaywright QA -> Production\nProduction -> Cohort Review'
       },
