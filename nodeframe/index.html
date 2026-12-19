@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodeframe — Offline-First Spatial Canvas Workspace</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%23111019'/%3E%3Cg fill='none' stroke='%23A78BFA' stroke-width='1.6'%3E%3Crect x='3' y='3' width='5.5' height='5.5' rx='1.4'/%3E%3Crect x='11.5' y='11.5' width='5.5' height='5.5' rx='1.4'/%3E%3Cpath d='M8.5 5.75h3.5M5.75 8.5v4.25a2 2 0 0 0 2 2h3.75' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='14.25' cy='5.75' r='2.2' fill='%23A78BFA'/%3E%3C/svg%3E">
+  <meta name="description" content="Zero-dependency Vanilla JavaScript spatial workspace with infinite node canvas, 12 modular productivity blocks, nested portals, Kanban board, Ctrl+K command palette, and offline IndexedDB persistence." />
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+
+<body>
+
+  <canvas id="scene"></canvas>
+  <div id="world"></div>
+
+  <div id="toolbar" class="glass-panel" style="display:none;">
+    <span class="brand" aria-label="Nodeframe">
+      <svg class="brand-glyph" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <rect x="2" y="2" width="6" height="6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="12" y="12" width="6" height="6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="15" cy="5" r="2.4" fill="currentColor" opacity="0.85"/>
+        <path d="M8 5h4.6M5 8v5a2 2 0 0 0 2 2h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>Nodeframe</span>
+    </span>
+    <div class="tool-divider"></div>
+    <button id="btn-hub" class="tool-btn" type="button" title="Return to the Hub dashboard">
+      <span class="tool-icon">&#8962;</span><span>Hub</span>
+    </button>
+    <button id="btn-add-node" class="tool-btn" type="button" title="Create a new note in the center of the view">
+      <span class="tool-icon">&#10010;</span><span>New Node</span>
+    </button>
+    <button id="btn-save" class="tool-btn" type="button"
+      title="Export all workspaces and tasks to a JSON file">
+      <span class="tool-icon">&#8595;</span><span>Export JSON</span>
+    </button>
+    <button id="btn-load" class="tool-btn" type="button" title="Import workspaces from a JSON file">
+      <span class="tool-icon">&#8593;</span><span>Import JSON</span>
+    </button>
+    <div class="tool-divider"></div>
+    <button id="btn-tour" class="tool-btn" type="button" title="Play a guided tour of this canvas">
+      <span class="tool-icon">&#9654;</span><span>Play Tour</span>
+    </button>
+    <button id="btn-reset-view" class="tool-btn" type="button" title="Fit and center the canvas view">
+      <span class="tool-icon">&#10226;</span><span>Fit View</span>
+    </button>
+    <div class="tool-divider"></div>
+    <button id="btn-reader-mode" class="tool-btn" type="button"
+      title="Toggle Reader Mode (view-only: pan, zoom, and enter portals)">
+      <span class="tool-icon reader-mode-icon">
+        <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+          <path
+            d="M5 7V5a3 3 0 0 1 5.6-1.5.75.75 0 1 1-1.3.75A1.5 1.5 0 0 0 6.5 5v2H12a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h2z"
+            fill="currentColor" />
+        </svg>
+      </span>
+      <span>Reader Mode</span>
+    </button>
+    <div id="sync-status" class="sync-status" title="Auto-saved locally in IndexedDB">Saved</div>
+    <div id="zoom-indicator" class="zoom-indicator">100%</div>
+  </div>
+
+  <div id="theme-panel" class="glass-panel" style="display:none;">
+    <div class="panel-title">Themes</div>
+    <div id="theme-buttons"></div>
+    <button id="btn-create-skin" type="button" class="create-skin-btn">+ Create Skin</button>
+    <div id="skin-builder-modal" class="skin-builder-modal" hidden>
+      <input type="text" id="skin-name-input" class="skin-name-input" placeholder="Skin name" maxlength="24" aria-label="Custom skin name" />
+      <label class="skin-color-row"><span>Base Background</span><input type="color" id="skin-color-bg"
+          value="#0a0a10"></label>
+      <label class="skin-color-row"><span>Node Background</span><input type="color" id="skin-color-nodebg"
+          value="#17151f"></label>
+      <label class="skin-color-row"><span>Border / Accent</span><input type="color" id="skin-color-accent"
+          value="#8b5cf6"></label>
+      <label class="skin-color-row"><span>Glow Color</span><input type="color" id="skin-color-glow"
+          value="#35e8e0"></label>
+      <div class="skin-builder-actions">
+        <button id="btn-skin-cancel" type="button" class="skin-cancel-btn">Cancel</button>
+        <button id="btn-skin-save" type="button" class="skin-save-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tool-dock" class="glass-panel" role="toolbar" aria-label="Canvas block tools" style="display:none;"></div>
+
+  <div id="breadcrumb-bar" class="glass-panel" style="display:none;"></div>
+
+  <button id="shortcuts-btn" type="button" style="display:none;" aria-label="Keyboard shortcuts"
+    title="Dbl-click canvas: new node &#10;Drag a port: connect &bull; Click a wire: remove it&#10;Ctrl/Cmd+K: search &bull; Scroll: zoom &bull; Drag background: pan">?</button>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <div id="fullscreen-backdrop"></div>
+
+  <div id="command-palette-overlay" class="cp-overlay" hidden style="display:none;" role="dialog" aria-modal="true" aria-label="Search nodes">
+    <div class="cp-box">
+      <input id="cp-input" class="cp-input" type="text" placeholder="Search nodes on this canvas&hellip;"
+        autocomplete="off" aria-label="Search nodes on this canvas" />
+      <div id="cp-results" class="cp-results"></div>
+      <div class="cp-footer">Enter to jump &bull; Esc to close</div>
+    </div>
+  </div>
+
+  <main id="dashboard" class="dashboard">
+    <div class="dashboard-inner">
+      <header class="dashboard-header">
+        <div class="dashboard-brand-wrap">
+          <span class="brand dashboard-brand">
+            <svg class="brand-glyph" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
+              <rect x="2" y="2" width="6" height="6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="12" y="12" width="6" height="6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <circle cx="15" cy="5" r="2.4" fill="currentColor" opacity="0.85"/>
+              <path d="M8 5h4.6M5 8v5a2 2 0 0 0 2 2h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span>Nodeframe</span>
+          </span>
+          <span class="dashboard-subtitle">Offline-First Spatial Canvas &bull; Vanilla JS &bull; IndexedDB</span>
+        </div>
+        <div class="dashboard-actions">
+          <div class="dashboard-tabs" role="tablist" aria-label="Hub views">
+            <button class="dash-tab active" data-tab="workspaces" type="button" role="tab" aria-selected="true">Workspaces</button>
+            <button class="dash-tab" data-tab="tasks" type="button" role="tab" aria-selected="false">Tasks</button>
+          </div>
+          <button id="btn-reset-demo" class="dash-action-btn" type="button" title="Restore the clean starter demo workspace">Reset Demo</button>
+        </div>
+      </header>
+
+      <section class="hub-blueprint-bar" aria-label="Workspace architecture overview">
+        <div class="hub-blueprint-item">
+          <span class="hub-bp-label">ENGINE</span>
+          <span class="hub-bp-val">Zero Dependencies</span>
+        </div>
+        <div class="hub-blueprint-item">
+          <span class="hub-bp-label">BLOCKS</span>
+          <span class="hub-bp-val">12 Modular Tools</span>
+        </div>
+        <div class="hub-blueprint-item">
+          <span class="hub-bp-label">STORAGE</span>
+          <span class="hub-bp-val" id="hub-storage-badge">IndexedDB + JSON</span>
+        </div>
+        <div class="hub-blueprint-item">
+          <span class="hub-bp-label">NAVIGATION</span>
+          <span class="hub-bp-val">Ctrl+K &bull; Nested Portals</span>
+        </div>
+      </section>
+
+      <div id="dash-workspaces" class="dash-panel">
+        <div id="dashboard-breadcrumb" class="dashboard-breadcrumb"></div>
+        <div class="workspace-grid" id="workspace-grid"></div>
+      </div>
+      <div id="dash-tasks" class="dash-panel" hidden>
+        <div class="kanban-board" id="kanban-board"></div>
+      </div>
+
+      <footer class="dashboard-footer">
+        <span class="dashboard-footer-note">Client-side only &mdash; all edits persist locally in your browser via IndexedDB.</span>
+        <a class="dashboard-upwork-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">View Upwork Profile &rarr;</a>
+      </footer>
+    </div>
+  </main>
+
+  <input type="file" id="file-input" accept="application/json,.json" />
+
+  <script src="app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+{
+  "theme": "editorial",
+  "brand": {
+    "name": "Meridian Advisory",
+    "eyebrow": "RAPID PREVIEW BLUEPRINT · SAMPLE CLIENT",
+    "tagline": "Modern web architecture built for high-trust B2B teams.",
+    "badge": "Preview Concept — Sample Data"
+  },
+  "hero": {
+    "titleBefore": "Precision web craft that turns first visits into ",
+    "titleEmphasis": "qualified conversations.",
+    "subtitle": "Edit one JSON file, choose Editorial, SaaS, or Warm styling, and ship a custom, mobile-verified live preview link in 15 minutes.",
+    "primaryCta": "Open Preview Request",
+    "secondaryCta": "Inspect Architecture"
+  },
+  "trustMetrics": [
+    {
+      "value": "375px – 1440px",
+      "label": "Zero-Overflow Responsive Grid"
+    },
+    {
+      "value": "0 deps",
+      "label": "No Framework · No Build Step"
+    },
+    {
+      "value": "3 Themes",
+      "label": "Editorial · SaaS · Warm"
+    },
+    {
+      "value": "1 JSON",
+      "label": "Single-File Copy Configuration"
+    }
+  ],
+  "standards": [
+    {
+      "roman": "Standard I",
+      "tag": "MOBILE-FIRST STRUCTURE",
+      "title": "Built for 390px Phones First",
+      "body": "Typography, touch targets, and interactive drawers are proportioned for thumb ergonomics before scaling to desktop grids."
+    },
+    {
+      "roman": "Standard II",
+      "tag": "ARCHITECTURAL CLARITY",
+      "title": "Bespoke SVGs, Zero Bloat",
+      "body": "Theme-aware SVG diagrams explain process, scope, and deliverables visually without bloated third-party libraries."
+    },
+    {
+      "roman": "Standard III",
+      "tag": "FIXED-SCOPE HANDOFF",
+      "title": "Clean Source & Automated QA",
+      "body": "Every preview passes headless Playwright verification with zero console errors, zero horizontal overflow, and clean metadata."
+    }
+  ],
+  "services": [
+    {
+      "code": "01",
+      "title": "Flagship Redesign",
+      "summary": "Full visual overhaul of dated multi-page websites with preserved URLs and 301 redirect continuity.",
+      "timeline": "5–10 days"
+    },
+    {
+      "code": "02",
+      "title": "Interactive Landing Page",
+      "summary": "Conversion-focused single-page flagship with live scope estimator, custom SVG diagrams, and modal intake.",
+      "timeline": "3–5 days"
+    },
+    {
+      "code": "03",
+      "title": "Next.js Web Application",
+      "summary": "Typed React/Next.js dashboards, portals, and interactive calculators backed by clean APIs.",
+      "timeline": "1–2 weeks"
+    },
+    {
+      "code": "04",
+      "title": "Performance & CWV Rescue",
+      "summary": "Eliminate layout shifts, fix mobile regressions, and optimize images and fonts for 95+ speed scores.",
+      "timeline": "2–3 days"
+    }
+  ],
+  "processSteps": [
+    {
+      "num": "01",
+      "label": "SCOPE",
+      "detail": "Written brief & fixed milestones"
+    },
+    {
+      "num": "02",
+      "label": "LIVE PREVIEW",
+      "detail": "Clickable staging URL in 24–48h"
+    },
+    {
+      "num": "03",
+      "label": "QA & LAUNCH",
+      "detail": "Playwright check + clean repo handoff"
+    }
+  ],
+  "estimator": {
+    "eyebrow": "INTERACTIVE SCOPE PLANNER",
+    "title": "Estimate your ",
+    "titleEmphasis": "project footprint.",
+    "subtitle": "Toggle deliverables below to preview timeline and carry the selected scope straight into the consultation dialog.",
+    "options": [
+      {
+        "id": "hero",
+        "name": "Flagship Landing Page (6–8 Sections)",
+        "days": 3,
+        "tier": "Core"
+      },
+      {
+        "id": "subpages",
+        "name": "Additional Inner Pages (Up to 4)",
+        "days": 3,
+        "tier": "Expansion"
+      },
+      {
+        "id": "interactive",
+        "name": "Interactive Calculator / Custom SVG Tool",
+        "days": 2,
+        "tier": "Interactive"
+      },
+      {
+        "id": "migration",
+        "name": "SEO-Safe 301 Redirect & Metadata Map",
+        "days": 1,
+        "tier": "Migration"
+      },
+      {
+        "id": "qa",
+        "name": "Automated Playwright 1440px/390px/375px QA Suite",
+        "days": 1,
+        "tier": "Verification"
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "quote": "Having a working mobile preview in our hands within 48 hours made the entire decision effortless. Zero guesswork.",
+      "author": "Sample Review · Product Director"
+    },
+    {
+      "quote": "Clean code, clear written updates, and every single legacy link redirected cleanly on launch day.",
+      "author": "Sample Review · Operations Lead"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How fast can this starter kit be tailored to a real prospect?",
+      "a": "Update content.json with the client's brand, copy, and services, pick one of the 3 themes, and verify with ship_check.py in under 15 minutes."
+    },
+    {
+      "q": "Does the preview form transmit any data?",
+      "a": "No. The modal runs strictly in client-side preview mode so prospects can test interactions safely with zero backend dependencies."
+    },
+    {
+      "q": "Is the preview hidden from search engines?",
+      "a": "Yes. Every page ships with noindex, nofollow meta directives so private client previews never pollute search results."
+    }
+  ],
+  "cta": {
+    "eyebrow": "READY FOR PRODUCTION",
+    "title": "Review the live build before committing to launch.",
+    "button": "Open Preview Modal",
+    "upworkUrl": "https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5"
+  }
+}

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aurelia Smile Atelier client results — before and after gallery showcasing mastercrafted veneers, full-mouth reconstructions, and smile transformations in Beverly Hills." />
+  <meta name="theme-color" content="#FDFCF8" />
+  <title>Client Results | Aurelia Smile Atelier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1514'/%3E%3Cpath d='M9.5 24 16 8l6.5 16M12.2 18.6h7.6' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="luxury.css?v=12" />
+</head>
+<body>
+<div class="noise-overlay" aria-hidden="true"></div>
+  <span id="cur-ring" aria-hidden="true"><span id="cur-label"></span></span>
+  <span id="cur-dot" aria-hidden="true"></span>
+  <div class="page-wipe" aria-hidden="true">
+    <div class="page-wipe__panel"></div><div class="page-wipe__panel"></div>
+    <div class="page-wipe__panel"></div><div class="page-wipe__panel"></div>
+    <div class="page-wipe__panel"></div>
+  </div>
+  <div class="page-wipe__accent" aria-hidden="true"></div>
+
+  
+
+  <div class="concept-bar" role="region" aria-label="Concept site notice">
+    Concept site &middot; a fictional business designed by Engineering Portfolio to show our work
+  </div>
+
+  <!-- NAV -->
+  <nav class="site-nav" role="navigation" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-wordmark">
+        <span class="nav-wordmark__name">AURELIA</span>
+        <span class="nav-wordmark__sub">Smile Atelier</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Atelier</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="results.html" class="is-active">Results</a>
+        <a href="studio.html">Studio</a>
+        <a href="booking.html">Booking</a>
+      </div>
+      <a href="booking.html" class="nav-cta btn-magnetic" data-cursor="Book">
+        <span class="btn-magnetic__text">Request Consultation</span>
+      </a>
+        <button class="burger" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-cursor="">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ═══ PAGE HERO ═══ -->
+    <section class="section-lg pt-nav" style="padding-bottom:var(--space-12);" aria-labelledby="results-heading">
+      <div class="container" style="text-align:center;">
+        <span class="eyebrow fade-up">Atelier Portfolio</span>
+        <div class="divider-gold fade-up" style="margin:var(--space-3) auto;transition-delay:60ms;"></div>
+        <h1 id="results-heading" class="display-xl fade-up" style="transition-delay:120ms;max-width:860px;margin:0 auto var(--space-4);">
+          The Evidence Speaks in<br/>
+          <em style="font-style:italic;color:var(--gold-display);">Every Smile.</em>
+        </h1>
+        <p class="body-lg fade-up" style="max-width:580px;margin:0 auto;transition-delay:240ms;">
+          A curated selection of Atelier transformations — each a confidential
+          case study, each executed to the same ruthless standard.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══ VIDEO FEATURE ═══ -->
+    <section class="section-sm" style="background:var(--warm-cream);" aria-label="Atelier documentary film">
+      <div class="container" style="max-width:960px;">
+        <div style="position:relative;border-radius:var(--radius-xl);overflow:hidden;aspect-ratio:16/9;box-shadow:var(--shadow-xl);" class="scale-up">
+          <video
+            src="aurelia-documentary.mp4#t=1"
+            poster="images/atelier-film-poster.webp"
+            style="width:100%;height:100%;object-fit:cover;display:block;"
+            preload="none"
+            muted
+            playsinline
+          ></video>
+          <!-- Frosted overlay gradient -->
+          <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(26,21,20,0.88) 0%,rgba(26,21,20,0.55) 40%,rgba(26,21,20,0.18) 100%);" aria-hidden="true"></div>
+          <!-- Caption -->
+          <div class="video-caption" style="position:absolute;bottom:var(--space-6);left:var(--space-6); pointer-events:none;">
+            <p class="eyebrow" style="color:var(--champagne-pale);margin-bottom:var(--space-1);">Atelier Film</p>
+            <p class="video-title" style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:500;color:var(--alabaster);line-height:1.2;">Inside the Art of the<br/>Perfect Smile</p>
+          </div>
+          <!-- Play button -->
+          <button
+            class="play-btn"
+            data-modal-trigger
+            data-cursor="Film"
+            aria-label="Watch the Aurelia Atelier documentary — Inside the Art of the Perfect Smile"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 5v14l11-7z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ BEFORE / AFTER GALLERY ═══ -->
+    <section class="section" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow fade-up">Before &amp; After</span>
+          <div class="divider-gold fade-up" style="margin:var(--space-3) auto;transition-delay:60ms;"></div>
+          <h2 id="gallery-heading" class="display-md fade-up" style="transition-delay:120ms;">
+            Transformations That Defy Expectation.
+          </h2>
+        </div>
+
+        <div class="gallery-grid" data-stagger="80" data-stagger-target=".gallery-item">
+
+          <!-- Item 1 -->
+          <div class="gallery-item scale-up" style="transition-delay:0ms;" tabindex="0" role="img" aria-label="Full-mouth reconstruction — Client D.V., Sample case">
+            <img
+              src="images/Full-Mouth-Reconstruction.webp"
+              alt="Radiant full-mouth reconstruction result showing perfectly aligned white teeth"
+              width="600" height="750"
+              loading="lazy"
+            />
+            <div class="gallery-item__overlay">
+              <div>
+                <p class="gallery-item__caption">Full-Mouth Reconstruction</p>
+                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client D.V.</p>
+                <p class="gallery-item__sample">Sample case</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="gallery-item scale-up" style="transition-delay:80ms;" tabindex="0" role="img" aria-label="Mastercrafted veneers — Client C.M., Sample case">
+            <img
+              src="images/finalsmileportrait.webp"
+              alt="Smiling woman in a soft yellow sweater with an even, natural-looking veneer smile"
+              style="object-position:72% 50%;"
+              width="600" height="750"
+              loading="lazy"
+            />
+            <div class="gallery-item__overlay">
+              <div>
+                <p class="gallery-item__caption">Mastercrafted Veneers</p>
+                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client C.M. — 10 Feldspathic Veneers</p>
+                <p class="gallery-item__sample">Sample case</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="gallery-item scale-up" style="transition-delay:160ms;" tabindex="0" role="img" aria-label="Holistic whitening — Client R.T., Sample case">
+            <img
+              src="images/macro-lips-white-teeth-smile.webp"
+              alt="Luminous bright smile after six-session holistic whitening protocol"
+              width="600" height="750"
+              loading="lazy"
+            />
+            <div class="gallery-item__overlay">
+              <div>
+                <p class="gallery-item__caption">Holistic Whitening</p>
+                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client R.T. — Six-Session Programme</p>
+                <p class="gallery-item__sample">Sample case</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="gallery-item scale-up" style="transition-delay:0ms;" tabindex="0" role="img" aria-label="Digital smile design preview — Client A.K., Sample case">
+            <img
+              src="images/businessman-smile-modern-office.webp"
+              alt="Smiling bearded man in a charcoal blazer and open-collar white shirt seated in a modern glass-walled office holding a pen"
+              width="600" height="750"
+              loading="lazy"
+            />
+            <div class="gallery-item__overlay">
+              <div>
+                <p class="gallery-item__caption">Digital Smile Design</p>
+                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client A.K. — Design &amp; Execution</p>
+                <p class="gallery-item__sample">Sample case</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 5 -->
+          <div class="gallery-item scale-up" style="transition-delay:80ms;" tabindex="0" role="img" aria-label="Veneers and whitening combination — Client L.S., Sample case">
+            <img
+              src="images/elegant-woman-laughing-bright-white-smile.webp"
+              alt="Veneer and whitening combination case showing natural-looking bright smile"
+              width="600" height="750"
+              loading="lazy"
+            />
+            <div class="gallery-item__overlay">
+              <div>
+                <p class="gallery-item__caption">Veneers &amp; Whitening</p>
+                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client L.S. — Combination Protocol</p>
+                <p class="gallery-item__sample">Sample case</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Item 6 -->
+          <div class="gallery-item scale-up" style="transition-delay:160ms;" tabindex="0" role="img" aria-label="Full-mouth reconstruction — Client M.K., Sample case">
+            <img
+              src="images/senior-maperfec-teeth-healthy-smile.webp"
+              alt="Complete smile transformation from full-mouth reconstruction programme"
+              width="600" height="750"
+              loading="lazy"
+            />
+            <div class="gallery-item__overlay">
+              <div>
+                <p class="gallery-item__caption">Full-Mouth Reconstruction</p>
+                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client M.K. — Complete Protocol</p>
+                <p class="gallery-item__sample">Sample case</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ PROCESS TIMELINE ═══ -->
+    <section class="section" style="background:var(--warm-cream);" aria-labelledby="process-heading">
+      <div class="container" style="max-width:900px;">
+        <div class="section-header section-header--center">
+          <span class="eyebrow fade-up">The Aurelia Method</span>
+          <div class="divider-gold fade-up" style="margin:var(--space-3) auto;transition-delay:60ms;"></div>
+          <h2 id="process-heading" class="display-md fade-up" style="transition-delay:120ms;">
+            From First Consultation to Final Reveal.
+          </h2>
+        </div>
+
+        <div style="position:relative;" class="fade-up" style="transition-delay:200ms;">
+          <!-- Vertical line -->
+          <div style="position:absolute;left:19px;top:0;bottom:0;width:1px;background:var(--espresso-12);"></div>
+
+          <div style="display:flex;flex-direction:column;gap:var(--space-6);">
+
+            <div style="display:flex;gap:var(--space-5);align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:9999px;background:var(--champagne);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+                <span style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:700;color:var(--espresso);">01</span>
+              </div>
+              <div style="padding-top:6px;">
+                <h3 class="display-sm" style="margin-bottom:var(--space-2);">Private Atelier Consultation</h3>
+                <p class="body-base">A 90-minute, white-glove session with Dr. Marchand and the lead ceramicist. We photograph, scan, and analyse. No pressure. No upselling.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:var(--space-5);align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:9999px;background:var(--espresso);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+                <span style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:700;color:var(--alabaster);">02</span>
+              </div>
+              <div style="padding-top:6px;">
+                <h3 class="display-sm" style="margin-bottom:var(--space-2);">Digital Smile Design Session</h3>
+                <p class="body-base">Facial mapping, digital rendering, and wax mock-up fitting. You approve every millimetre before we proceed.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:var(--space-5);align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:9999px;background:var(--espresso);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+                <span style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:700;color:var(--alabaster);">03</span>
+              </div>
+              <div style="padding-top:6px;">
+                <h3 class="display-sm" style="margin-bottom:var(--space-2);">Atelier Lab Fabrication</h3>
+                <p class="body-base">Our master ceramicist hand-layers each porcelain component in the Beverly Hills atelier lab. Bespoke fabrication timeline per case.</p>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:var(--space-5);align-items:flex-start;">
+              <div style="width:40px;height:40px;border-radius:9999px;background:var(--champagne);display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1;">
+                <span style="font-family:var(--font-display);font-size:var(--text-sm);font-weight:700;color:var(--espresso);">04</span>
+              </div>
+              <div style="padding-top:6px;">
+                <h3 class="display-sm" style="margin-bottom:var(--space-2);">The Final Reveal</h3>
+                <p class="body-base">Placement, final polish, bite calibration, and your first look in the mirror. The moment everything changes.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:var(--space-10);" class="fade-up">
+          <a href="booking.html" class="btn-primary btn-magnetic" data-cursor="Book">
+            <span class="btn-magnetic__text">Begin Your Transformation</span>
+          </a>
+          </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ░░ VIDEO MODAL ░░ -->
+  <div class="modal-backdrop" id="video-modal" role="dialog" aria-modal="true" aria-label="Aurelia Atelier documentary film">
+    <div class="modal-inner">
+      <button class="modal-close" aria-label="Close film">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M1.5 1.5l15 15M16.5 1.5l-15 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="modal-video-wrap" data-cursor-off>
+        <!-- In a live deployment, replace src with an actual video URL -->
+        <video
+          controls
+          preload="none"
+          style="width:100%; height:100%; background:var(--espresso); outline:none;"
+        >
+          <source src="aurelia-documentary.mp4" type="video/mp4" />
+          <p style="color:var(--platinum-60);padding:var(--space-6);font-family:var(--font-body);">
+            Your browser does not support HTML5 video.
+          </p>
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-gold-line"></div>
+
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand__name" style="margin-bottom:2px;">AURELIA</p>
+          <p class="footer-brand__tag" style="margin-bottom:0;">Smile Atelier · Beverly Hills</p>
+          <h2 class="footer-top__title">Haute couture restorative dentistry in Beverly Hills.</h2>
+        </div>
+        <div class="footer-top__actions">
+          <a href="booking.html" class="btn-gold btn-magnetic" data-cursor="Book"><span class="btn-magnetic__text">Reserve Consultation</span></a>
+          <a href="booking.html" class="btn-ghost" style="color:var(--alabaster);border-color:rgba(197,160,89,0.4);" data-cursor="Call">Interactive Demo Booking</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col__title">Beverly Hills Atelier</p>
+          <p style="font-size:14px;color:rgba(253,252,248,0.68);line-height:1.7;max-width:34ch;margin-bottom:14px;">
+            Hand-layered master porcelain, digital facial proportioning, and strictly private suite attendance.
+          </p>
+          <address class="footer-brand__address" style="font-style:normal;color:var(--alabaster);font-size:13.5px;line-height:1.6;">
+            Beverly Hills, California
+          </address>
+        </div>
+
+        <div class="footer-cols-pair">
+          <div>
+            <p class="footer-col__title">Treatments</p>
+            <ul class="footer-links">
+              <li><a href="treatments.html" data-cursor="Open">Digital Smile Design</a></li>
+              <li><a href="treatments.html" data-cursor="Open">Holistic Whitening</a></li>
+              <li><a href="treatments.html" data-cursor="Open">Mastercrafted Veneers</a></li>
+              <li><a href="treatments.html" data-cursor="Open">Full-Mouth Reconstruction</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col__title">Atelier</p>
+            <ul class="footer-links">
+              <li><a href="index.html" data-cursor="Open">Philosophy</a></li>
+              <li><a href="studio.html" data-cursor="Open">The Studio</a></li>
+              <li><a href="results.html" data-cursor="Open">Before &amp; After</a></li>
+              <li><a href="booking.html" data-cursor="Book">Private Booking</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-hours-card">
+          <p class="footer-col__title" style="margin-bottom:10px;">Suite Hours</p>
+          <div class="footer-hours-row"><span>Mon – Thu</span><strong>9:00 AM – 6:00 PM</strong></div>
+          <div class="footer-hours-row"><span>Friday</span><strong>9:00 AM – 4:00 PM</strong></div>
+          <div class="footer-hours-row"><span>Weekend</span><strong>Private Charter</strong></div>
+          <a href="booking.html" style="display:inline-block;margin-top:12px;font-size:13.5px;color:var(--champagne);text-decoration:none;font-weight:500;" data-cursor="Call">Interactive Demo Booking</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aurelia Smile Atelier. All rights reserved.</p>
+        <p>Fictional Studio Reference Architecture · 5-Page Showcase</p>
+      </div>
+    </div>
+  <div style="max-width:1280px;margin:18px auto 0;padding:14px 24px 0;border-top:1px solid rgba(197,160,89,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;opacity:0.85;"><span>Reference concept &mdash; fictional brand and sample data.</span><a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="color:#d5b473;text-decoration:none;font-weight:600;">View Upwork Profile &rarr;</a></div>
+  </footer>
+
+  <script src="engine.js?v=11"></script>
+
+  <!-- FULLSCREEN LUXURY MOBILE MENU -->
+  <div class="menu" id="mobile-menu" data-open="false" aria-hidden="true" inert>
+    <div class="menu__top">
+      <a href="index.html" class="nav-wordmark">
+        <span class="nav-wordmark__name">AURELIA</span>
+        <span class="nav-wordmark__sub">Smile Atelier</span>
+      </a>
+      <button type="button" class="menu-close-btn" id="mobile-close" aria-label="Close menu" data-cursor="">Close</button>
+    </div>
+    <nav class="menu__links" aria-label="Mobile navigation">
+      <a class="menu__link" href="index.html"><span>Atelier</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link" href="treatments.html"><span>Treatments</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link is-active" href="results.html"><span>Results</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link" href="studio.html"><span>The Studio</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link" href="booking.html"><span>Private Booking</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+    </nav>
+    <div class="menu__foot">
+      <a href="booking.html" data-cursor="Call">Interactive Demo Booking</a>
+      <span class="menu__foot-note">Beverly Hills, California</span>
+    </div>
+  </div>
+
+</body>
+</html>

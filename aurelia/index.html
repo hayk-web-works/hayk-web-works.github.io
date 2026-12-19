@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aurelia Smile Atelier — Ultra-luxury cosmetic dentistry in Beverly Hills, California. Mastercrafted veneers, full-mouth reconstructions, and digital smile design." />
+  <meta name="theme-color" content="#FDFCF8" />
+  <title>Aurelia Smile Atelier | The Architecture of a Flawless Smile</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1514'/%3E%3Cpath d='M9.5 24 16 8l6.5 16M12.2 18.6h7.6' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="luxury.css?v=12" />
+  <!-- CRITICAL: mobile overrides for the new services grid -->
+  <style>
+    @media (max-width: 900px) {
+      #new-services-grid {
+        flex-direction: column !important;
+      }
+      #new-services-grid > a {
+        height: auto !important;
+        min-height: 200px !important;
+        flex: none !important;
+        width: 100% !important;
+      }
+      #new-services-grid > a > p {
+        -webkit-line-clamp: unset !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body>
+<!-- ░░ NOISE OVERLAY ░░ -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- ░░ CUSTOM CURSOR ░░ -->
+  <span id="cur-ring" aria-hidden="true"><span id="cur-label"></span></span>
+  <span id="cur-dot" aria-hidden="true"></span>
+
+  <!-- ░░ PAGE WIPE ░░ -->
+  <div class="page-wipe" aria-hidden="true">
+    <div class="page-wipe__panel"></div>
+    <div class="page-wipe__panel"></div>
+    <div class="page-wipe__panel"></div>
+    <div class="page-wipe__panel"></div>
+    <div class="page-wipe__panel"></div>
+  </div>
+  <div class="page-wipe__accent" aria-hidden="true"></div>
+
+  <!-- ░░ CONCEPT BAR ░░ -->
+  <div class="concept-bar" role="region" aria-label="Concept site notice">
+    Concept site &middot; a fictional business designed by Engineering Portfolio to show our work
+  </div>
+
+  <!-- ░░ NAV ░░ -->
+  <nav class="site-nav" role="navigation" aria-label="Primary navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-wordmark" aria-label="Aurelia Smile Atelier — Home">
+        <span class="nav-wordmark__name">AURELIA</span>
+        <span class="nav-wordmark__sub">Smile Atelier</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html"      class="is-active">Atelier</a>
+        <a href="treatments.html">Treatments</a>
+        <a href="results.html">Results</a>
+        <a href="studio.html">Studio</a>
+        <a href="booking.html">Booking</a>
+      </div>
+      <a href="booking.html" class="nav-cta btn-magnetic" data-cursor="Book">
+        <span class="btn-magnetic__text">Request Consultation</span>
+      </a>
+        <button class="burger" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" data-cursor="">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+
+    <!-- ═══════════════════════════════════════
+         HERO
+    ════════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-headline">
+      <div class="hero__bg" aria-hidden="true">
+        <img
+          src="images/luxuryhotelreceptiondeskwhitemarble.webp"
+          alt=""
+          width="1600"
+          height="1000"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__tagline">Beverly Hills, California</p>
+
+        <h1 id="hero-headline" class="display-xl"  style="margin-bottom:var(--space-4);">
+          We Do Not Just Treat Teeth. We Curate Confidence.
+        </h1>
+
+        <p class="hero__hook">
+          "The Architecture of a Flawless Smile."
+        </p>
+
+        <div class="hero__actions">
+          <a href="booking.html" class="btn-primary btn-magnetic" data-cursor="Book"><span class="btn-magnetic__text">Begin Your Atelier Journey</span></a>
+          <a href="treatments.html" class="btn-gold btn-magnetic" data-cursor="Explore"><span class="btn-magnetic__text">View Treatments</span></a>
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ═══════════════════════════════════════
+         TRUST SIGNALS
+    ════════════════════════════════════════ -->
+    <section class="section-sm" aria-label="Practice highlights">
+      <div class="container">
+        <div class="trust-row">
+          <div class="trust-item fade-up" style="transition-delay:0ms;">
+            <span class="trust-item__number">Private</span>
+            <span class="trust-item__label">Atelier Suites</span>
+          </div>
+          <div class="trust-item__sep" aria-hidden="true"></div>
+          <div class="trust-item fade-up" style="transition-delay:80ms;">
+            <span class="trust-item__number">In-House</span>
+            <span class="trust-item__label">Ceramics Lab</span>
+          </div>
+          <div class="trust-item__sep" aria-hidden="true"></div>
+          <div class="trust-item fade-up" style="transition-delay:160ms;">
+            <span class="trust-item__number">3D Scans</span>
+            <span class="trust-item__label">No Impressions</span>
+          </div>
+          <div class="trust-item__sep" aria-hidden="true"></div>
+          <div class="trust-item fade-up" style="transition-delay:240ms;">
+            <span class="trust-item__number">Bespoke</span>
+            <span class="trust-item__label">Smile Design</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         PHILOSOPHY
+    ════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="philosophy-heading">
+      <div class="container">
+        <div class="philosophy-layout">
+          <!-- Image -->
+          <div class="philosophy-img-wrap scale-up" data-reveal="zoom">
+            <img
+              src="images/white-rose-background-concept.webp"
+              alt="Aurelia Smile Atelier treatment suite — a serene, sunlit space of marble and precision"
+              width="900"
+              height="1200"
+              loading="lazy"
+            />
+            <div class="philosophy-img-badge glass-card-dark" style="padding:var(--space-4) var(--space-5);">
+              <p class="eyebrow" style="color:var(--champagne);margin-bottom:6px;">Atelier Standard</p>
+              <p style="color:var(--alabaster);font-family:var(--font-display);font-size:var(--text-lg);font-weight:500;line-height:1.3;">
+                Where precision meets poetry.
+              </p>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <div class="philosophy-content">
+            <span class="eyebrow fade-up">Our Philosophy</span>
+            <div class="divider-gold fade-up" style="transition-delay:60ms;"></div>
+            <h2 id="philosophy-heading" class="display-md fade-up" style="transition-delay:120ms;">
+              Beauty Rooted in Biological Harmony.
+            </h2>
+            <p class="body-lg fade-up" style="transition-delay:200ms;">
+              A genuinely flawless smile is not a cosmetic accident — it is a surgical
+              composition. At Aurelia, each case begins with a complete facial analysis,
+              mapping the golden ratio of your unique anatomy before a single instrument
+              is raised.
+            </p>
+            <p class="body-base fade-up" style="transition-delay:280ms;">
+              We source only the rarest ceramic and porcelain compounds, hand-layered
+              by our master ceramicist in the Beverly Hills atelier lab. This is
+              not dentistry. This is haute couture for the mouth.
+            </p>
+
+            <div class="philosophy-list fade-up" style="transition-delay:360ms;">
+              <div class="philosophy-list__item">
+                <div class="philosophy-list__dot"></div>
+                <p class="body-base" style="color:var(--espresso);">Digital Smile Design mapped to your facial golden ratio</p>
+              </div>
+              <div class="philosophy-list__item">
+                <div class="philosophy-list__dot"></div>
+                <p class="body-base" style="color:var(--espresso);">Hand-layered porcelain from our on-site ceramics lab</p>
+              </div>
+              <div class="philosophy-list__item">
+                <div class="philosophy-list__dot"></div>
+                <p class="body-base" style="color:var(--espresso);">White-glove concierge from consultation through aftercare</p>
+              </div>
+              <div class="philosophy-list__item">
+                <div class="philosophy-list__dot"></div>
+                <p class="body-base" style="color:var(--espresso);">Lifetime atelier guarantee on all mastercrafted restorations</p>
+              </div>
+            </div>
+
+            <div style="margin-top:var(--space-8);" class="fade-up" style="transition-delay:480ms;">
+              <a href="studio.html" class="btn-primary btn-magnetic" data-cursor="Tour">
+                <span class="btn-magnetic__text">Tour the Atelier Studio</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         SERVICES PREVIEW — rebuilt clean
+    ════════════════════════════════════════ -->
+    <section aria-labelledby="services-heading" style="background:var(--warm-cream);padding:var(--space-16) 0;">
+      <div style="width:100%;max-width:1280px;margin:0 auto;padding:0 var(--space-6);">
+
+        <!-- Section header -->
+        <div style="text-align:center;margin-bottom:var(--space-10);">
+          <span class="eyebrow fade-up">Atelier Services</span>
+          <div class="divider-gold" style="margin:var(--space-3) auto;"></div>
+          <h2 id="services-heading" class="display-md fade-up" style="transition-delay:80ms;">
+            Four Protocols. One Standard of Excellence.
+          </h2>
+          <p class="body-lg fade-up" style="max-width:560px;margin:var(--space-3) auto 0;transition-delay:160ms;">
+            Each treatment is a bespoke undertaking — no templates, no shortcuts.
+          </p>
+        </div>
+
+        <!-- Cards grid — 4 fixed-size cards, no bugs possible -->
+        <div id="new-services-grid" class="fade-up" data-stagger="100" style="
+          display: flex;
+          gap: 20px;
+          align-items: stretch;
+        ">
+
+          <!-- Card 1 -->
+          <a href="treatments.html" data-cursor="Explore" data-touch aria-label="Digital Smile Design — from $3,500" style="
+            flex: 1 1 0;
+            min-width: 0;
+            height: 340px;
+            background: var(--sunlit-white);
+            border: 1px solid var(--espresso-12);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 2px 12px rgba(26,21,20,0.06);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            box-sizing: border-box;
+            transition: box-shadow 420ms ease, transform 420ms ease;
+          " onmouseenter="this.style.boxShadow='0 12px 40px rgba(26,21,20,0.14)';this.style.transform='translateY(-4px)'"
+             onmouseleave="this.style.boxShadow='0 2px 12px rgba(26,21,20,0.06)';this.style.transform='none'">
+            <span class="eyebrow" style="margin-bottom:12px;display:block;">01</span>
+            <h3 style="
+              font-family:var(--font-display);
+              font-size:1.6rem;
+              font-weight:500;
+              line-height:1.2;
+              color:var(--espresso);
+              margin:0 0 12px 0;
+              hyphens:none;
+              word-break:normal;
+            ">Digital Smile Design</h3>
+            <p style="
+              font-family:var(--font-body);
+              font-size:0.875rem;
+              line-height:1.6;
+              color:var(--espresso-70);
+              margin:0;
+              flex-grow:1;
+              overflow:hidden;
+              display:-webkit-box;
+              -webkit-line-clamp:3;
+              -webkit-box-orient:vertical;
+            ">AI-assisted facial mapping translates your ideal smile into a precise digital blueprint before any work begins.</p>
+            <span style="
+              font-family:var(--font-display);
+              font-size:1.2rem;
+              font-weight:600;
+              color:var(--gold-ink);
+              margin-top:20px;
+              display:block;
+            ">From $3,500</span>
+          </a>
+
+          <!-- Card 2 -->
+          <a href="treatments.html" data-cursor="Explore" data-touch aria-label="Holistic Whitening — from $5,000" style="
+            flex: 1 1 0;
+            min-width: 0;
+            height: 340px;
+            background: var(--sunlit-white);
+            border: 1px solid var(--espresso-12);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 2px 12px rgba(26,21,20,0.06);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            box-sizing: border-box;
+            transition: box-shadow 420ms ease, transform 420ms ease;
+          " onmouseenter="this.style.boxShadow='0 12px 40px rgba(26,21,20,0.14)';this.style.transform='translateY(-4px)'"
+             onmouseleave="this.style.boxShadow='0 2px 12px rgba(26,21,20,0.06)';this.style.transform='none'">
+            <span class="eyebrow" style="margin-bottom:12px;display:block;">02</span>
+            <h3 style="
+              font-family:var(--font-display);
+              font-size:1.6rem;
+              font-weight:500;
+              line-height:1.2;
+              color:var(--espresso);
+              margin:0 0 12px 0;
+              hyphens:none;
+              word-break:normal;
+            ">Holistic Whitening</h3>
+            <p style="
+              font-family:var(--font-body);
+              font-size:0.875rem;
+              line-height:1.6;
+              color:var(--espresso-70);
+              margin:0;
+              flex-grow:1;
+              overflow:hidden;
+              display:-webkit-box;
+              -webkit-line-clamp:3;
+              -webkit-box-orient:vertical;
+            ">A multi-session bio-compatible whitening protocol that illuminates without compromising enamel integrity.</p>
+            <span style="
+              font-family:var(--font-display);
+              font-size:1.2rem;
+              font-weight:600;
+              color:var(--gold-ink);
+              margin-top:20px;
+              display:block;
+            ">From $5,000</span>
+          </a>
+
+          <!-- Card 3 -->
+          <a href="treatments.html" data-cursor="Explore" data-touch aria-label="Mastercrafted Veneers — from $28,000" style="
+            flex: 1 1 0;
+            min-width: 0;
+            height: 340px;
+            background: var(--sunlit-white);
+            border: 1px solid var(--espresso-12);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 2px 12px rgba(26,21,20,0.06);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            box-sizing: border-box;
+            transition: box-shadow 420ms ease, transform 420ms ease;
+          " onmouseenter="this.style.boxShadow='0 12px 40px rgba(26,21,20,0.14)';this.style.transform='translateY(-4px)'"
+             onmouseleave="this.style.boxShadow='0 2px 12px rgba(26,21,20,0.06)';this.style.transform='none'">
+            <span class="eyebrow" style="margin-bottom:12px;display:block;">03</span>
+            <h3 style="
+              font-family:var(--font-display);
+              font-size:1.6rem;
+              font-weight:500;
+              line-height:1.2;
+              color:var(--espresso);
+              margin:0 0 12px 0;
+              hyphens:none;
+              word-break:normal;
+            ">Mastercrafted Veneers</h3>
+            <p style="
+              font-family:var(--font-body);
+              font-size:0.875rem;
+              line-height:1.6;
+              color:var(--espresso-70);
+              margin:0;
+              flex-grow:1;
+              overflow:hidden;
+              display:-webkit-box;
+              -webkit-line-clamp:3;
+              -webkit-box-orient:vertical;
+            ">Ultra-thin, hand-layered ceramic veneers calibrated to 0.3mm — light-refracting, natural, permanent.</p>
+            <span style="
+              font-family:var(--font-display);
+              font-size:1.2rem;
+              font-weight:600;
+              color:var(--gold-ink);
+              margin-top:20px;
+              display:block;
+            ">From $28,000</span>
+          </a>
+
+          <!-- Card 4 -->
+          <a href="treatments.html" data-cursor="Explore" data-touch aria-label="Full-Mouth Reconstruction — from $60,000" style="
+            flex: 1 1 0;
+            min-width: 0;
+            height: 340px;
+            background: var(--sunlit-white);
+            border: 1px solid var(--espresso-12);
+            border-radius: 16px;
+            padding: 32px 28px;
+            box-shadow: 0 2px 12px rgba(26,21,20,0.06);
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+            color: inherit;
+            box-sizing: border-box;
+            transition: box-shadow 420ms ease, transform 420ms ease;
+          " onmouseenter="this.style.boxShadow='0 12px 40px rgba(26,21,20,0.14)';this.style.transform='translateY(-4px)'"
+             onmouseleave="this.style.boxShadow='0 2px 12px rgba(26,21,20,0.06)';this.style.transform='none'">
+            <span class="eyebrow" style="margin-bottom:12px;display:block;">04</span>
+            <h3 style="
+              font-family:var(--font-display);
+              font-size:1.6rem;
+              font-weight:500;
+              line-height:1.2;
+              color:var(--espresso);
+              margin:0 0 12px 0;
+              hyphens:none;
+              word-break:normal;
+            ">Full-Mouth Reconstruction</h3>
+            <p style="
+              font-family:var(--font-body);
+              font-size:0.875rem;
+              line-height:1.6;
+              color:var(--espresso-70);
+              margin:0;
+              flex-grow:1;
+              overflow:hidden;
+              display:-webkit-box;
+              -webkit-line-clamp:3;
+              -webkit-box-orient:vertical;
+            ">The ultimate expression of the Aurelia method — a complete architectural re-engineering of the entire smile.</p>
+            <span style="
+              font-family:var(--font-display);
+              font-size:1.2rem;
+              font-weight:600;
+              color:var(--gold-ink);
+              margin-top:20px;
+              display:block;
+            ">From $60,000</span>
+          </a>
+
+        </div>
+
+        <!-- CTA -->
+        <div style="text-align:center;margin-top:var(--space-8);" class="fade-up">
+          <a href="treatments.html" class="btn-gold btn-magnetic" data-cursor="Explore">
+            <span class="btn-magnetic__text">Explore All Treatments &amp; Pricing</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ═══════════════════════════════════════
+         TESTIMONIALS
+    ════════════════════════════════════════ -->
+    <section class="section" aria-labelledby="testimonials-heading">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow fade-up">Client Voices</span>
+          <div class="divider-gold" style="margin:var(--space-3) auto;"></div>
+          <h2 id="testimonials-heading" class="display-md fade-up" style="transition-delay:80ms;">
+            Confidence. Delivered.
+          </h2>
+        </div>
+
+        <div class="testimonial-grid">
+          <!-- T1 -->
+          <div class="testimonial-card fade-up" style="transition-delay:0ms;">
+            <p class="testimonial-card__text">
+              "I have worn every designer label on the planet. Nothing has changed how
+              a room looks at me the way my Aurelia smile has. It is, without question,
+              the most significant investment I have ever made in myself."
+            </p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar-text">C</div>
+              <div>
+                <p class="testimonial-card__name">Camille R.</p>
+                <p class="testimonial-card__sample">Sample testimonial</p>
+              </div>
+            </div>
+          </div>
+          <!-- T2 -->
+          <div class="testimonial-card fade-up" style="transition-delay:100ms;">
+            <p class="testimonial-card__text">
+              "Concierge scheduling, surgical precision, and a natural result that felt
+              completely tailored to my facial proportions from day one."
+            </p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar-text">M</div>
+              <div>
+                <p class="testimonial-card__name">Marcus V.</p>
+                <p class="testimonial-card__sample">Sample testimonial</p>
+              </div>
+            </div>
+          </div>
+          <!-- T3 -->
+          <div class="testimonial-card fade-up" style="transition-delay:200ms;">
+            <p class="testimonial-card__text">
+              "The Digital Smile Design session alone changed how I perceived my face.
+              Seeing the final result before a single tooth was touched — that level of
+              transparency is unprecedented in luxury medicine."
+            </p>
+            <div class="testimonial-card__author">
+              <div class="testimonial-card__avatar-text">I</div>
+              <div>
+                <p class="testimonial-card__name">Isabelle T.</p>
+                <p class="testimonial-card__sample">Sample testimonial</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════
+         CTA BAND
+    ════════════════════════════════════════ -->
+    <section class="section-sm" style="background:var(--espresso);" aria-label="Consultation call to action">
+      <div class="container" style="text-align:center;">
+        <span class="eyebrow" style="color:var(--champagne);margin-bottom:var(--space-3);display:block;" >
+          A Seat at the Atelier
+        </span>
+        <h2 class="display-lg fade-up" style="color:var(--alabaster);margin-bottom:var(--space-4);max-width:700px;margin-left:auto;margin-right:auto;transition-delay:80ms;">
+          Your Consultation Begins With a Single Decision.
+        </h2>
+        <p class="body-lg fade-up" style="color:var(--platinum-60);max-width:520px;margin:0 auto var(--space-8);transition-delay:160ms;">
+          We accept a strictly limited number of new clients each quarter to ensure
+          the full measure of our attention.
+        </p>
+        <div class="fade-up" style="transition-delay:240ms;">
+          <a href="booking.html" class="btn-gold btn-magnetic" data-cursor="Book">
+            <span class="btn-magnetic__text">Apply for a Private Consultation</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <!-- ░░ ARCHITECTURAL FOOTER ░░ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-gold-line"></div>
+
+      <div class="footer-top">
+        <div>
+          <p class="footer-brand__name" style="margin-bottom:2px;">AURELIA</p>
+          <p class="footer-brand__tag" style="margin-bottom:0;">Smile Atelier · Beverly Hills</p>
+          <h2 class="footer-top__title">Haute couture restorative dentistry in Beverly Hills.</h2>
+        </div>
+        <div class="footer-top__actions">
+          <a href="booking.html" class="btn-gold btn-magnetic" data-cursor="Book"><span class="btn-magnetic__text">Reserve Consultation</span></a>
+          <a href="booking.html" class="btn-ghost" style="color:var(--alabaster);border-color:rgba(197,160,89,0.4);" data-cursor="Call">Interactive Demo Booking</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div>
+          <p class="footer-col__title">Beverly Hills Atelier</p>
+          <p style="font-size:14px;color:rgba(253,252,248,0.68);line-height:1.7;max-width:34ch;margin-bottom:14px;">
+            Hand-layered master porcelain, digital facial proportioning, and strictly private suite attendance.
+          </p>
+          <address class="footer-brand__address" style="font-style:normal;color:var(--alabaster);font-size:13.5px;line-height:1.6;">
+            Beverly Hills, California
+          </address>
+        </div>
+
+        <div class="footer-cols-pair">
+          <div>
+            <p class="footer-col__title">Treatments</p>
+            <ul class="footer-links">
+              <li><a href="treatments.html" data-cursor="Open">Digital Smile Design</a></li>
+              <li><a href="treatments.html" data-cursor="Open">Holistic Whitening</a></li>
+              <li><a href="treatments.html" data-cursor="Open">Mastercrafted Veneers</a></li>
+              <li><a href="treatments.html" data-cursor="Open">Full-Mouth Reconstruction</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col__title">Atelier</p>
+            <ul class="footer-links">
+              <li><a href="index.html" data-cursor="Open">Philosophy</a></li>
+              <li><a href="studio.html" data-cursor="Open">The Studio</a></li>
+              <li><a href="results.html" data-cursor="Open">Before &amp; After</a></li>
+              <li><a href="booking.html" data-cursor="Book">Private Booking</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-hours-card">
+          <p class="footer-col__title" style="margin-bottom:10px;">Suite Hours</p>
+          <div class="footer-hours-row"><span>Mon – Thu</span><strong>9:00 AM – 6:00 PM</strong></div>
+          <div class="footer-hours-row"><span>Friday</span><strong>9:00 AM – 4:00 PM</strong></div>
+          <div class="footer-hours-row"><span>Weekend</span><strong>Private Charter</strong></div>
+          <a href="booking.html" style="display:inline-block;margin-top:12px;font-size:13.5px;color:var(--champagne);text-decoration:none;font-weight:500;" data-cursor="Call">Interactive Demo Booking</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Aurelia Smile Atelier. All rights reserved.</p>
+        <p>Fictional Studio Reference Architecture · 5-Page Showcase</p>
+      </div>
+    </div>
+  <div style="max-width:1280px;margin:18px auto 0;padding:14px 24px 0;border-top:1px solid rgba(197,160,89,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;opacity:0.85;"><span>Reference concept &mdash; fictional brand and sample data.</span><a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="color:#d5b473;text-decoration:none;font-weight:600;">View Upwork Profile &rarr;</a></div>
+  </footer>
+
+  <script src="engine.js?v=11"></script>
+
+  <!-- FULLSCREEN LUXURY MOBILE MENU -->
+  <div class="menu" id="mobile-menu" data-open="false" aria-hidden="true" inert>
+    <div class="menu__top">
+      <a href="index.html" class="nav-wordmark">
+        <span class="nav-wordmark__name">AURELIA</span>
+        <span class="nav-wordmark__sub">Smile Atelier</span>
+      </a>
+      <button type="button" class="menu-close-btn" id="mobile-close" aria-label="Close menu" data-cursor="">Close</button>
+    </div>
+    <nav class="menu__links" aria-label="Mobile navigation">
+      <a class="menu__link is-active" href="index.html"><span>Atelier</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link" href="treatments.html"><span>Treatments</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link" href="results.html"><span>Results</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link" href="studio.html"><span>The Studio</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="menu__link" href="booking.html"><span>Private Booking</span><span class="menu__arrow" aria-hidden="true">&#8594;</span></a>
+    </nav>
+    <div class="menu__foot">
+      <a href="booking.html" data-cursor="Call">Interactive Demo Booking</a>
+      <span class="menu__foot-note">Beverly Hills, California</span>
+    </div>
+  </div>
+
+
+  <!-- card height equalizer — backup for any remaining difference after CSS line-clamp -->
+  <script>
+    function fixCardHeights() {
+      var grid = document.getElementById('services-cards-grid');
+      if (!grid) return;
+      var cards = grid.querySelectorAll('.info-card');
+      if (!cards.length || window.innerWidth <= 900) return;
+      // Reset all heights so we measure naturally
+      cards.forEach(function(c) { c.style.height = ''; });
+      // Double rAF: ensures browser has painted with current font/layout
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          var max = 0;
+          cards.forEach(function(c) { max = Math.max(max, c.offsetHeight); });
+          if (max > 0) cards.forEach(function(c) { c.style.height = max + 'px'; });
+        });
+      });
+    }
+
+    window.addEventListener('load', fixCardHeights);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(fixCardHeights);
+    }
+    // Extra safety: run 2s after load (catches slow CDN fonts)
+    window.addEventListener('load', function() { setTimeout(fixCardHeights, 2000); });
+    window.addEventListener('resize', function() {
+      clearTimeout(window._fchTimer);
+      window._fchTimer = setTimeout(fixCardHeights, 150);
+    });
+  </script>
+</body>
+</html>

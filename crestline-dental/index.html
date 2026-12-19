@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Crestline Dental Group — Dual-Hub Reference Architecture (75 Pages)</title>
+<link rel="icon" href="data:,">
+<meta name="description" content="A reference concept for a fictional two-location dental practice: one hub that compares two complete design directions across 75 pages, each style with a 44-rule 301 redirect map.">
+<style>
+  @font-face{font-family:'Fraunces';font-style:normal;font-weight:300 400;font-display:swap;src:url('a/fonts/fraunces-normal.woff2') format('woff2')}
+  @font-face{font-family:'Fraunces';font-style:italic;font-weight:300 400;font-display:swap;src:url('a/fonts/fraunces-italic.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url('a/fonts/inter-400.woff2') format('woff2')}
+  @font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url('a/fonts/inter-600.woff2') format('woff2')}
+  :root{--paper:#F7F4ED;--paper-2:#EFEAE0;--card:#FFFFFF;--ink:#1B1713;--muted:#595147;--gold:#8C6528;--sage:#2D5A52;--terra:#B86B4B;--rule:rgba(27,23,19,.13);--rule-strong:rgba(27,23,19,.24)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(circle at 88% 4%,rgba(140,101,40,.08),transparent 38%),radial-gradient(circle at 8% 92%,rgba(45,90,82,.07),transparent 42%),var(--paper);color:var(--ink);font-family:'Inter',system-ui,-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh}
+  .hub-wrap{max-width:1080px;margin:0 auto;padding:clamp(2.25rem,5vw,4.5rem) clamp(1.25rem,4vw,2.75rem)}
+  .hub-eyebrow{display:inline-flex;align-items:center;gap:.65rem;font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem}
+  .hub-eyebrow::before{content:"";width:28px;height:1px;background:var(--gold)}
+  .hub-head{max-width:720px;margin-bottom:clamp(2.25rem,4.5vw,3.25rem);padding-bottom:clamp(1.5rem,3vw,2.2rem);border-bottom:1px solid var(--rule)}
+  .hub-head h1{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(2.1rem,4.4vw,3.35rem);line-height:1.08;letter-spacing:-.025em;color:var(--ink)}
+  .hub-head p{margin-top:1.05rem;font-size:clamp(1rem,1.35vw,1.1rem);color:var(--muted);max-width:62ch}
+  .hub-cards{display:grid;grid-template-columns:1fr;gap:1.75rem;margin-bottom:clamp(2.5rem,5vw,3.75rem)}
+  @media(min-width:780px){.hub-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .hub-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 50px -30px rgba(27,23,19,.18);transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+  .hub-card:hover{transform:translateY(-3px);box-shadow:0 28px 60px -28px rgba(27,23,19,.24);border-color:var(--rule-strong)}
+  .hub-visual{position:relative;padding:1.2rem 1.35rem 0;border-bottom:1px solid var(--rule);overflow:hidden}
+  .hub-visual--a{background:linear-gradient(135deg,#F7F4ED 0%,#EDE6D8 100%)}
+  .hub-visual--b{background:linear-gradient(135deg,#FAF7F2 0%,#E8EFEA 100%)}
+  .hub-visual svg{display:block;width:100%;height:auto;border-radius:8px 8px 0 0;box-shadow:0 -4px 20px rgba(27,23,19,.07)}
+  .hub-body{padding:clamp(1.5rem,3vw,2.1rem);display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem;flex:1}
+  .hub-title-row{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .hub-swatches{display:inline-flex;align-items:center;gap:.35rem}
+  .hub-swatch{width:13px;height:13px;border-radius:50%;border:1px solid rgba(27,23,19,.18)}
+  .hub-card h2{font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:clamp(1.55rem,2.5vw,1.95rem);line-height:1.15;color:var(--ink)}
+  .hub-card p{margin-top:.5rem;color:var(--muted);font-size:.98rem}
+  .hub-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+  .hub-btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.84rem 1.35rem;font-size:.875rem;font-weight:600;text-decoration:none;border:1px solid var(--ink);border-radius:8px;transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+  .hub-btn--primary-a{background:#1B1713;color:#F7F4ED;border-color:#1B1713}
+  .hub-btn--primary-a:hover{background:var(--gold);border-color:var(--gold);color:#FFFFFF}
+  .hub-btn--primary-b{background:var(--sage);color:#FFFFFF;border-color:var(--sage)}
+  .hub-btn--primary-b:hover{background:#22453F;border-color:#22453F}
+  .hub-btn--secondary{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+  .hub-btn--secondary:hover{border-color:var(--ink);background:var(--paper)}
+  .hub-steps{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:clamp(1.65rem,3.4vw,2.5rem);box-shadow:0 16px 40px -28px rgba(27,23,19,.14)}
+  .hub-steps-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1.45rem;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+  .hub-steps h2{font-family:'Fraunces',Georgia,serif;font-weight:300;font-size:clamp(1.5rem,2.4vw,1.9rem);line-height:1.2}
+  .hub-steps ol{list-style:none;counter-reset:hubstep;display:grid;grid-template-columns:1fr;gap:1rem;color:var(--ink);font-size:.96rem}
+  @media(min-width:740px){.hub-steps ol{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem 1.75rem}}
+  .hub-steps li{counter-increment:hubstep;display:grid;grid-template-columns:30px minmax(0,1fr);gap:.8rem;align-items:start;padding:.85rem 1rem;border-radius:10px;background:var(--paper);border:1px solid var(--rule)}
+  .hub-steps li::before{content:"0" counter(hubstep);display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--rule-strong);font-size:.7rem;font-weight:600;letter-spacing:.05em;color:var(--gold)}
+  .hub-pdf{margin-top:1.45rem;padding-top:1.25rem;border-top:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+  .hub-pdf a{display:inline-flex;align-items:center;gap:.55rem;padding:.68rem 1.15rem;border-radius:8px;border:1px solid var(--rule-strong);background:var(--paper);font-size:.88rem;font-weight:600;color:var(--ink);text-decoration:none;transition:border-color .18s,background .18s,color .18s}
+  .hub-pdf a:hover{border-color:var(--gold);background:var(--ink);color:#F7F4ED}
+  .hub-pdf svg{width:16px;height:16px;flex:none}
+  .hub-foot{margin-top:clamp(2.25rem,4vw,3.25rem);padding-top:1.25rem;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+</style>
+</head>
+<body>
+<div class="crestline-ref-bar" style="position:relative;z-index:999;background:#1B1713;color:#EFEAE0;border-bottom:1px solid rgba(197,160,89,0.32);padding:7px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:Inter,system-ui,sans-serif;font-size:11.5px;"><span><strong style="color:#D8B472;letter-spacing:.1em;text-transform:uppercase;font-size:10px;">Reference Architecture Concept</strong> &mdash; Fictional brand (Crestline Dental Group) &amp; sample data. 75-page Dual-Hub demonstration.</span><a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="color:#F7F4ED;text-decoration:none;font-weight:600;padding:3px 10px;border:1px solid rgba(216,180,114,0.45);border-radius:999px;font-size:11px;">View Upwork Profile &rarr;</a></div>
+<main class="hub-wrap">
+  <header class="hub-head">
+    <div class="hub-eyebrow">Reference concept &middot; fictional practice</div>
+    <h1>Crestline Dental Group — Dual-Hub Reference Architecture (75 Pages)</h1>
+    <p>A fictional two-location dental practice, built twice in two complete visual systems: 36 pages each, plus a guide that maps every old URL to its new page. Open Design A or Design B to test the navigation, the before/after sliders, the booking form and the phone layout.</p>
+  </header>
+
+  <section class="hub-cards" aria-label="Website designs">
+    <article class="hub-card hub-card--a">
+      <div class="hub-visual hub-visual--a" aria-hidden="true">
+        <svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="170" fill="#F7F4ED"/>
+          <rect x="0" y="0" width="420" height="24" fill="#EFEAE0"/>
+          <circle cx="14" cy="12" r="3" fill="#B8AA96"/><circle cx="25" cy="12" r="3" fill="#B8AA96"/><circle cx="36" cy="12" r="3" fill="#B8AA96"/>
+          <line x1="0" y1="24" x2="420" y2="24" stroke="#1B1713" stroke-opacity=".12"/>
+          <rect x="20" y="36" width="68" height="5" rx="1" fill="#1B1713"/>
+          <rect x="275" y="34" width="52" height="11" fill="#1B1713"/>
+          <rect x="334" y="34" width="64" height="11" fill="none" stroke="#1B1713" stroke-opacity=".35"/>
+          <line x1="20" y1="54" x2="400" y2="54" stroke="#1B1713" stroke-opacity=".1"/>
+          <rect x="20" y="68" width="48" height="3.5" fill="#8C6528"/>
+          <rect x="20" y="80" width="175" height="12" fill="#1B1713"/>
+          <rect x="20" y="98" width="142" height="12" fill="#8C6528" fill-opacity=".85"/>
+          <rect x="20" y="118" width="150" height="4" fill="#595147" fill-opacity=".45"/>
+          <rect x="20" y="126" width="122" height="4" fill="#595147" fill-opacity=".35"/>
+          <rect x="20" y="140" width="78" height="18" fill="#1B1713"/>
+          <rect x="106" y="140" width="66" height="18" fill="none" stroke="#1B1713" stroke-opacity=".4"/>
+          <g transform="translate(318,112)" fill="none" stroke="#8C6528" stroke-opacity=".42">
+            <circle r="48" stroke-width=".9"/><circle r="34" stroke-width=".9" stroke-dasharray="3 3"/><circle r="19" stroke-width="1.1"/>
+            <line x1="-56" y1="0" x2="56" y2="0" stroke-width=".7"/><line x1="0" y1="-56" x2="0" y2="56" stroke-width=".7"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hub-body">
+        <div>
+          <div class="hub-title-row">
+            <h2>Design A</h2>
+            <div class="hub-swatches" aria-hidden="true"><span class="hub-swatch" style="background:#F7F4ED"></span><span class="hub-swatch" style="background:#1B1713"></span><span class="hub-swatch" style="background:#8C6528"></span></div>
+          </div>
+          <p>Crisp ivory and charcoal, with gold accents.</p>
+        </div>
+        <div class="hub-actions">
+          <a class="hub-btn hub-btn--primary-a" href="a/index.html">Open the website &#8594;</a>
+          <a class="hub-btn hub-btn--secondary" href="a/guide/index.html">See every page: old and new</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="hub-card hub-card--b">
+      <div class="hub-visual hub-visual--b" aria-hidden="true">
+        <svg viewBox="0 0 420 170" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="170" fill="#FAF7F2"/>
+          <rect x="0" y="0" width="420" height="24" fill="#F1ECE3"/>
+          <circle cx="14" cy="12" r="3" fill="#B8C5BE"/><circle cx="25" cy="12" r="3" fill="#B8C5BE"/><circle cx="36" cy="12" r="3" fill="#B8C5BE"/>
+          <line x1="0" y1="24" x2="420" y2="24" stroke="#2D5A52" stroke-opacity=".14"/>
+          <rect x="20" y="36" width="72" height="5" rx="2.5" fill="#221E1A"/>
+          <rect x="308" y="33" width="66" height="13" rx="6.5" fill="#2D5A52"/>
+          <circle cx="390" cy="39.5" r="6.5" fill="#FFFFFF" stroke="#2D5A52" stroke-opacity=".28"/>
+          <rect x="20" y="65" width="72" height="12" rx="6" fill="#E3ECE7" stroke="#2D5A52" stroke-opacity=".22"/>
+          <circle cx="28" cy="71" r="2.2" fill="#B86B4B"/>
+          <rect x="20" y="86" width="168" height="11" rx="2" fill="#221E1A"/>
+          <rect x="20" y="103" width="136" height="11" rx="2" fill="#B86B4B" fill-opacity=".85"/>
+          <rect x="20" y="122" width="144" height="4" rx="2" fill="#595147" fill-opacity=".42"/>
+          <rect x="20" y="138" width="84" height="19" rx="9.5" fill="#2D5A52"/>
+          <rect x="112" y="138" width="68" height="19" rx="9.5" fill="#FFFFFF" stroke="#2D5A52" stroke-opacity=".35"/>
+          <rect x="242" y="62" width="156" height="96" rx="12" fill="#FFFFFF" stroke="#2D5A52" stroke-opacity=".18"/>
+          <rect x="254" y="74" width="132" height="52" rx="8" fill="#E9EFEA"/>
+          <circle cx="320" cy="100" r="18" fill="none" stroke="#2D5A52" stroke-opacity=".38" stroke-width="1.2"/>
+          <path d="M304 108 Q320 92 336 108" fill="none" stroke="#B86B4B" stroke-width="1.4"/>
+          <rect x="254" y="135" width="76" height="5" rx="2.5" fill="#2D5A52" fill-opacity=".65"/>
+          <rect x="254" y="144" width="52" height="4" rx="2" fill="#595147" fill-opacity=".35"/>
+        </svg>
+      </div>
+      <div class="hub-body">
+        <div>
+          <div class="hub-title-row">
+            <h2>Design B</h2>
+            <div class="hub-swatches" aria-hidden="true"><span class="hub-swatch" style="background:#FAF7F2"></span><span class="hub-swatch" style="background:#2D5A52"></span><span class="hub-swatch" style="background:#B86B4B"></span></div>
+          </div>
+          <p>Warm and light, with soft natural colors.</p>
+        </div>
+        <div class="hub-actions">
+          <a class="hub-btn hub-btn--primary-b" href="b/index.html">Open the website &#8594;</a>
+          <a class="hub-btn hub-btn--secondary" href="b/guide/index.html">See every page: old and new</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="hub-steps" aria-labelledby="how-h">
+    <div class="hub-steps-top">
+      <h2 id="how-h">Architecture highlights</h2>
+    </div>
+    <ol>
+      <li><span>36 pages per design: home, 16 treatment pages, 9 clinician pages, smile gallery with 11 before/after sliders, reviews, patient info, contact, legal and a custom 404.</span></li>
+      <li><span>A permanent 301 map sends 44 legacy URLs (old slugs such as /veneers or /meet-the-doctor) to their new pages, so rankings and bookmarks survive the relaunch.</span></li>
+      <li><span>Every page carries its own title, meta description and schema.org markup, while noindex tags and an X-Robots-Tag header keep this demo out of search results.</span></li>
+      <li><span>All 75 pages pass the automated Playwright gate at 1440px, 390px and 375px: zero console errors, zero broken images or links, zero sideways scroll.</span></li>
+    </ol>
+    <div class="hub-pdf">
+      <a href="a/guide/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>Page-by-Page 301 Map &#8599;</a>
+    </div>
+  </section>
+
+  <footer class="hub-foot">
+    <p>Reference concept by Engineering Portfolio. Crestline Dental Group is a fictional practice: names, reviews, photos and prices are sample data.</p>
+  </footer>
+</main>
+</body>
+</html>

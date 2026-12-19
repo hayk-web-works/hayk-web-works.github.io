@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="editorial">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Content File, Three Homepage Directions — Editorial / SaaS / Warm</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%23F6F3EC'/%3E%3Crect x='3.5' y='3.5' width='9' height='9' rx='2.5' fill='none' stroke='%237A5E3B' stroke-width='2'/%3E%3C/svg%3E">
+  <meta name="description" content="Modular 8-section rapid preview landing page starter driven by content.json with 3 switchable themes and bespoke architectural SVG diagrams." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="preview-ribbon" role="region" aria-label="Preview mode notice">
+    <span id="brand-badge">Preview Concept — Sample Data</span>
+    <div class="theme-switcher" role="group" aria-label="Preview theme selector">
+      <button type="button" class="th-btn active" data-set-theme="editorial">Editorial</button>
+      <button type="button" class="th-btn" data-set-theme="saas">SaaS</button>
+      <button type="button" class="th-btn" data-set-theme="warm">Warm</button>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand-lockup" href="#top">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="brand-name" class="brand-title">Meridian Advisory</span>
+      </a>
+      <nav class="nav-menu" aria-label="Primary sections">
+        <a href="#standards">Standards</a>
+        <a href="#services">Services</a>
+        <a href="#estimator">Scope</a>
+        <a href="#faq">FAQ</a>
+        <button type="button" class="btn-solid js-open-modal">Preview Request</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO -->
+    <section class="hero wrap">
+      <div class="eyebrow" id="brand-eyebrow">RAPID PREVIEW BLUEPRINT</div>
+      <h1 id="hero-title">Precision web craft that turns first visits into <em>qualified conversations.</em></h1>
+      <p class="hero-sub" id="hero-subtitle">Edit one JSON file, choose Editorial, SaaS, or Warm styling, and ship a custom, mobile-verified live preview link in 15 minutes.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn-solid btn-lg js-open-modal" id="hero-cta-primary">Open Preview Request</button>
+        <a class="btn-outline btn-lg" href="#standards" id="hero-cta-secondary">Inspect Architecture</a>
+      </div>
+    </section>
+
+    <!-- 2. TRUST BAR -->
+    <section class="wrap">
+      <div class="trust-bar" id="trust-bar" style="min-height:92px;">
+        <div class="trust-item"><div class="trust-val">375px &ndash; 1440px</div><div class="trust-lbl">Zero-Overflow Responsive Grid</div></div>
+        <div class="trust-item"><div class="trust-val">0 deps</div><div class="trust-lbl">No Framework &middot; No Build Step</div></div>
+        <div class="trust-item"><div class="trust-val">3 Themes</div><div class="trust-lbl">Editorial &middot; SaaS &middot; Warm</div></div>
+        <div class="trust-item"><div class="trust-val">1 JSON</div><div class="trust-lbl">Single-File Copy Configuration</div></div>
+      </div>
+    </section>
+
+    <!-- 3. STANDARDS WITH 3 UNIQUE THEME-AWARE ARCHITECTURAL SVGS -->
+    <section id="standards" class="sec wrap">
+      <div class="eyebrow">ARCHITECTURAL STANDARDS</div>
+      <h2 class="sec-h">Built with <em>precision.</em></h2>
+      <div class="standards-grid" id="standards-grid"></div>
+    </section>
+
+    <!-- 4. SERVICES -->
+    <section id="services" class="sec wrap">
+      <div class="eyebrow">DELIVERABLES</div>
+      <h2 class="sec-h">Focused <em>capabilities.</em></h2>
+      <div class="services-grid" id="services-grid"></div>
+    </section>
+
+    <!-- 5. PROCESS SCHEMATIC -->
+    <section id="process" class="sec wrap">
+      <div class="process-card">
+        <div class="process-copy">
+          <div class="eyebrow">WORKFLOW</div>
+          <h2 class="sec-h">Three calm steps to <em>launch.</em></h2>
+          <p class="muted">Every build follows an asynchronous, written workflow so stakeholders review real browser links rather than slide decks.</p>
+          <div class="process-list" id="process-list"></div>
+        </div>
+        <div class="process-visual">
+          <!-- Unique bespoke Process Dial & Step SVG (inherits theme CSS vars) -->
+          <svg viewBox="0 0 420 260" class="arch-svg" role="img" aria-label="Three-step delivery schematic">
+            <rect x="8" y="8" width="404" height="244" rx="12" fill="var(--surface-2)" stroke="var(--border)" />
+            <path d="M24 42 V22 H44 M376 22 H396 V42 M24 218 V238 H44 M376 238 H396 V218" fill="none" stroke="var(--accent)" stroke-width="1.6" />
+            <text x="38" y="42" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.4">DELIVERY FLOW</text>
+            <text x="382" y="42" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--subtle)">FIXED MILESTONES</text>
+            <circle cx="210" cy="108" r="42" fill="none" stroke="var(--border-strong)" stroke-dasharray="4 4" />
+            <circle cx="210" cy="108" r="24" fill="none" stroke="var(--accent)" stroke-dasharray="2 3" opacity="0.7" />
+            <line x1="210" y1="108" x2="210" y2="80" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
+            <line x1="210" y1="108" x2="232" y2="118" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
+            <circle cx="210" cy="108" r="4" fill="var(--accent)" />
+            <circle cx="176" cy="84" r="3.5" fill="var(--accent)" />
+            <circle cx="242" cy="88" r="4" fill="var(--accent)" />
+            <circle cx="240" cy="134" r="3" fill="var(--ink)" />
+            <rect x="34" y="168" width="102" height="54" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+            <text x="85" y="186" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--accent)">01</text>
+            <text x="85" y="203" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--ink)">SCOPE</text>
+            <text x="85" y="214" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--subtle)">FIXED QUOTE</text>
+            <line x1="136" y1="195" x2="159" y2="195" stroke="var(--accent)" stroke-width="1.4" />
+            <circle cx="147.5" cy="195" r="2.6" fill="var(--accent)" />
+            <rect x="159" y="168" width="102" height="54" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
+            <text x="210" y="186" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--accent)">02</text>
+            <text x="210" y="203" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--ink)">PREVIEW</text>
+            <text x="210" y="214" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--accent)">LIVE LINK</text>
+            <line x1="261" y1="195" x2="284" y2="195" stroke="var(--accent)" stroke-width="1.4" />
+            <circle cx="272.5" cy="195" r="2.6" fill="var(--accent)" />
+            <rect x="284" y="168" width="102" height="54" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
+            <text x="335" y="186" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--accent)">03</text>
+            <text x="335" y="203" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--ink)">LAUNCH</text>
+            <text x="335" y="214" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--subtle)">QA VERIFIED</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. INTERACTIVE SCOPE ESTIMATOR -->
+    <section id="estimator" class="sec wrap">
+      <div class="eyebrow" id="est-eyebrow">INTERACTIVE SCOPE PLANNER</div>
+      <h2 class="sec-h" id="est-title">Estimate your <em>project footprint.</em></h2>
+      <p class="muted" id="est-sub" style="max-width:640px;margin-bottom:20px;"></p>
+      <div class="est-layout">
+        <div class="est-options" id="est-options"></div>
+        <aside class="est-summary">
+          <div class="eyebrow">SELECTED SCOPE</div>
+          <div class="est-days"><span id="est-days-val">6</span> <small>business days est.</small></div>
+          <ul class="est-selected-list" id="est-selected-list"></ul>
+          <button type="button" class="btn-solid btn-full js-open-modal">Carry Scope to Request &rarr;</button>
+          <p class="est-note">Written fixed-price quote confirmed after brief review. Zero hourly surprises.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 7. SAMPLE REVIEWS & FAQ -->
+    <section class="sec wrap">
+      <div class="two-col">
+        <div>
+          <div class="eyebrow">CLIENT NOTES (SAMPLE)</div>
+          <h2 class="sec-h">Measured <em>outcomes.</em></h2>
+          <div class="quotes-stack" id="quotes-stack"></div>
+        </div>
+        <div id="faq">
+          <div class="eyebrow">COMMON QUESTIONS</div>
+          <h2 class="sec-h">Clear <em>answers.</em></h2>
+          <div class="faq-list" id="faq-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FINAL CTA -->
+    <section class="sec wrap">
+      <div class="cta-banner">
+        <div>
+          <div class="eyebrow" id="cta-eyebrow">READY FOR PRODUCTION</div>
+          <h2 class="sec-h" id="cta-title" style="margin-bottom:0;">Review the live build before committing to launch.</h2>
+        </div>
+        <div class="cta-actions">
+          <button type="button" class="btn-solid btn-lg js-open-modal" id="cta-btn">Open Preview Modal</button>
+          <a class="btn-outline btn-lg" id="cta-upwork" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">View Upwork Profile &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <span id="footer-copy">Rapid Preview Starter Kit &mdash; noindex preview build (fictional sample data).</span>
+    <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" class="footer-upwork">View Upwork Profile &rarr;</a>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-bar" role="region" aria-label="Quick mobile scope bar">
+    <span><strong id="mobile-days">6d</strong> &middot; <span id="mobile-count">2 items</span></span>
+    <button type="button" class="btn-solid js-open-modal">Request Quote</button>
+  </div>
+
+  <!-- Preview-Only Modal with Escape & Focus Trap -->
+  <div id="preview-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-heading" data-preview-only="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow">PREVIEW-ONLY MODAL</div>
+          <h3 id="modal-heading">Request Fixed-Price Milestone Plan</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">Esc</button>
+      </div>
+      <div id="modal-scope-summary" class="modal-scope-chip"></div>
+      <form id="modal-form" novalidate>
+        <label class="field">
+          <span>Your Name</span>
+          <input type="text" id="m-name" placeholder="Alex Rivera" required />
+        </label>
+        <label class="field">
+          <span>Project Notes</span>
+          <textarea id="m-notes" rows="3" placeholder="Share current URL, timeline, or goals..."></textarea>
+        </label>
+        <button type="submit" class="btn-solid btn-full">Preview Confirmation (No Data Sent)</button>
+        <p class="modal-disclaimer">Preview mode only &mdash; nothing entered here is transmitted or stored.</p>
+      </form>
+      <div id="modal-success" class="modal-success" hidden>
+        <strong>Preview confirmation rendered.</strong> In production, this submits to the client&apos;s verified endpoint or Upwork workflow.
+      </div>
+    </div>
+  </div>
+
+  <script>window.__INITIAL_CONTENT__ = {
+  "theme": "editorial",
+  "brand": {
+    "name": "Meridian Advisory",
+    "eyebrow": "RAPID PREVIEW BLUEPRINT · SAMPLE CLIENT",
+    "tagline": "Modern web architecture built for high-trust B2B teams.",
+    "badge": "Preview Concept — Sample Data"
+  },
+  "hero": {
+    "titleBefore": "Precision web craft that turns first visits into ",
+    "titleEmphasis": "qualified conversations.",
+    "subtitle": "Edit one JSON file, choose Editorial, SaaS, or Warm styling, and ship a custom, mobile-verified live preview link in 15 minutes.",
+    "primaryCta": "Open Preview Request",
+    "secondaryCta": "Inspect Architecture"
+  },
+  "trustMetrics": [
+    {
+      "value": "375px – 1440px",
+      "label": "Zero-Overflow Responsive Grid"
+    },
+    {
+      "value": "0 deps",
+      "label": "No Framework · No Build Step"
+    },
+    {
+      "value": "3 Themes",
+      "label": "Editorial · SaaS · Warm"
+    },
+    {
+      "value": "1 JSON",
+      "label": "Single-File Copy Configuration"
+    }
+  ],
+  "standards": [
+    {
+      "roman": "Standard I",
+      "tag": "MOBILE-FIRST STRUCTURE",
+      "title": "Built for 390px Phones First",
+      "body": "Typography, touch targets, and interactive drawers are proportioned for thumb ergonomics before scaling to desktop grids."
+    },
+    {
+      "roman": "Standard II",
+      "tag": "ARCHITECTURAL CLARITY",
+      "title": "Bespoke SVGs, Zero Bloat",
+      "body": "Theme-aware SVG diagrams explain process, scope, and deliverables visually without bloated third-party libraries."
+    },
+    {
+      "roman": "Standard III",
+      "tag": "FIXED-SCOPE HANDOFF",
+      "title": "Clean Source & Automated QA",
+      "body": "Every preview passes headless Playwright verification with zero console errors, zero horizontal overflow, and clean metadata."
+    }
+  ],
+  "services": [
+    {
+      "code": "01",
+      "title": "Flagship Redesign",
+      "summary": "Full visual overhaul of dated multi-page websites with preserved URLs and 301 redirect continuity.",
+      "timeline": "5–10 days"
+    },
+    {
+      "code": "02",
+      "title": "Interactive Landing Page",
+      "summary": "Conversion-focused single-page flagship with live scope estimator, custom SVG diagrams, and modal intake.",
+      "timeline": "3–5 days"
+    },
+    {
+      "code": "03",
+      "title": "Next.js Web Application",
+      "summary": "Typed React/Next.js dashboards, portals, and interactive calculators backed by clean APIs.",
+      "timeline": "1–2 weeks"
+    },
+    {
+      "code": "04",
+      "title": "Performance & CWV Rescue",
+      "summary": "Eliminate layout shifts, fix mobile regressions, and optimize images and fonts for 95+ speed scores.",
+      "timeline": "2–3 days"
+    }
+  ],
+  "processSteps": [
+    {
+      "num": "01",
+      "label": "SCOPE",
+      "detail": "Written brief & fixed milestones"
+    },
+    {
+      "num": "02",
+      "label": "LIVE PREVIEW",
+      "detail": "Clickable staging URL in 24–48h"
+    },
+    {
+      "num": "03",
+      "label": "QA & LAUNCH",
+      "detail": "Playwright check + clean repo handoff"
+    }
+  ],
+  "estimator": {
+    "eyebrow": "INTERACTIVE SCOPE PLANNER",
+    "title": "Estimate your ",
+    "titleEmphasis": "project footprint.",
+    "subtitle": "Toggle deliverables below to preview timeline and carry the selected scope straight into the consultation dialog.",
+    "options": [
+      {
+        "id": "hero",
+        "name": "Flagship Landing Page (6–8 Sections)",
+        "days": 3,
+        "tier": "Core"
+      },
+      {
+        "id": "subpages",
+        "name": "Additional Inner Pages (Up to 4)",
+        "days": 3,
+        "tier": "Expansion"
+      },
+      {
+        "id": "interactive",
+        "name": "Interactive Calculator / Custom SVG Tool",
+        "days": 2,
+        "tier": "Interactive"
+      },
+      {
+        "id": "migration",
+        "name": "SEO-Safe 301 Redirect & Metadata Map",
+        "days": 1,
+        "tier": "Migration"
+      },
+      {
+        "id": "qa",
+        "name": "Automated Playwright 1440px/390px/375px QA Suite",
+        "days": 1,
+        "tier": "Verification"
+      }
+    ]
+  },
+  "testimonials": [
+    {
+      "quote": "Having a working mobile preview in our hands within 48 hours made the entire decision effortless. Zero guesswork.",
+      "author": "Sample Review · Product Director"
+    },
+    {
+      "quote": "Clean code, clear written updates, and every single legacy link redirected cleanly on launch day.",
+      "author": "Sample Review · Operations Lead"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How fast can this starter kit be tailored to a real prospect?",
+      "a": "Update content.json with the client's brand, copy, and services, pick one of the 3 themes, and verify with ship_check.py in under 15 minutes."
+    },
+    {
+      "q": "Does the preview form transmit any data?",
+      "a": "No. The modal runs strictly in client-side preview mode so prospects can test interactions safely with zero backend dependencies."
+    },
+    {
+      "q": "Is the preview hidden from search engines?",
+      "a": "Yes. Every page ships with noindex, nofollow meta directives so private client previews never pollute search results."
+    }
+  ],
+  "cta": {
+    "eyebrow": "READY FOR PRODUCTION",
+    "title": "Review the live build before committing to launch.",
+    "button": "Open Preview Modal",
+    "upworkUrl": "https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5"
+  }
+};</script>
+  <script src="app.js?v=2"></script>
+</body>
+</html>

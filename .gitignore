@@ -1,0 +1,10 @@
+# Internal tooling and notes stay on the local machine.
+# They are not part of the public GitHub Pages site.
+PORTFOLIO_FACTS.md
+ship_check.py
+set_upwork_url.py
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

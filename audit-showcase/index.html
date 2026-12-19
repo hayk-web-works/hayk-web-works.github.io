@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automated Website QA &amp; Audit Engine — Python + Playwright Case Study</title>
+  <meta name="description" content="Two Python + Playwright tools: a release gate that renders every page at 1440px, 390px and 375px and blocks the handoff on errors, leaks and broken links, and a live-site auditor that turns a public URL into a 5-page PDF report." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%23F6F3EC' stroke='%238E6F47' stroke-width='1.5'/%3E%3Cpath d='M8 20V8h5M20 8v12h-5M8 14h12' fill='none' stroke='%231C1B19' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>
+    :root{
+      --bg:#F6F3EC; --surface:#FFFFFF; --surface-2:#FAF8F3; --ink:#1C1B19; --muted:#5E584E;
+      --subtle:#6F675B; --border:#E2DACB; --border-strong:#C8B9A1; --accent:#7A5C34;
+      --accent-soft:rgba(142,111,71,0.11); --good:#1F7A5A; --good-soft:rgba(31,122,90,0.11);
+      --term:#12141B; --term-ink:#E9E5DC;
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;
+      --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+    .topbar{border-bottom:1px solid var(--border);background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);position:sticky;top:0;z-index:40}
+    .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:13px;padding-bottom:13px}
+    .back-link{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap}
+    .back-link:hover{color:var(--ink)}
+    .pill-cta{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);text-decoration:none;padding:7px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);white-space:nowrap}
+    .pill-cta:hover{background:var(--accent-soft)}
+    .hero{padding:clamp(34px,5vw,60px) 0 28px}
+    .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+    h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,48px);font-weight:400;line-height:1.12;margin:10px 0 14px;letter-spacing:-0.015em}
+    h1 em{font-style:italic;color:var(--accent)}
+    .lead{max-width:760px;color:var(--muted);font-size:16px;margin:0 0 24px}
+    .lead code,.card code{font-family:var(--mono);font-size:.88em;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1px 5px;color:var(--ink)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+    .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:700}
+    .btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:700}
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 30px}
+    .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
+    .kpi-val{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1}
+    .kpi-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle);margin-top:6px}
+    .section{margin-bottom:30px}
+    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+    h2{font-family:var(--serif);font-size:24px;font-weight:400;margin:4px 0 0}
+    .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);flex-wrap:wrap}
+    .tab-btn{border:1px solid transparent;background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;padding:7px 12px;border-radius:7px;cursor:pointer;font-weight:600}
+    .tab-btn[aria-selected="true"]{background:var(--surface);color:var(--ink);border-color:var(--border-strong)}
+    .split{display:grid;grid-template-columns:1.45fr 0.75fr;gap:20px;align-items:start}
+    .terminal{background:var(--term);color:var(--term-ink);border-radius:12px;padding:18px;font-family:var(--mono);font-size:12px;line-height:1.65;overflow-x:auto;border:1px solid rgba(255,255,255,0.08);min-width:0}
+    .term-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);font-size:10.5px;color:#9CA3AF}
+    .term-bar .ok{white-space:nowrap}
+    .gate-svg{width:100%;height:auto;display:block}
+    .gate-steps{display:none;margin:4px 0 0;padding:0;list-style:none;counter-reset:gate}
+    .gate-steps li{counter-increment:gate;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}
+    .gate-steps li:first-child{border-top:0}
+    .gate-steps li::before{content:"0" counter(gate);font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--border-strong);border-radius:999px;width:30px;height:30px;display:grid;place-items:center;background:var(--accent-soft)}
+    .gate-steps strong{display:block;color:var(--ink);font-family:var(--serif);font-weight:400;font-size:16px}
+    .ok{color:#34D399}
+    .metric-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+    .metric-box{padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
+    .metric-box strong{display:block;font-family:var(--serif);font-size:20px}
+    .metric-box span{font-family:var(--mono);font-size:10px;color:var(--subtle);text-transform:uppercase;letter-spacing:.08em}
+    .run-note{font-size:12.5px;color:var(--subtle);margin:12px 0 0}
+    .audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+    .check-list{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
+    .check-list li{display:flex;gap:10px;font-size:14px;color:var(--muted)}
+    .check-list li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:2px;background:var(--accent)}
+    .pdf-pages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
+    .pdf-page{border:1px solid var(--border);border-radius:8px;background:var(--surface-2);padding:10px 8px;font-family:var(--mono);font-size:10px;color:var(--muted);min-height:92px}
+    .pdf-page b{display:block;color:var(--accent);margin-bottom:4px}
+    footer{margin-top:44px;padding:24px 0 36px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--subtle)}
+    @media(max-width:860px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.audit-grid{grid-template-columns:1fr}.pdf-pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px){.gate-svg{display:none}.gate-steps{display:block}.tabs{display:flex;width:100%}.tab-btn{flex:1}}
+    @media(max-width:480px){.kpi-grid{grid-template-columns:1fr 1fr}.back-link{font-size:11px}.pill-cta{padding:6px 11px;font-size:10.5px}.terminal{font-size:11px;padding:14px}.card{padding:18px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="back-link" href="../index.html">&larr; All projects</a>
+      <a class="pill-cta" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Upwork Profile &rarr;</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">CASE 04 &middot; PYTHON + PLAYWRIGHT QA</div>
+      <h1>Automated Website QA &amp; <em>Audit Engine</em></h1>
+      <p class="lead">Two Python tools we run on every project. <code>ship_check.py</code> is our release gate: it serves the site locally, opens every page in headless Chromium at 1440px, 390px and 375px, and fails the handoff on console errors, sideways scroll, broken images or links, contact leaks and leftover photo metadata. <code>audit_live_url.py</code> audits a client's live website before we quote and writes a 5-page PDF report.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="sample-website-audit-report.pdf" target="_blank" rel="noopener noreferrer">Open the 5-page sample PDF &rarr;</a>
+        <a class="btn-secondary" href="../crestline-dental/index.html">Inspect the audited 75-page demo</a>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Last full run of the release gate on this portfolio">
+      <div class="card"><div class="kpi-val">88</div><div class="kpi-lbl">Pages per full run</div></div>
+      <div class="card"><div class="kpi-val">264</div><div class="kpi-lbl">Renders: 1440 / 390 / 375</div></div>
+      <div class="card"><div class="kpi-val" style="color:var(--good)">0</div><div class="kpi-lbl">Errors, broken links, overflow</div></div>
+      <div class="card"><div class="kpi-val" style="color:var(--good)">0</div><div class="kpi-lbl">Contact leaks, EXIF tags</div></div>
+    </section>
+
+    <!-- FIG 01: the five gate steps, in the order ship_check.py runs them -->
+    <section class="section card">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">FIG 01 &middot; RELEASE GATE</div>
+          <h2>Five checks, one command, one exit code</h2>
+        </div>
+        <span class="eyebrow" style="color:var(--subtle)">PYTHON 3.14 &middot; PLAYWRIGHT &middot; PILLOW &middot; PYMUPDF</span>
+      </div>
+      <svg class="gate-svg" viewBox="0 0 980 260" role="img" aria-label="Release gate: static leak scan, image metadata, links and assets, Chromium render at three widths, verdict">
+        <rect x="6" y="6" width="968" height="248" rx="12" fill="#FAF8F3" stroke="#E2DACB"/>
+        <path d="M22 40 V20 H42 M938 20 H958 V40 M22 220 V240 H42 M938 240 H958 V220" fill="none" stroke="#8E6F47" stroke-width="1.6"/>
+        <line x1="40" y1="130" x2="940" y2="130" stroke="rgba(28,27,25,0.08)" stroke-dasharray="4 4"/>
+        <g>
+          <rect x="40" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#C8B9A1"/>
+          <circle cx="118" cy="96" r="14" fill="rgba(142,111,71,0.12)" stroke="#8E6F47"/>
+          <text x="118" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7A5C34">01</text>
+          <text x="118" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Static Leak Scan</text>
+          <text x="118" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">contacts, private names</text>
+          <text x="118" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">&amp; PDF text layers</text>
+        </g>
+        <line x1="196" y1="130" x2="226" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="211" cy="130" r="3.2" fill="#8E6F47"/>
+        <g>
+          <rect x="226" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#C8B9A1"/>
+          <circle cx="304" cy="96" r="14" fill="rgba(142,111,71,0.12)" stroke="#8E6F47"/>
+          <text x="304" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7A5C34">02</text>
+          <text x="304" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Image Metadata</text>
+          <text x="304" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">EXIF, XMP &amp; author</text>
+          <text x="304" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">tags in every image</text>
+        </g>
+        <line x1="382" y1="130" x2="412" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="397" cy="130" r="3.2" fill="#8E6F47"/>
+        <g>
+          <rect x="412" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#8E6F47" stroke-width="1.5"/>
+          <circle cx="490" cy="96" r="14" fill="rgba(142,111,71,0.16)" stroke="#8E6F47"/>
+          <text x="490" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7A5C34">03</text>
+          <text x="490" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Links &amp; Assets</text>
+          <text x="490" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">every href, src, srcset</text>
+          <text x="490" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">&amp; CSS url() on disk</text>
+        </g>
+        <line x1="568" y1="130" x2="598" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="583" cy="130" r="3.2" fill="#8E6F47"/>
+        <g>
+          <rect x="598" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1.5"/>
+          <circle cx="676" cy="96" r="14" fill="rgba(31,122,90,0.12)" stroke="#1F7A5A"/>
+          <text x="676" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1F7A5A">04</text>
+          <text x="676" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Chromium Render</text>
+          <text x="676" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">1440 desktop + 390</text>
+          <text x="676" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">&amp; 375 touch phones</text>
+        </g>
+        <line x1="754" y1="130" x2="784" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="769" cy="130" r="3.2" fill="#8E6F47"/>
+        <g>
+          <rect x="784" y="66" width="156" height="128" rx="10" fill="#1C1B19" stroke="#1C1B19"/>
+          <circle cx="862" cy="96" r="14" fill="rgba(212,178,124,0.18)" stroke="#D4B27C"/>
+          <text x="862" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#D4B27C">05</text>
+          <text x="862" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#FFFFFF">Verdict</text>
+          <text x="862" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#D4CFC5">exit code 0 or FAIL</text>
+          <text x="862" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#D4CFC5">+ 4:3 cover proofs</text>
+        </g>
+        <text x="490" y="230" text-anchor="middle" font-family="monospace" font-size="10" fill="#6F675B" letter-spacing="1.4">ONE COMMAND &middot; THE HANDOFF WAITS FOR EXIT CODE 0</text>
+      </svg>
+      <ol class="gate-steps" aria-hidden="true">
+        <li><span><strong>Static leak scan</strong>Contact details, private names and PDF text layers.</span></li>
+        <li><span><strong>Image metadata</strong>EXIF, XMP and author tags in every image.</span></li>
+        <li><span><strong>Links &amp; assets</strong>Every href, src, srcset and CSS url() resolved on disk.</span></li>
+        <li><span><strong>Chromium render</strong>1440px desktop plus 390px and 375px touch phones.</span></li>
+        <li><span><strong>Verdict</strong>Exit code 0 or FAIL, plus 4:3 cover proofs.</span></li>
+      </ol>
+    </section>
+
+    <!-- FIG 02: real gate output per project -->
+    <section class="section card">
+      <div class="sec-head">
+        <div>
+          <div class="eyebrow">FIG 02 &middot; REAL RUN OUTPUT, DEC 19, 2026</div>
+          <h2>Gate runs on three projects in this portfolio</h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Select audited project">
+          <button class="tab-btn" type="button" role="tab" id="tab-crestline" aria-controls="run-panel" aria-selected="true" data-run="crestline">Crestline</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-nodeframe" aria-controls="run-panel" aria-selected="false" tabindex="-1" data-run="nodeframe">Nodeframe</button>
+          <button class="tab-btn" type="button" role="tab" id="tab-pulseboard" aria-controls="run-panel" aria-selected="false" tabindex="-1" data-run="pulseboard">Pulseboard</button>
+        </div>
+      </div>
+
+      <div class="split" id="run-panel" role="tabpanel" aria-labelledby="tab-crestline">
+        <div class="terminal">
+          <div class="term-bar">
+            <span id="term-title">ship_check.py --only crestline-dental</span>
+            <span class="ok" id="term-exit">EXIT CODE 0</span>
+          </div>
+          <pre id="term-body" style="margin:0;white-space:pre-wrap;"></pre>
+        </div>
+        <div>
+          <div class="eyebrow" id="run-tag">MULTI-PAGE SITE ARCHITECTURE</div>
+          <p id="run-desc" style="margin:8px 0 0;color:var(--muted);font-size:14px;"></p>
+          <div class="metric-list" id="run-metrics"></div>
+          <p class="run-note">Excerpt of the console output: steps 1 to 4 and the verdict. Step 5 only reports whether the Upwork profile links are set.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIG 03: client-facing audit -->
+    <section class="section card">
+      <div class="audit-grid">
+        <div>
+          <div class="eyebrow">FIG 03 &middot; CLIENT-FACING AUDIT &middot; AUDIT_LIVE_URL.PY</div>
+          <h2>A live URL in, a 5-page PDF out</h2>
+          <ul class="check-list">
+            <li>Mobile speed from Google PageSpeed Insights, with a local Lighthouse fallback; if neither runs, the report says "not measured" instead of guessing.</li>
+            <li>A polite same-site crawl: one page load per second, redirects and www followed, up to 10 pages by default.</li>
+            <li>Every page opened at 1440px and on a 390px touch phone: HTTP status, script errors, sideways scroll with the widest element, broken images, titles, meta descriptions, H1s, alt text.</li>
+            <li>Real transfer sizes of the heaviest homepage files on the phone load.</li>
+            <li>Client text is scrubbed of contact details, then the finished PDF is read back and scanned before it is kept.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow" style="color:var(--subtle)">WHAT THE CLIENT RECEIVES</div>
+          <div class="pdf-pages" aria-label="The five report pages">
+            <div class="pdf-page"><b>01</b>Scorecard &amp; top 3 findings</div>
+            <div class="pdf-page"><b>02</b>Desktop &amp; phone captures</div>
+            <div class="pdf-page"><b>03</b>Route-by-route matrix</div>
+            <div class="pdf-page"><b>04</b>Prioritized fix list &amp; heavy files</div>
+            <div class="pdf-page"><b>05</b>Fixed-price plan</div>
+          </div>
+          <p class="run-note">The sample report was generated by this script against the fictional Crestline demo, so every number in it is real output.</p>
+          <div class="hero-actions" style="margin-top:14px">
+            <a class="btn-secondary" href="sample-website-audit-report.pdf" target="_blank" rel="noopener noreferrer">Open the sample PDF &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>Case study by Hayk S. The logs above are real ship_check.py output from this portfolio; Crestline Dental Group is a fictional practice.</span>
+      <a class="pill-cta" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hire us on Upwork &rarr;</a>
+    </footer>
+  </main>
+
+  <script>
+    const RUNS = {
+      crestline: {
+        title: 'ship_check.py --only crestline-dental',
+        tag: 'MULTI-PAGE SITE ARCHITECTURE',
+        desc: 'The full gate on the 75-page Crestline concept: the root hub, Design A and Design B (36 pages each) and both URL guides, at three screen widths.',
+        metrics: [['75', 'HTML pages'], ['225', 'Chromium renders'], ['4,931', 'Links & assets checked'], ['0', 'Errors']],
+        log: "$ py ship_check.py --only crestline-dental\n=== SHIP_CHECK: 01_PORTFOLIO_PUBLIC/crestline-dental ===\n[1/5] Static leak scan: 91 text files | 0 leaks\n[2/5] Image metadata (EXIF/XMP): 156 images checked | 0 issues\n[3/5] Internal links & assets: 4931 references in 75 HTML files | 0 broken\n[4/5] Headless Chromium QA (1440px, 390px, 375px touch): 75 pages (225 renders) in 63.19s | 0 errors\n      per render: HTTP status, console + page errors, failed requests, sideways scroll,\n      broken images, text touching the screen edge, dead #anchors\nVERDICT (01_PORTFOLIO_PUBLIC/crestline-dental): PASS"
+      },
+      nodeframe: {
+        title: 'ship_check.py --only nodeframe',
+        tag: 'OFFLINE-FIRST VANILLA JS APP',
+        desc: 'A single-page app, so the gate run is short: load, script errors and layout at three widths. The canvas, Kanban board, themes and IndexedDB saving were also tested by hand in the browser.',
+        metrics: [['1', 'HTML page'], ['3', 'Chromium renders'], ['0', 'Console errors'], ['0 px', 'Sideways scroll']],
+        log: "$ py ship_check.py --only nodeframe\n=== SHIP_CHECK: 01_PORTFOLIO_PUBLIC/nodeframe ===\n[1/5] Static leak scan: 4 text files | 0 leaks\n[2/5] Image metadata (EXIF/XMP): 1 images checked | 0 issues\n[3/5] Internal links & assets: 2 references in 1 HTML files | 0 broken\n[4/5] Headless Chromium QA (1440px, 390px, 375px touch): 1 pages (3 renders) in 2.58s | 0 errors\n      per render: HTTP status, console + page errors, failed requests, sideways scroll,\n      broken images, text touching the screen edge, dead #anchors\nVERDICT (01_PORTFOLIO_PUBLIC/nodeframe): PASS"
+      },
+      pulseboard: {
+        title: 'npm run build + ship_check.py --only pulseboard',
+        tag: 'NEXT.JS 15 APP ROUTER + TYPESCRIPT',
+        desc: 'Static export built with Next.js 15.5, then gated: three app routes plus the 404 page at three widths. The build table shows the real first-load JavaScript per route.',
+        metrics: [['3 + 404', 'Static routes'], ['114-117 kB', 'First-load JS'], ['12', 'Chromium renders'], ['0', 'Errors']],
+        log: "$ NEXT_PUBLIC_BASE_PATH=/pulseboard npm run build\n   ▲ Next.js 15.5.31\n ✓ Compiled successfully in 2.8s\n   Linting and checking validity of types ...\n ✓ Generating static pages (6/6)\n ✓ Exporting (2/2)\nRoute (app)                                 Size  First Load JS\n┌ ○ /                                    5.04 kB         117 kB\n├ ○ /_not-found                            994 B         104 kB\n├ ○ /customers                           2.61 kB         114 kB\n└ ○ /settings                            2.59 kB         114 kB\n+ First Load JS shared by all             103 kB\n\n$ py ship_check.py --only pulseboard\n=== SHIP_CHECK: 01_PORTFOLIO_PUBLIC/pulseboard ===\n[1/5] Static leak scan: 29 text files | 0 leaks\n[2/5] Image metadata (EXIF/XMP): 1 images checked | 0 issues\n[3/5] Internal links & assets: 76 references in 5 HTML files | 0 broken\n[4/5] Headless Chromium QA (1440px, 390px, 375px touch): 4 pages (12 renders) in 5.28s | 0 errors\n      per render: HTTP status, console + page errors, failed requests, sideways scroll,\n      broken images, text touching the screen edge, dead #anchors\nVERDICT (01_PORTFOLIO_PUBLIC/pulseboard): PASS"
+      }
+    };
+
+    const titleEl = document.getElementById('term-title');
+    const bodyEl = document.getElementById('term-body');
+    const tagEl = document.getElementById('run-tag');
+    const descEl = document.getElementById('run-desc');
+    const metEl = document.getElementById('run-metrics');
+    const panel = document.getElementById('run-panel');
+    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
+
+    function renderRun(key) {
+      const r = RUNS[key];
+      titleEl.textContent = r.title;
+      bodyEl.textContent = r.log;
+      tagEl.textContent = r.tag;
+      descEl.textContent = r.desc;
+      metEl.innerHTML = r.metrics.map(([v, l]) => `<div class="metric-box"><strong>${v}</strong><span>${l}</span></div>`).join('');
+    }
+
+    function selectTab(btn, focus) {
+      tabs.forEach(b => {
+        const on = b === btn;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+      panel.setAttribute('aria-labelledby', btn.id);
+      renderRun(btn.dataset.run);
+      if (focus) btn.focus();
+    }
+
+    tabs.forEach((btn, i) => {
+      btn.addEventListener('click', () => selectTab(btn, false));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+          selectTab(tabs[next], true);
+        }
+      });
+    });
+    renderRun('crestline');
+  </script>
+</body>
+</html>
