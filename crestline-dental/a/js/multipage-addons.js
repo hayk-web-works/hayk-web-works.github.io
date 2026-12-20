@@ -1435,7 +1435,7 @@ e.preventDefault();
 e.stopPropagation();
 var next = btn.getAttribute('aria-expanded') !=='true';
 btn.setAttribute('aria-expanded', next ?'true':'false');
-panel.hidden = !next;
+if (next) reveal(panel); else { conceal(panel); try { panel.inert = true; } catch (err) {} }
 });
 }); 
 var wrap = qs('[data-hs-msearch]', drawer);
@@ -1453,11 +1453,11 @@ return String(s ||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&
 }
 function renderQuery(raw) {
 var q = trim(raw).toLowerCase();
-if (clearBtn) clearBtn.hidden = !q;
+if (clearBtn) { if (q) reveal(clearBtn); else conceal(clearBtn); }
 if (!q) {
-results.hidden = true;
+conceal(results);
 results.innerHTML ='';
-if (linksNav) linksNav.hidden = false;
+if (linksNav) reveal(linksNav);
 return;
 }
 var tokens = q.split(/\s+/).filter(Boolean);
@@ -1472,8 +1472,8 @@ scored.push({ it: it, score: score });
 });
 scored.sort(function (a, b) { return b.score - a.score; });
 var top = scored.slice(0, 14);
-if (linksNav) linksNav.hidden = true;
-results.hidden = false;
+if (linksNav) conceal(linksNav);
+reveal(results);
 if (!top.length) {
 results.innerHTML ='<div class="hs-msearch__empty">No matching pages found. Try a treatment name, doctor, or &ldquo;contact&rdquo;.</div>';
 return;
@@ -1517,7 +1517,7 @@ qsa('[data-hs-msub]', drawer).forEach(function (box) {
 var btn = qs('.hs-msub__toggle', box);
 var panel = qs('.hs-msub__panel', box);
 if (btn) btn.setAttribute('aria-expanded','false');
-if (panel) panel.hidden = true;
+if (panel) { conceal(panel); try { panel.inert = true; } catch (err) {} }
 });
 }
 }).observe(drawer, { attributes: true, attributeFilter: ['data-open','class','aria-hidden'] });

@@ -4,7 +4,7 @@
    Luxury Cursor & Mobile Drawer ported from Engineering Portfolio Signature/Warm Engine
    ============================================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400;500;600&family=Syne:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap');
+/* Fonts loaded non-blocking via <link> in HTML for instant mobile LCP */
 
 :root {
   --bg-void:        #050505;
