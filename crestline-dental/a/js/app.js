@@ -44,7 +44,18 @@ io.unobserve(entry.target);
 nodes.forEach(el => io.observe(el));
 }
 function initReveals(){
-if (!REDUCED) document.querySelectorAll('[data-reveal="lines"]').forEach(splitLines);
+if (!REDUCED) {
+document.querySelectorAll('.hero [data-reveal="lines"]').forEach(splitLines);
+const lazyLines = Array.from(document.querySelectorAll('[data-reveal="lines"]')).filter(el => !el.closest('.hero'));
+if (lazyLines.length && 'IntersectionObserver' in window) {
+const lio = new IntersectionObserver((entries) => {
+entries.forEach(en => { if (!en.isIntersecting) return; splitLines(en.target); lio.unobserve(en.target); });
+}, { rootMargin: '320px 0px' });
+lazyLines.forEach(el => lio.observe(el));
+} else {
+lazyLines.forEach(splitLines);
+}
+}
 observe(Array.from(document.querySelectorAll('[data-reveal]')), 0.15,'0px 0px -8% 0px');
 observe(Array.from(document.querySelectorAll('[data-portrait]')), 0.2);
 observe(Array.from(document.querySelectorAll('[data-shade]')), 0.35);

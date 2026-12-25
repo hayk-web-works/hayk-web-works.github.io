@@ -332,6 +332,7 @@ close: doc.getElementById('booking-modal-close')
 };
 }
 function openBooking(opts) {
+if (typeof win.__hsEnsureModal ==='function') win.__hsEnsureModal();
 var p = bookingParts();
 if (!p) return false;
 opts = opts || {};
@@ -1299,7 +1300,18 @@ if (lbl) el.setAttribute('data-cursor', lbl);
 });
 }
 function initCursorAssist() {
+if (!FINE) return;
+var stamped = false;
+function ensureStamped() {
+if (stamped) return;
+stamped = true;
 stampCursorLabels(doc);
+}
+if (typeof win.requestIdleCallback ==='function') {
+win.requestIdleCallback(ensureStamped, { timeout: 900 });
+} else {
+win.setTimeout(ensureStamped, 220);
+}
 var els = [doc.getElementById('cur-ring'), doc.getElementById('cur-dot')].concat(qsa('.cursor')).filter(Boolean);
 var curL = doc.getElementById('cur-label') || qs('.cursor__label');
 var warmCur = qs('.cursor');
@@ -1316,6 +1328,7 @@ els.forEach(function (el) { el.classList.remove('is-dot-only','is-over','is-text
 if (warmCur) warmCur.style.opacity ='0';
 }
 on(doc,'mouseover', function (e) {
+if (!stamped) ensureStamped();
 if (closest(e.target,'[data-cursor-off], .hs-map.is-live')) {
 hideInstant();
 return;
@@ -1528,27 +1541,45 @@ if (panel) { conceal(panel); try { panel.inert = true; } catch (err) {} }
 } 
 function boot() {
 if (win.HS && win.HS.__booted) return;
-root.classList.add('hs-js');
+win.HS = win.HS || {};
+win.HS.__booted = true;
 safe('mobile bar', initMobileBar);
 safe('menu sync', initMenuSync);
-safe('menu search & sub', initMenuSearchAndSub);
+safe('booking', initBooking);
+safe('plan restore', restorePlan);
+safe('cursor', initCursorAssist);
+win.__hsEnsureModal = function () {
 safe('listbox', initSelectFallback);
 safe('calendars', initCalendars);
-safe('booking', initBooking);
-safe('smile math', initSmileMath);
-safe('modules', initModules);
-safe('before after', initBeforeAfter);
-safe('gallery views', initGalleryViews);
-safe('review filters', initReviewFilters);
-safe('membership', initMembership);
-safe('faq', initFaq);
-safe('toc', initToc);
-safe('map facade', initMapFacade);
-safe('cursor', initCursorAssist);
-safe('animation', initAnimPause);
-safe('plan restore', restorePlan);
-safe('live reviews sync', initLiveReviewsSync);
-win.HS.__booted = true;
+};
+var queue = [
+['smile math', initSmileMath],
+['listbox', initSelectFallback],
+['before after', initBeforeAfter],
+['gallery views', initGalleryViews],
+['review filters', initReviewFilters],
+['modules', initModules],
+['membership', initMembership],
+['faq', initFaq],
+['toc', initToc],
+['map facade', initMapFacade],
+['menu search & sub', initMenuSearchAndSub],
+['calendars', initCalendars],
+['animation', initAnimPause],
+['live reviews sync', initLiveReviewsSync]
+];
+var qi = 0;
+function runNext() {
+if (qi >= queue.length) return;
+var item = queue[qi++];
+safe(item[0], item[1]);
+if (qi < queue.length) win.setTimeout(runNext, 16);
+}
+if (typeof win.requestIdleCallback ==='function') {
+win.requestIdleCallback(function () { win.setTimeout(runNext, 0); }, { timeout: 280 });
+} else {
+win.setTimeout(runNext, 120);
+}
 }
 win.HS = win.HS || {};
 win.HS.version = VERSION;
