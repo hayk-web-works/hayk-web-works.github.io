@@ -1937,3 +1937,22 @@ body { font-variant-numeric: lining-nums tabular-nums; }
     font-size: 12.5px !important;
   }
 }
+/* ---- Dec 25 polish ---- */
+.skin-figure { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); }
+.skin-figure svg { display: block; width: 100%; height: auto; }
+.skin-tag { position: absolute; right: 12px; transform: translateY(-50%); padding: 5px 11px; border-radius: 999px; background: rgba(6,11,8,.86); color: #ECE9E2; font-size: 13px; font-weight: 600; line-height: 1.2; }
+.xray-card p, .matcher-card p { color: #C6D1CA; }
+@media (max-width: 768px) {
+  .aura-philo-media { grid-template-columns: 1.25fr .85fr !important; gap: 10px !important; align-items: stretch !important; }
+  .aura-philo-media .glass-card { padding: .85rem !important; }
+  .aura-philo-media .glass-card p { font-size: .84rem !important; line-height: 1.45; }
+  .aura-philo-media .media-plate { aspect-ratio: auto !important; min-height: 100%; }
+  .aura-philo-media .media-plate img { height: 100%; }
+  .grid-4--pairs { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .skin-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .skin-tab { padding: 8px 6px; font-size: 13px; }
+  .skin-stage-grid { padding: 14px; }
+}
+#aura-prefill-banner { display: grid; gap: 4px; padding: 14px 16px; margin-bottom: 18px; border-radius: 8px; background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.45); color: #ECE9E2; font-size: 14px; line-height: 1.5; }
+#aura-prefill-banner strong { color: #A7F3D0; font-size: 13px; }
+.btn-mint, .btn-luxury { justify-content: center; text-align: center; }

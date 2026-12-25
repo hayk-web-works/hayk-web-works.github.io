@@ -30,10 +30,13 @@
     const guideModalClose = document.getElementById('nf-guide-modal-close');
 
     // Toggleable Quick Guide (Hub card + Canvas modal)
+    const esc = (v) => String(v).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
     const GUIDE_KEY = 'nf_guide_hidden_v2';
     if (guideCard) {
       try {
-        if (localStorage.getItem(GUIDE_KEY) === '1') guideCard.hidden = true;
+        const pref = localStorage.getItem(GUIDE_KEY);
+        // On a phone the guide starts closed, so the workspaces come first.
+        if (pref === '1' || (pref === null && window.innerWidth < 768)) guideCard.hidden = true;
       } catch (e) {}
     }
     if (guideClose && guideCard) {
@@ -92,7 +95,7 @@
       sidebarList.innerHTML = '';
       const headSpan = sidebar && sidebar.querySelector('.nf-ws-sidebar-head span');
       if (headSpan) {
-        headSpan.textContent = is500Loaded ? 'Workspaces (5 · 500 live)' : 'Workspaces (' + ids.length + ')';
+        headSpan.textContent = 'Workspaces (' + ids.length + ')';
       }
       if (is500Loaded && nf.state && nf.state.id === 'ws-bench-500') {
         const bBtn = document.createElement('button');
@@ -108,7 +111,7 @@
         btn.type = 'button';
         btn.className = 'nf-ws-item' + (nf.state.id === id ? ' is-active' : '');
         const count = (nf.state.id === id && nf.state.nodes) ? nf.state.nodes.length : (ws.nodes ? ws.nodes.length : 0);
-        btn.innerHTML = '<span>' + ws.name + '</span><small>' + count + ' nodes</small>';
+        btn.innerHTML = '<span>' + esc(ws.name) + '</span><small>' + count + ' nodes</small>';
         btn.addEventListener('click', () => {
           is500Loaded = false;
           if (load500Btn) load500Btn.querySelector('span:last-child').textContent = 'Load 500 nodes';
@@ -150,7 +153,7 @@
         if (n.type === 'checklist') {
           try {
             const parsed = JSON.parse(n.content || '{}');
-            body = (parsed.items || []).map((it) => (it.done ? '[x] ' : '[ ] ') + it.text).join('\n');
+            body = (parsed.items || []).map((it) => (it.done ? '\u2713 ' : '\u25CB ') + it.text).join('\n');
           } catch (e) { body = n.content || ''; }
         } else if (n.type === 'table') {
           try {
@@ -163,12 +166,12 @@
             body = parsed.code || '';
           } catch (e) { body = n.content || ''; }
         } else {
-          body = String(n.content || 'Portal block — tap Canvas to open nested workspace.');
+          body = String(n.content || 'Opens another workspace. Tap Canvas, then this block.');
         }
         return '<article class="nf-mr-card">' +
-          '<div class="nf-mr-step">STEP ' + String(idx + 1).padStart(2, '0') + ' &middot; ' + String(n.type || 'note').toUpperCase() + '</div>' +
-          '<h3>' + (n.title || 'Block') + '</h3>' +
-          '<p>' + body.replace(/</g, '&lt;').slice(0, 260) + '</p>' +
+          '<div class="nf-mr-step">' + (idx + 1) + ' of ' + Math.min(40, ordered.length) + ', ' + esc(({ codesnippet: 'code', markdown: 'note', aiprompt: 'AI prompt' })[n.type] || n.type || 'note') + '</div>' +
+          '<h3>' + esc(n.title || 'Block') + '</h3>' +
+          '<p>' + esc(body.slice(0, 260)) + '</p>' +
         '</article>';
       }).join('');
     }
@@ -324,10 +327,5 @@
     }
     window.addEventListener('resize', syncChrome);
     syncChrome();
-    if (window.innerWidth >= 900 && nf.state && nf.state.camera && !is500Loaded) {
-      nf.state.camera.x = Math.max(nf.state.camera.x, 125);
-      nf.state.camera.scale = Math.min(nf.state.camera.scale || 0.78, 0.74);
-      nf.applyCamera();
-    }
   });
 })();

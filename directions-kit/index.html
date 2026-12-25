@@ -19,11 +19,11 @@
       --bar-bg: #18201C;
       --bar-ink: #EEF2F0;
       --bar-border: rgba(255,255,255,0.14);
-      --ui-sans: 'Inter', system-ui, -apple-system, sans-serif;
-      --ui-mono: 'IBM Plex Mono', ui-monospace, monospace;
-      --font-calm: 'Libre Baskerville', Georgia, serif;
-      --font-bold: 'Archivo', 'Inter', sans-serif;
-      --font-friendly: 'Bricolage Grotesque', 'Inter', sans-serif;
+      --ui-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
+      --ui-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;
+      --font-calm: 'Libre Baskerville', 'Libre Baskerville Fallback', Georgia, serif;
+      --font-bold: 'Archivo', 'Archivo Fallback', 'Inter', 'Inter Fallback', sans-serif;
+      --font-friendly: 'Bricolage Grotesque', 'Bricolage Grotesque Fallback', 'Inter', 'Inter Fallback', sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -108,11 +108,9 @@
     }
 
     .ctrl-lbl {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      opacity: 0.72;
+      font-size: 13.5px;
+      font-weight: 500;
+      opacity: 0.78;
       margin-right: 4px;
     }
 
@@ -152,6 +150,7 @@
     body[data-active-dir="friendly"] .stage-outer { background: #F1E3CE; }
 
     .stage-frame {
+      container: stage / inline-size;
       max-width: 1220px;
       margin: 0 auto;
       border-radius: 14px;
@@ -173,8 +172,6 @@
       padding: 0 24px;
     }
 
-    .stage-frame.is-phone .d-wrap { padding: 0 16px; }
-
     .mono { font-family: var(--ui-mono); font-variant-numeric: lining-nums tabular-nums; }
 
     .d-img {
@@ -186,8 +183,7 @@
 
     .price-pill {
       display: inline-block;
-      font-family: var(--ui-mono);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 6px;
@@ -249,11 +245,9 @@
     }
 
     .dir-calm .c-kicker {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
+      font-size: 14px;
       color: #3F5F4C;
-      font-weight: 700;
+      font-weight: 600;
     }
 
     .dir-calm .c-btn {
@@ -738,42 +732,49 @@
 
     .btn-copy-choice:hover { background: #2A3831; }
 
-    /* Phone frame responsive adjustments inside container */
-    .stage-frame.is-phone .dir-calm .c-hero,
-    .stage-frame.is-phone .dir-calm .c-ledger,
-    .stage-frame.is-phone .dir-calm .c-photo-strip,
-    .stage-frame.is-phone .dir-bold .b-hero-grid,
-    .stage-frame.is-phone .dir-bold .b-metrics,
-    .stage-frame.is-phone .dir-bold .b-grid3,
-    .stage-frame.is-phone .dir-friendly .f-pill-cards,
-    .stage-frame.is-phone .dir-friendly .f-checklist {
-      grid-template-columns: 1fr;
-    }
-
-    .stage-frame.is-phone .dir-friendly .f-card {
-      grid-template-columns: 1fr;
-    }
-
-    .stage-frame.is-phone .dir-friendly .f-card-thumb {
-      width: 100%;
-      height: 140px;
-    }
-
-    @media (max-width: 860px) {
+    /* The mock sites answer to their own frame, so the phone view and a real phone share one layout. */
+    @container stage (max-width: 860px) {
       .dir-calm .c-hero,
       .dir-calm .c-ledger,
       .dir-calm .c-photo-strip,
       .dir-bold .b-hero-grid,
-      .dir-bold .b-metrics,
       .dir-bold .b-grid3,
       .dir-friendly .f-pill-cards,
-      .dir-friendly .f-checklist,
-      .choice-card {
-        grid-template-columns: 1fr;
-      }
-      .dir-friendly .f-card { grid-template-columns: 1fr; }
-      .dir-friendly .f-card-thumb { width: 100%; height: 150px; }
+      .dir-friendly .f-checklist { grid-template-columns: 1fr; }
+      .dir-calm .c-hero { gap: 26px; padding: 30px 0 34px; }
+    }
+
+    @container stage (max-width: 560px) {
+      .d-wrap { padding: 0 16px; }
+      .dir-calm .c-nav-links { display: none; }
+      .dir-calm .c-nav, .dir-bold .b-nav, .dir-friendly .f-nav { flex-wrap: nowrap; padding: 14px 0; }
+      .dir-calm .c-brand { font-size: 17px; line-height: 1.2; }
+      .dir-calm .c-nav .c-btn, .dir-bold .b-nav .b-btn, .dir-friendly .f-nav .f-btn { min-height: 44px; padding: 8px 14px; font-size: 13.5px; white-space: nowrap; }
+      .dir-friendly .f-nav .price-pill { display: none; }
+      .dir-friendly .f-brand { font-size: 18px; line-height: 1.15; }
+      .dir-bold .b-urgent-strip { padding: 9px 16px; justify-content: center; text-align: center; }
+      .dir-bold .b-urgent-strip span + span, .dir-bold .b-town { display: none; }
+      .dir-bold .b-metric { padding: 12px 10px; }
+      .dir-bold .b-metric strong { font-size: 19px; }
+      .dir-calm .c-photo-box { height: 190px; }
+      .dir-friendly .f-hero-frame { height: 240px; }
+      .dir-friendly .f-card { grid-template-columns: 88px minmax(0, 1fr); padding: 14px; gap: 14px; }
+      .dir-friendly .f-card-thumb { width: 88px; height: 88px; }
+      .dir-friendly .f-checklist { padding: 20px; }
+    }
+
+    @media (max-width: 860px) {
+      .choice-card { grid-template-columns: 1fr; }
       .split-viewport { height: 500px; }
+    }
+
+    @media (max-width: 640px) {
+      .control-bar { padding: 8px 10px; }
+      .control-inner .ctrl-lbl, .view-group { display: none; }
+      .dir-group { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; gap: 6px; }
+      .dir-group .ctrl-btn { min-height: 44px; padding: 6px 4px; }
+      .stage-outer { padding: 12px 10px 24px; }
+      .choice-row select { width: 100%; }
     }
 
     /* Demo Modal */
@@ -810,7 +811,7 @@
 </head>
 <body data-active-dir="calm">
   <div class="concept-strip">
-    <span>Fictional heating &amp; air company (Fernhill Heating &amp; Air) &middot; Sample prices &amp; demo layouts</span>
+    <span>Fernhill Heating &amp; Air is a fictional company. Prices are samples.</span>
     <div style="display:flex;gap:16px;">
       <a href="/">All 9 builds</a>
       <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hayk S. on Upwork &rarr;</a>
@@ -820,18 +821,18 @@
   <!-- Direction / Compare / Viewport Control Bar -->
   <div class="control-bar" role="region" aria-label="Homepage direction controls">
     <div class="control-inner">
-      <div class="ctrl-group" role="group" aria-label="Select direction">
+      <div class="ctrl-group dir-group" role="group" aria-label="Select direction">
         <span class="ctrl-lbl">Direction</span>
         <button type="button" class="ctrl-btn" data-dir="calm" aria-pressed="true">Calm</button>
         <button type="button" class="ctrl-btn" data-dir="bold" aria-pressed="false">Bold</button>
         <button type="button" class="ctrl-btn" data-dir="friendly" aria-pressed="false">Friendly</button>
-        <button type="button" class="ctrl-btn" id="btn-compare" aria-pressed="false">Compare Split</button>
+        <button type="button" class="ctrl-btn" id="btn-compare" aria-pressed="false">Compare</button>
       </div>
 
-      <div class="ctrl-group" role="group" aria-label="Viewport size">
+      <div class="ctrl-group view-group" role="group" aria-label="Viewport size">
         <span class="ctrl-lbl">View</span>
         <button type="button" class="ctrl-btn" id="btn-desktop" aria-pressed="true">Desktop</button>
-        <button type="button" class="ctrl-btn" id="btn-phone" aria-pressed="false">Phone (390px)</button>
+        <button type="button" class="ctrl-btn" id="btn-phone" aria-pressed="false">Phone, 390px</button>
       </div>
     </div>
   </div>
@@ -888,34 +889,33 @@
     <section class="choice-wrap" aria-label="Copy direction preference">
       <div class="choice-card">
         <div>
-          <div class="mono" style="font-size:11.5px;color:#3F5F4C;font-weight:600;text-transform:uppercase;">MILESTONE 1 DECISION</div>
-          <h2>Pick your direction and copy a note for chat</h2>
+                    <h2>Tell us which one you like</h2>
           <p style="margin:4px 0 0;font-size:14px;color:#4B5A53;">
-            One content set, three finished homepage layouts. Mix the structure of one with a detail from another.
+            Same content, three finished homepages. Pick one, keep a detail from another, and paste the note into chat.
           </p>
           <div class="choice-row">
             <select id="pick-dir" aria-label="Preferred direction">
-              <option value="Calm">Prefer Calm</option>
-              <option value="Bold">Prefer Bold</option>
-              <option value="Friendly" selected>Prefer Friendly</option>
+              <option value="Calm" selected>Calm</option>
+              <option value="Bold">Bold</option>
+              <option value="Friendly">Friendly</option>
             </select>
             <select id="pick-device" aria-label="Primary visitor device">
-              <option value="phone first" selected>phone first</option>
-              <option value="desktop first">desktop first</option>
+              <option value="phone first" selected>Mostly phone visitors</option>
+              <option value="desktop first">Mostly desktop visitors</option>
             </select>
-            <select id="pick-mix" aria-label="Optional element to keep">
-              <option value="with the emergency button from Bold" selected>with the emergency button from Bold</option>
-              <option value="with the calm maintenance table from Calm">with the maintenance table from Calm</option>
-              <option value="with the neighbor checklist from Friendly">with the seasonal checklist from Friendly</option>
-              <option value="as shown with no mix">as shown</option>
+            <select id="pick-mix" aria-label="Detail to keep from another direction">
+              <option value="" selected>As shown</option>
+              <option value="with the emergency button from Bold" data-from="Bold">Add the emergency button from Bold</option>
+              <option value="with the price list from Calm" data-from="Calm">Add the price list from Calm</option>
+              <option value="with the tune-up checklist from Friendly" data-from="Friendly">Add the checklist from Friendly</option>
             </select>
           </div>
         </div>
 
         <div>
-          <div class="choice-preview" id="choice-preview-text">I like Friendly, phone first, with the emergency button from Bold.</div>
+          <div class="choice-preview" id="choice-preview-text">I like Calm, phone first.</div>
           <button type="button" class="btn-copy-choice" id="btn-copy-choice">Copy my choice</button>
-          <div id="copy-feedback" class="mono" style="font-size:12px;color:#3F5F4C;margin-top:6px;min-height:18px;"></div>
+          <div id="copy-feedback" role="status" style="font-size:12px;color:#3F5F4C;margin-top:6px;min-height:18px;"></div>
         </div>
       </div>
     </section>
@@ -964,7 +964,7 @@
 
               '<section class="c-hero">' +
                 '<div>' +
-                  '<div class="c-kicker">CALM DIRECTION &middot; CEDAR VALLEY HOME COMFORT</div>' +
+                  '<div class="c-kicker">Cedar Valley home comfort</div>' +
                   '<h1>Quiet heating and clean air, kept right through winter.</h1>' +
                   '<p style="color:#465750;margin:0 0 22px;font-size:15.5px;">Licensed technicians serving Cedar Valley homes since 2011. Written quotes before any wrench turns, tidy work in every utility room.</p>' +
                   '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
@@ -979,7 +979,7 @@
               '</section>' +
 
               '<section class="c-sec">' +
-                '<div class="c-kicker">01 &middot; SEASONAL CARE FIRST</div>' +
+                '<div class="c-kicker">Services and prices</div>' +
                 '<h2 style="font-size:26px;margin:8px 0 4px;">Plain-English service, priced before work begins.</h2>' +
                 '<div class="c-ledger">' +
                   '<div class="c-row">' +
@@ -1006,7 +1006,7 @@
               '</section>' +
 
               '<section class="c-sec" style="border-bottom:0;">' +
-                '<div class="c-kicker">SAMPLE HOMEOWNER NOTES (FICTIONAL)</div>' +
+                '<div class="c-kicker">Homeowner notes (fictional samples)</div>' +
                 '<div class="c-ledger">' +
                   '<blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Showed us the cracked igniter on the spot, quoted the part upfront, and left the basement cleaner than they found it."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— R. Gallagher, Cedar Valley (sample note)</footer></blockquote>' +
                   '<blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Zero pressure to replace a 9-year-old furnace. One clean tune-up brought the airflow right back."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— T. Nguyen, Eastside (sample note)</footer></blockquote>' +
@@ -1021,8 +1021,8 @@
         return (
           '<div class="dir-bold">' +
             '<div class="b-urgent-strip">' +
-              '<span>24/7 EMERGENCY NO-HEAT DISPATCH &middot; CEDAR VALLEY</span>' +
-              '<span>TUNE-UP FROM $129 (SAMPLE PRICE)</span>' +
+              '<span>24/7 emergency no-heat dispatch<b class="b-town"> &middot; Cedar Valley</b></span>' +
+              '<span>Tune-up from $129 (sample price)</span>' +
             '</div>' +
             '<div class="d-wrap">' +
               '<nav class="b-nav" aria-label="Fernhill bold navigation">' +
@@ -1033,7 +1033,7 @@
               '<section class="b-hero">' +
                 '<div class="b-hero-grid">' +
                   '<div>' +
-                    '<div class="mono" style="font-size:12px;color:#FFC02E;">BOLD DIRECTION &middot; EMERGENCY-FIRST GRID</div>' +
+                    '<div style="font-size:14px;font-weight:600;color:#FFC02E;">Night and weekend crew on call</div>' +
                     '<h1>Heat out tonight? Truck rolling in 60 minutes.</h1>' +
                     '<p style="color:#B7C4D3;max-width:54ch;margin:0 0 20px;font-size:15px;">Direct licensed dispatch across Cedar Valley &amp; Eastside. Flat upfront repair book, zero overtime surprise fees.</p>' +
                     '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
@@ -1059,7 +1059,7 @@
                   '<article class="b-card">' +
                     '<div class="b-card-img"><img class="d-img" src="images/tools_neat.webp" alt="Organized technician hand tools on a workshop wall" width="1080" height="720" /></div>' +
                     '<div class="b-card-body">' +
-                      '<div class="mono" style="font-size:11px;color:#FFC02E;">01 · URGENT REPAIR</div>' +
+                      '<div style="font-size:13px;font-weight:600;color:#FFC02E;">Urgent repair</div>' +
                       '<h3 style="margin:4px 0 6px;font-size:17px;">No-Heat &amp; AC Breakdown</h3>' +
                       '<p style="margin:0;font-size:13.5px;color:#B7C4D3;">Furnaces, heat pumps, boilers, and smart thermostats repaired on the first truck roll.</p>' +
                     '</div>' +
@@ -1067,7 +1067,7 @@
                   '<article class="b-card">' +
                     '<div class="b-card-img"><img class="d-img" src="images/work_van.webp" alt="Service vans parked on a residential tree-lined street" width="1080" height="720" /></div>' +
                     '<div class="b-card-body">' +
-                      '<div class="mono" style="font-size:11px;color:#FFC02E;">02 · SEASONAL SERVICE</div>' +
+                      '<div style="font-size:13px;font-weight:600;color:#FFC02E;">Seasonal service</div>' +
                       '<h3 style="margin:4px 0 6px;font-size:17px;">Tune-Up from $129</h3>' +
                       '<p style="margin:0;font-size:13.5px;color:#B7C4D3;">Carbon monoxide test, airflow check, and capacitor test before peak freeze (sample price).</p>' +
                     '</div>' +
@@ -1075,7 +1075,7 @@
                   '<article class="b-card">' +
                     '<div class="b-card-img"><img class="d-img" src="images/thermostat_wall.webp" alt="Modern black wall thermostat installed cleanly" width="1080" height="720" /></div>' +
                     '<div class="b-card-body">' +
-                      '<div class="mono" style="font-size:11px;color:#FFC02E;">03 · REPLACEMENT</div>' +
+                      '<div style="font-size:13px;font-weight:600;color:#FFC02E;">Replacement</div>' +
                       '<h3 style="margin:4px 0 6px;font-size:17px;">Boiler &amp; Furnace Swap</h3>' +
                       '<p style="margin:0;font-size:13.5px;color:#B7C4D3;">Next-day high-efficiency installs with clean copper manifolds and 10-year parts coverage (sample).</p>' +
                     '</div>' +
@@ -1086,7 +1086,7 @@
               '<section class="b-sec" style="border-bottom:0;">' +
                 '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">' +
                   '<div>' +
-                    '<div class="mono" style="font-size:11.5px;color:#FFC02E;">DISPATCH TERRITORY (FICTIONAL)</div>' +
+                    '<div style="font-size:13px;font-weight:600;color:#FFC02E;">Where we drive (fictional towns)</div>' +
                     '<p style="margin:4px 0 0;color:#DCE5EE;font-size:14.5px;">Cedar Valley &bull; Northridge &bull; Alder Creek &bull; Eastside &bull; Oak Park</p>' +
                   '</div>' +
                   '<button type="button" class="b-btn js-open-demo">Request Same-Day Slot</button>' +
@@ -1110,7 +1110,7 @@
               '</nav>' +
 
               '<section class="f-hero">' +
-                '<span class="price-pill" style="background:#FFFFFF;border:1px solid #E5D4BE;color:#B8421F;">FRIENDLY DIRECTION &middot; NEIGHBORHOOD CARDS</span>' +
+                '<span class="price-pill" style="background:#FFFFFF;border:1px solid #E5D4BE;color:#B8421F;">Heating and cooling, two streets away</span>' +
                 '<h1>Warm homes, honest prices, neighbors you recognize.</h1>' +
                 '<p style="max-width:56ch;margin:0 auto 20px;color:#38616F;font-size:15.5px;">Whether your furnace stops on a Sunday morning or you just want a spring AC check, we explain every option clearly before we start.</p>' +
                 '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">' +
@@ -1159,7 +1159,7 @@
               '<section class="f-sec" style="padding-top:8px;">' +
                 '<div class="f-checklist">' +
                   '<div>' +
-                    '<div class="mono" style="font-size:11.5px;color:#FFD3A6;">WINTER CHECKLIST &middot; SAMPLE HOMEOWNER NOTE</div>' +
+                    '<div style="font-size:13.5px;font-weight:600;color:#FFD3A6;">What a homeowner told us (sample)</div>' +
                     '<h2 style="margin:6px 0 10px;font-size:23px;color:#FFF7EC;">"They walked me through the thermostat settings and never pushed an upsell."</h2>' +
                     '<p style="margin:0;font-size:13.5px;color:#CBE1E8;">— M. Patel, Oak Park (fictional sample note)</p>' +
                   '</div>' +
@@ -1223,6 +1223,11 @@
         const handle = document.getElementById('split-handle');
         handle.style.left = splitPct + '%';
         handle.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+        // Keep the round grip fully visible at both ends.
+        const w = handle.parentElement.clientWidth;
+        const x = (splitPct / 100) * w;
+        const nudge = w ? Math.max(26 - x, 0) - Math.max(x - (w - 26), 0) : 0;
+        handle.firstElementChild.style.marginLeft = nudge + 'px';
         document.getElementById('split-range').value = String(Math.round(splitPct));
       }
 
@@ -1233,6 +1238,8 @@
           compareMode = false;
           document.querySelectorAll('.ctrl-btn[data-dir]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
           document.getElementById('btn-compare').setAttribute('aria-pressed', 'false');
+          document.getElementById('pick-dir').value = activeDir.charAt(0).toUpperCase() + activeDir.slice(1);
+          syncChoiceText();
           renderView();
         });
       });
@@ -1298,10 +1305,16 @@
         const d = document.getElementById('pick-dir').value;
         const dev = document.getElementById('pick-device').value;
         const mix = document.getElementById('pick-mix').value;
-        return 'I like ' + d + ', ' + dev + (mix === 'as shown with no mix' ? '.' : ', ' + mix + '.');
+        return 'I like ' + d + ', ' + dev + (mix ? ', ' + mix : '') + '.';
       }
 
       function syncChoiceText() {
+        // A detail can only come from one of the other two directions.
+        const mixSel = document.getElementById('pick-mix');
+        const dir = document.getElementById('pick-dir').value;
+        mixSel.querySelectorAll('[data-from]').forEach((o) => { o.hidden = o.disabled = o.dataset.from === dir; });
+        if (mixSel.selectedOptions[0] && mixSel.selectedOptions[0].disabled) mixSel.value = '';
+        document.getElementById('copy-feedback').textContent = '';
         document.getElementById('choice-preview-text').textContent = buildChoiceNote();
       }
       ['pick-dir', 'pick-device', 'pick-mix'].forEach((id) => {
@@ -1310,10 +1323,20 @@
 
       document.getElementById('btn-copy-choice').addEventListener('click', () => {
         const txt = buildChoiceNote();
+        const say = (msg) => { document.getElementById('copy-feedback').textContent = msg; };
+        const manual = () => {
+          const range = document.createRange();
+          range.selectNodeContents(document.getElementById('choice-preview-text'));
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+          say('The note is selected. Copy it and paste it into Upwork chat.');
+        };
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => {});
+          navigator.clipboard.writeText(txt).then(() => say('Copied. Paste it into Upwork chat.'), manual);
+        } else {
+          manual();
         }
-        document.getElementById('copy-feedback').textContent = 'Copied to clipboard — paste straight into Upwork chat.';
       });
 
       // Modal close + form
@@ -1324,7 +1347,7 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
       document.getElementById('demo-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        document.getElementById('demo-form-msg').textContent = 'Demo form. Nothing is sent.';
+        document.getElementById('demo-form-msg').textContent = 'That works. This is a demo form, so nothing was sent.';
       });
 
       renderView();

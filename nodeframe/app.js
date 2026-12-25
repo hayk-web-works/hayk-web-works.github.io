@@ -3453,7 +3453,6 @@ function buildFolderCard(folder){
   delBtn.addEventListener('click', function(e){ e.stopPropagation(); deleteFolder(folder.id); });
 
   card.appendChild(icon);
-  card.appendChild(buildWorkspaceMiniMapSvg(ws));
   card.appendChild(nameInput);
   card.appendChild(meta);
   card.appendChild(delBtn);
@@ -3482,14 +3481,14 @@ function renderWorkspaceGrid(){
     var newBtn = document.createElement('button');
     newBtn.type = 'button';
     newBtn.className = 'workspace-card new-workspace-card';
-    newBtn.innerHTML = '<span class="new-workspace-icon">&#10010;</span><span>Create New Workspace</span>';
+    newBtn.innerHTML = '<span class="new-workspace-icon">&#10010;</span><span>New workspace</span>';
     newBtn.addEventListener('click', function(){ createAndEnterNewWorkspace(null); });
     grid.appendChild(newBtn);
 
     var newFolderBtn = document.createElement('button');
     newFolderBtn.type = 'button';
     newFolderBtn.className = 'workspace-card new-folder-card';
-    newFolderBtn.innerHTML = '<span class="new-workspace-icon">\u25A2</span><span>Create New Folder</span>';
+    newFolderBtn.innerHTML = '<span class="new-workspace-icon">\u25A2</span><span>New folder</span>';
     newFolderBtn.addEventListener('click', createNewFolder);
     grid.appendChild(newFolderBtn);
   } else {
@@ -3502,12 +3501,14 @@ function renderWorkspaceGrid(){
     var createInFolderBtn = document.createElement('button');
     createInFolderBtn.type = 'button';
     createInFolderBtn.className = 'workspace-card new-workspace-card';
-    createInFolderBtn.innerHTML = '<span class="new-workspace-icon">&#10010;</span><span>Create Workspace inside this Folder</span>';
+    createInFolderBtn.innerHTML = '<span class="new-workspace-icon">&#10010;</span><span>New workspace in this folder</span>';
     createInFolderBtn.addEventListener('click', function(){ createAndEnterNewWorkspace(app.currentFolderId); });
     grid.appendChild(createInFolderBtn);
   }
 }
 
+
+var MINIMAP_COLORS = { markdown: '#A78BFA', checklist: '#34D399', table: '#60A5FA', codesnippet: '#FBBF24', portal: '#35E8E0', kanban: '#F472B6' };
 
 function buildWorkspaceMiniMapSvg(ws){
   var ns = 'http://www.w3.org/2000/svg';
@@ -3552,8 +3553,10 @@ function buildWorkspaceMiniMapSvg(ws){
     r.setAttribute('width', String(Math.max(12, (n.width||280) * s)));
     r.setAttribute('height', String(Math.max(8, (n.height||200) * s)));
     r.setAttribute('rx', '3');
-    r.setAttribute('fill', '#231F36');
-    r.setAttribute('stroke', '#A78BFA');
+    var tone = MINIMAP_COLORS[n.type] || '#A78BFA';
+    r.setAttribute('fill', tone);
+    r.setAttribute('fill-opacity', '0.24');
+    r.setAttribute('stroke', tone);
     r.setAttribute('stroke-width', '1.2');
     svg.appendChild(r);
   });
@@ -3575,7 +3578,8 @@ function buildWorkspaceCard(ws, id){
   var meta = document.createElement('div');
   meta.className = 'workspace-meta';
   var n = ws.nodes ? ws.nodes.length : 0;
-  meta.textContent = n + ' node' + (n === 1 ? '' : 's');
+  var wires = ws.edges ? ws.edges.length : 0;
+  meta.textContent = n ? n + ' node' + (n === 1 ? '' : 's') + (wires ? ', ' + wires + ' wire' + (wires === 1 ? '' : 's') : '') : 'Empty workspace';
 
   var delBtn = document.createElement('button');
   delBtn.type = 'button';
@@ -3585,8 +3589,20 @@ function buildWorkspaceCard(ws, id){
   delBtn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
   delBtn.addEventListener('click', function(e){ e.stopPropagation(); deleteWorkspace(id); });
 
+  var openBtn = document.createElement('button');
+  openBtn.type = 'button';
+  openBtn.className = 'workspace-open-btn';
+  openBtn.textContent = 'Open \u2192';
+  openBtn.setAttribute('aria-label', 'Open ' + ws.name);
+
+  var row = document.createElement('div');
+  row.className = 'workspace-row';
+  row.appendChild(meta);
+  row.appendChild(openBtn);
+
+  if (n) card.appendChild(buildWorkspaceMiniMapSvg(ws));
   card.appendChild(nameInput);
-  card.appendChild(meta);
+  card.appendChild(row);
   card.appendChild(delBtn);
   card.addEventListener('click', function(){ openWorkspace(id); });
   return card;
@@ -3706,6 +3722,9 @@ function hashStringToColor(str){
   var hue = Math.abs(h) % 360;
   return { bg: 'hsla(' + hue + ', 68%, 55%, 0.18)', text: 'hsl(' + hue + ', 72%, 68%)' };
 }
+function escText(v){
+  return String(v).replace(/[&<>"']/g, function(c){ return '&#' + c.charCodeAt(0) + ';'; });
+}
 function buildTaskCard(task){
   var card = document.createElement('div');
   card.className = 'kanban-card';
@@ -3762,8 +3781,8 @@ function buildTaskCard(task){
   kMeta.className = 'kanban-meta-row';
   var pr = (task.priority || 'Med');
   var prCls = pr === 'High' ? 'high' : pr === 'Low' ? 'low' : 'med';
-  kMeta.innerHTML = '<div style="display:flex;gap:6px;align-items:center;"><span class="kanban-prio kanban-prio--' + prCls + '">' + pr + '</span><span style="opacity:0.75;">Due ' + (task.due || 'Soon') + '</span></div>' +
-    '<div style="display:flex;gap:6px;align-items:center;"><span style="color:#35E8E0;font-size:10.5px;">Jump &rarr;</span><span class="kanban-owner">' + (task.initials || 'HS') + '</span></div>';
+  kMeta.innerHTML = '<div style="display:flex;gap:6px;align-items:center;"><span class="kanban-prio kanban-prio--' + prCls + '">' + escText(pr) + '</span><span style="opacity:0.75;">Due ' + escText(task.due || 'soon') + '</span></div>' +
+    '<div style="display:flex;gap:6px;align-items:center;">' + (task.sourceWorkspaceId ? '<button type="button" class="kanban-jump">Jump &rarr;</button>' : '') + '<span class="kanban-owner">' + escText(task.initials || 'HS') + '</span></div>';
   card.appendChild(kMeta);
   card.style.cursor = 'pointer';
   card.addEventListener('click', function(){
@@ -4506,8 +4525,11 @@ function fitActiveWorkspaceToViewport(forceFitAll){
     if (n.x + w > maxX) maxX = n.x + w;
     if (n.y + h > maxY) maxY = n.y + h;
   });
-  var leftPad = window.innerWidth < 768 ? 20 : 56;
-  var rightPad = window.innerWidth < 768 ? 20 : 230;
+  // Keep blocks clear of the workspace list on the left when it is open.
+  var side = document.getElementById('nf-ws-sidebar');
+  var sideOpen = side && !side.classList.contains('is-collapsed');
+  var leftPad = window.innerWidth < 768 ? 20 : (sideOpen ? 244 : 92);
+  var rightPad = window.innerWidth < 768 ? 20 : 212;
   var topPad = window.innerWidth < 768 ? 104 : 122;
   var bottomPad = window.innerWidth < 768 ? 82 : 96;
   var availW = Math.max(220, window.innerWidth - leftPad - rightPad);

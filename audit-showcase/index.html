@@ -10,6 +10,8 @@
   <meta property="og:description" content="Five faults a visitor would hit, caught before release. Inspect the live log, flip through the real US Letter audit PDF, and compare Before vs After." />
   <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/audit-showcase.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%230F1311'/%3E%3Cpath d='M8 14.5l4 4 8-9' fill='none' stroke='%230F6F4F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-1.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/fonts/ibm-plex-sans-4.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/assets/fonts/ibm-plex-sans.css" />
   <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono.css" />
   <style>
@@ -30,8 +32,8 @@
       --good: #0F6F4F;
       --good-soft: #ECFDF3;
       --good-border: #ABEFC6;
-      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Fallback', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, SFMono-Regular, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -86,12 +88,9 @@
     }
 
     .kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--good);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
     }
 
     h1 {
@@ -177,6 +176,7 @@
     }
 
     .screen-pane {
+      scroll-margin-top: 10px;
       border: 1.5px solid var(--border-strong);
       border-radius: 12px;
       background: var(--surface);
@@ -280,7 +280,6 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-height: 440px;
     }
 
     .log-item {
@@ -327,8 +326,9 @@
     .log-code--bad { background: rgba(248, 113, 113, 0.18); color: #FCA5A5; }
     .log-code--good { background: rgba(52, 211, 153, 0.18); color: #86EFAC; }
 
-    .log-item-title { font-size: 14px; font-weight: 600; display: block; }
-    .log-item-detail { font-size: 12.5px; color: var(--log-muted); margin-top: 2px; display: block; }
+    .log-item-title { font-size: 15px; font-weight: 600; display: block; }
+    .log-go { font-size: 12.5px; color: var(--log-muted); }
+    .log-item-detail { font-size: 13.5px; color: var(--log-muted); margin-top: 2px; display: block; }
 
     .log-foot {
       padding-top: 10px;
@@ -492,12 +492,32 @@
 
     @media (max-width: 900px) {
       .catcher-grid { grid-template-columns: 1fr; }
+      .screen-scroll { max-height: 420px; }
+    }
+
+    @media (max-width: 720px) {
+      .toggle-pill { display: flex; width: 100%; }
+      .toggle-pill button { flex: 1; min-height: 44px; padding: 6px 8px; }
+      .pdf-toolbar { padding: 10px; }
+      .pdf-toolbar > div { width: 100%; justify-content: space-between; flex-wrap: nowrap !important; }
+      .pdf-toolbar .btn { padding: 6px 11px; min-height: 44px; }
+      .pdf-toolbar .btn-dark { width: 100%; }
+      .telemetry-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+      .rules-wrap { overflow: visible; border: 0; border-radius: 0; }
+      .rules-table { min-width: 0; font-size: 15px; }
+      .rules-table, .rules-table tbody, .rules-table tr, .rules-table td { display: block; }
+      .rules-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      .rules-table tr { padding: 14px 0; border-top: 1px solid var(--border); }
+      .rules-table td { padding: 0; border: 0; }
+      .rules-table td + td { margin-top: 8px; }
+      .rules-table td:first-child { font-size: 16px; }
+      .rules-table td[data-label]::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
     }
   </style>
 </head>
 <body>
   <div class="top-bar">
-    <span>CASE 06 &middot; Python + Playwright Release Gate &amp; Live URL Auditor</span>
+    <span>CASE 06 &middot; Website QA with Python and Playwright</span>
     <div style="display:flex;gap:16px;">
       <a href="/">All 9 builds</a>
       <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hayk S. on Upwork &rarr;</a>
@@ -506,10 +526,10 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="kicker">PLAYWRIGHT RELEASE GATE &middot; LIVE RESCUE LAB PROOF</div>
+      <div class="kicker">Playwright release gate &middot; Rescue Lab</div>
       <h1>Five faults a visitor would hit. Found before release.</h1>
       <p class="lead">
-        Instead of describing automated QA in the abstract, here is an actual run against our own broken Next.js 15 app (<a href="/rescue-lab/" style="text-decoration:underline;font-weight:600;">Rescue Lab</a>). Click any log line on the right to jump straight to that fault on the screen, or switch to After to inspect the verified pass.
+        This is a real check of our own broken Next.js 15 app, <a href="/rescue-lab/" style="text-decoration:underline;font-weight:600;">Rescue Lab</a>. Pick any finding to see where it sits on the page, then switch to After to see the same spot fixed.
       </p>
       <div class="telemetry-strip" aria-label="Latest full portfolio gate summary">
         <span>Portfolio gate: <strong data-fact="gate_pages">100</strong> pages</span>
@@ -523,29 +543,29 @@
     <section class="catcher" aria-label="Interactive fault inspector">
       <div class="catcher-bar">
         <div class="catcher-title-wrap">
-          <strong style="font-size:15px;">Rescue Lab Capture &amp; Linked Audit Log</strong>
-          <span style="font-size:13px;color:var(--muted);">Click any numbered marker or log line</span>
+          <strong style="font-size:17px;">Findings on the page</strong>
+          <span style="font-size:14px;color:var(--muted);">Pick a numbered marker or a finding</span>
         </div>
         <div class="toggle-pill" role="group" aria-label="Toggle Before or After">
-          <button type="button" id="btn-mode-before" class="is-before" aria-pressed="true">Before (Perf 73 &middot; LCP 16.1s)</button>
-          <button type="button" id="btn-mode-after" class="is-after" aria-pressed="false">After (Perf 99 &middot; LCP 1.8s)</button>
+          <button type="button" id="btn-mode-before" class="is-before" aria-pressed="true">Before (LCP 16.0s)</button>
+          <button type="button" id="btn-mode-after" class="is-after" aria-pressed="false">After (LCP 1.9s)</button>
         </div>
       </div>
 
       <div class="catcher-grid">
-        <div class="screen-pane">
+        <div class="screen-pane" id="screen-pane">
           <div class="screen-head">
             <span class="mono" id="screen-url">/rescue-lab/before/</span>
-            <span class="mono" id="screen-badge" style="color:var(--bad);font-weight:700;">FAIL &middot; 5 faults caught</span>
+            <span class="mono" id="screen-badge" style="color:var(--bad);font-weight:700;">5 faults found</span>
           </div>
           <div class="screen-scroll" id="screen-scroll">
             <div class="screen-canvas" id="screen-canvas">
-              <img id="screen-img" src="images/rescue-before-desktop.webp" alt="Rescue Lab Next.js 15 booking app before fixes with five numbered fault markers" width="1040" height="1878" />
-              <button type="button" class="fault-pin is-active" data-pin="0" style="left:41%;top:8.8%;" aria-label="Inspect Fault 01: Hydration mismatch">01</button>
-              <button type="button" class="fault-pin" data-pin="1" style="left:50%;top:40.8%;" aria-label="Inspect Fault 02: Heavy client chart">02</button>
-              <button type="button" class="fault-pin" data-pin="2" style="left:50%;top:24.6%;" aria-label="Inspect Fault 03: Oversized 2.6 MB PNG">03</button>
-              <button type="button" class="fault-pin" data-pin="3" style="left:37.2%;top:48.4%;" aria-label="Inspect Fault 04: Filter lost on Back">04</button>
-              <button type="button" class="fault-pin" data-pin="4" style="left:50%;top:95.7%;" aria-label="Inspect Fault 05: Silent 404 form lie">05</button>
+              <img id="screen-img" src="images/rescue-before-desktop.webp" srcset="images/rescue-before-desktop-800.webp 800w, images/rescue-before-desktop.webp 1216w" sizes="(max-width: 700px) 95vw, 1216px" fetchpriority="high" alt="Rescue Lab booking app before fixes, with five numbered fault markers" width="1216" height="2966" />
+              <button type="button" class="fault-pin is-active" data-pin="0" style="left:92.4%;top:6.89%;" aria-label="Inspect fault 01: Date differs between server and browser">01</button>
+              <button type="button" class="fault-pin" data-pin="1" style="left:92.4%;top:36.64%;" aria-label="Inspect fault 02: Chart rebuilt on every tap">02</button>
+              <button type="button" class="fault-pin" data-pin="2" style="left:90.1%;top:12.82%;" aria-label="Inspect fault 03: 2.6 MB photo with no size">03</button>
+              <button type="button" class="fault-pin" data-pin="3" style="left:95.6%;top:45.62%;" aria-label="Inspect fault 04: Filter lost on Back">04</button>
+              <button type="button" class="fault-pin" data-pin="4" style="left:92.4%;top:78.59%;" aria-label="Inspect fault 05: Form says Sent on failure">05</button>
             </div>
           </div>
           <div class="pin-callout" id="pin-callout" aria-live="polite"></div>
@@ -554,14 +574,14 @@
         <aside class="log-pane" id="log-pane" aria-label="Caught faults log">
           <div>
             <div class="log-head">
-              <span id="log-cmd">$ py audit_live_url.py /rescue-lab/before/</span>
-              <span id="log-exit" style="color:#FCA5A5;font-weight:700;">EXIT 1</span>
+              <span id="log-cmd">Release check, /rescue-lab/before/</span>
+              <span id="log-exit" style="color:#FCA5A5;font-weight:700;">5 FAULTS</span>
             </div>
             <div class="log-list" id="log-list" style="margin-top:10px;"></div>
           </div>
 
           <div class="log-foot">
-            <span id="log-summary" style="color:#FCA5A5;">2 console errors &middot; 2.6 MB hero PNG &middot; LCP 16.1s</span>
+            <span id="log-summary" style="color:#FCA5A5;">Performance 67, LCP 16.0s, 2.6 MB photo</span>
             <a href="/rescue-lab/">Open live Rescue Lab &rarr;</a>
           </div>
         </aside>
@@ -570,10 +590,10 @@
 
     <!-- INLINE FLIPPABLE & ZOOMABLE SAMPLE AUDIT PDF -->
     <section class="sec" id="sample-pdf" aria-labelledby="pdf-h">
-      <div class="kicker">LIVE OUTPUT &middot; US LETTER REPORT</div>
-      <h2 id="pdf-h">Read the real audit PDF generated on Rescue Lab (Before)</h2>
+      <div class="kicker">Sample report &middot; US Letter</div>
+      <h2 id="pdf-h">The report a client gets</h2>
       <p style="margin:0;color:var(--muted);font-size:15px;">
-        Produced directly by <code class="mono">audit_live_url.py</code> against <code class="mono">/rescue-lab/before/</code> on Dec 25, 2026. Flip pages and zoom inline; download is optional.
+        Three pages, made by our own script from the broken Rescue Lab app on Dec 25, 2026. Every finding comes with a check that proves it is fixed.
       </p>
 
       <div class="pdf-shell">
@@ -582,7 +602,7 @@
             <button type="button" class="btn" id="pdf-prev">&larr; Prev</button>
             <span class="mono" id="pdf-page-label" style="font-size:13px;font-weight:600;padding:0 6px;">Page 1 of 3</span>
             <button type="button" class="btn" id="pdf-next">Next &rarr;</button>
-            <button type="button" class="btn" id="pdf-zoom" aria-pressed="false">Zoom 140%</button>
+            <button type="button" class="btn" id="pdf-zoom" aria-pressed="false">Zoom</button>
           </div>
           <a class="btn btn-dark" href="sample-website-audit-report.pdf" target="_blank" rel="noopener noreferrer">Download US Letter PDF &darr;</a>
         </div>
@@ -594,10 +614,10 @@
 
     <!-- RULES TABLE (replaces sparse 01-05 cards) -->
     <section class="sec" style="border-bottom:0;" aria-labelledby="rules-h">
-      <div class="kicker">RELEASE GATE RULES &middot; SHIP_CHECK.PY</div>
+      <div class="kicker">Release gate rules</div>
       <h2 id="rules-h">What blocks release before handoff</h2>
       <p style="margin:0;color:var(--muted);font-size:15px;">
-        Every project we ship passes these automated checks in headless Chromium at 1440px, 390px, and 375px touch before a client ever reviews a link.
+        We run these checks in Chromium at 1440px, 390px, and 375px touch before we send a client a link to review.
       </p>
 
       <div class="rules-wrap">
@@ -605,45 +625,45 @@
           <thead>
             <tr>
               <th>Rule</th>
-              <th>Example fault caught</th>
-              <th>Why it costs a business money</th>
+              <th>Example of what it catches</th>
+              <th>Why it matters</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>1. Button &amp; Menu Hit-Test</strong></td>
-              <td>Fixed top banner silently overlapping the mobile menu Close button on 375px iPhones.</td>
-              <td>Mobile visitors get trapped inside an unclosable drawer and leave immediately.</td>
+              <td><strong>Buttons and menus really click</strong></td>
+              <td data-label="Example">A fixed top banner that covers the menu Close button on a 375px phone.</td>
+              <td data-label="Why it matters">A phone visitor who opens the menu has no way to close it.</td>
             </tr>
             <tr>
-              <td><strong>2. Cold Anchor Landing</strong></td>
-              <td>Lazy CSS height pushing <code class="mono">#calculator</code> 600px off screen on first visit.</td>
-              <td>Paid ad or email traffic lands on the wrong section instead of the quote form.</td>
+              <td><strong>Links land on the right section</strong></td>
+              <td data-label="Example">Lazy CSS height pushing <code class="mono">#calculator</code> 600px off screen on first visit.</td>
+              <td data-label="Why it matters">People who click an ad or an email land on the wrong section instead of the quote form.</td>
             </tr>
             <tr>
-              <td><strong>3. Console &amp; Hydration Errors</strong></td>
-              <td>Server UTC date clashing with browser local time on Next.js first paint.</td>
-              <td>Broken hydration stalls interactive buttons, filters, and checkout flows.</td>
+              <td><strong>No console or hydration errors</strong></td>
+              <td data-label="Example">Server UTC date clashing with browser local time on Next.js first paint.</td>
+              <td data-label="Why it matters">Buttons, filters and checkout steps can stay dead after the page appears.</td>
             </tr>
             <tr>
-              <td><strong>4. Hero Image Weight &amp; CLS</strong></td>
-              <td>Uncompressed 2.6 MB PNG missing width/height pushing mobile LCP to 16.1 seconds.</td>
-              <td>Half of phone visitors bounce before the first headline and photo settle.</td>
+              <td><strong>Photo weight and page jumps</strong></td>
+              <td data-label="Example">A 2.6 MB PNG with no width or height, and a mobile LCP of 16.0 seconds.</td>
+              <td data-label="Why it matters">On a slow phone the first photo arrives long after the visitor wanted to act.</td>
             </tr>
             <tr>
-              <td><strong>5. Silent Form Failures</strong></td>
-              <td>Booking form displaying "Sent!" even when the POST endpoint returns 404 or 503.</td>
-              <td>Qualified leads disappear silently while the owner thinks inquiries stopped.</td>
+              <td><strong>Forms tell the truth</strong></td>
+              <td data-label="Example">Booking form that says "Sent!" even when the server answers with an error.</td>
+              <td data-label="Why it matters">Leads disappear and nobody notices, because the visitor saw a success message.</td>
             </tr>
             <tr>
-              <td><strong>6. Sibling Page Duplication</strong></td>
-              <td>Service pages 92% identical except for swapped headings across a multi-page rebuild.</td>
-              <td>Search engines drop near-duplicate local service pages from rankings.</td>
+              <td><strong>Pages are not copies of each other</strong></td>
+              <td data-label="Example">Service pages that share most of their text and differ only in the heading.</td>
+              <td data-label="Why it matters">Search engines can treat near-duplicate pages as one and show only one of them.</td>
             </tr>
             <tr>
-              <td><strong>7. Contact Leaks &amp; EXIF</strong></td>
-              <td>Staging emails, broken internal links, or raw camera EXIF tags left inside public files.</td>
-              <td>Breaks platform compliance, exposes private metadata, or creates dead buttons.</td>
+              <td><strong>No leaks, dead links or photo metadata</strong></td>
+              <td data-label="Example">Staging emails, broken internal links, or raw camera EXIF tags left inside public files.</td>
+              <td data-label="Why it matters">Exposes private details, or leaves buttons that lead nowhere.</td>
             </tr>
           </tbody>
         </table>
@@ -661,58 +681,63 @@
       const FINDINGS = [
         {
           num: '01',
-          posBefore: { left: '41%', top: '8.8%' },
-          posAfter:  { left: '41%', top: '8.2%' },
-          title: 'React hydration mismatch on next-slot date',
-          beforeLog: 'CONSOLE ERROR · Text content did not match server HTML (UTC vs local timezone)',
-          afterLog: 'PASS · Deterministic clinic timezone label ("11:30 AM EST"), 0 console errors',
-          beforeNote: 'Fault 01: Server rendered GMT while browser painted local time, causing visible flash and console error.',
-          afterNote: 'Fix 01: Explicit clinic timezone label renders identically on server and phone with zero console errors.'
+          posBefore: { left: '92.4%', top: '6.89%' },
+          posAfter: { left: '92.4%', top: '6.46%' },
+          title: 'Date differs between server and browser',
+          beforeLog: 'React error #418: the server printed UTC, the browser printed local time.',
+          afterLog: 'One studio time zone on both sides. 0 console errors.',
+          beforeNote: 'The next open slot flashes from one time to another while the page loads.',
+          afterNote: 'The slot time is formatted once, in the studio time zone, so nothing flashes.'
         },
         {
           num: '02',
-          posBefore: { left: '50%', top: '40.8%' },
-          posAfter:  { left: '50%', top: '40.6%' },
-          title: 'Heavy client chart blocking mobile taps',
-          beforeLog: 'BLOCKING JS · 420 client-computed chart nodes inside route-level "use client" page (76ms TBT)',
-          afterLog: 'PASS · Server-rendered 7-bar static SVG chart (28ms TBT, 0 KB chart library)',
-          beforeNote: 'Fault 02: Entire page shipped as client JS and ran synchronous math loops before becoming responsive.',
-          afterNote: 'Fix 02: Server Component shell with a thin client island and 7-bar static SVG cut blocking time in half.'
+          posBefore: { left: '92.4%', top: '36.64%' },
+          posAfter: { left: '92.4%', top: '34.35%' },
+          title: 'Chart rebuilt on every tap',
+          beforeLog: 'The whole page is client JavaScript and draws 420 bars on each render.',
+          afterLog: 'The chart is a 7-bar SVG drawn on the server. 0 KB of chart JavaScript.',
+          beforeNote: 'Typing one letter in the booking form redraws the entire chart.',
+          afterNote: 'Only the filter and the form run in the browser. The chart never redraws.'
         },
         {
           num: '03',
-          posBefore: { left: '50%', top: '24.6%' },
-          posAfter:  { left: '50%', top: '23.1%' },
-          title: '2.6 MB PNG hero without dimensions',
-          beforeLog: 'ASSET FAIL · studio-booking-before.png = 2,604 KB · Mobile LCP 16.1s · Perf 73/100',
-          afterLog: 'PASS · studio-booking-after.webp = 40.7 KB with explicit 960x640 size · LCP 1.8s · Perf 99/100',
-          beforeNote: 'Fault 03: Uncompressed 2.6 MB PNG arrived last on mobile throttled networks (16.1s LCP).',
-          afterNote: 'Fix 03: 40.7 KB WebP with width/height attributes cut mobile LCP ~9x (16.1s -> 1.8s) and lifted Perf to 99.'
+          posBefore: { left: '90.1%', top: '12.82%' },
+          posAfter: { left: '90.1%', top: '12.02%' },
+          title: '2.6 MB photo with no size',
+          beforeLog: 'studio-booking-before.png weighs 2,588 KB and has no width or height.',
+          afterLog: 'studio-booking-after.webp weighs 48 KB and its space is reserved.',
+          beforeNote: 'The photo arrives last and pushes everything below it down the screen.',
+          afterNote: 'The photo loads early and nothing on the page moves.'
         },
         {
           num: '04',
-          posBefore: { left: '37.2%', top: '48.4%' },
-          posAfter:  { left: '37.2%', top: '50.0%' },
-          title: 'Category filter resets on browser Back',
-          beforeLog: 'STATE FAIL · Selected filter ("Facial") vanished after opening a service and pressing Back',
-          afterLog: 'PASS · URL query sync (?cat=facial) survives Back, Forward, and full page reload',
-          beforeNote: 'Fault 04: Category lived only in React useState, forcing mobile visitors to re-filter after every click.',
-          afterNote: 'Fix 04: Query-string state restores the exact chosen category across Back navigation and reload.'
+          posBefore: { left: '95.6%', top: '45.62%' },
+          posAfter: { left: '95.6%', top: '47.43%' },
+          title: 'Filter lost on Back',
+          beforeLog: 'The chosen category lives only in React state.',
+          afterLog: 'The category is saved in the URL: ?cat=facial.',
+          beforeNote: 'Pick Facial, open a service, press Back, and the list is on All again.',
+          afterNote: 'Back, Forward and reload all keep the chosen category.'
         },
         {
           num: '05',
-          posBefore: { left: '50%', top: '95.7%' },
-          posAfter:  { left: '50%', top: '96.0%' },
-          title: 'Form claims "Sent!" when POST fails (404)',
-          beforeLog: 'LEAD LOSS · POST /api/book-broken returned HTTP 404, UI still flashed green "Booking Sent!"',
-          afterLog: 'PASS · Explicit status check preserves typed details and offers one-tap Retry on failure',
-          beforeNote: 'Fault 05: Ignored failed fetch response, dropping customer bookings without warning.',
-          afterNote: 'Fix 05: Honest error alert retains every field and gives the visitor an instant Retry action.'
+          posBefore: { left: '92.4%', top: '78.59%' },
+          posAfter: { left: '92.4%', top: '78.34%' },
+          title: 'Form says "Sent" on failure',
+          beforeLog: 'The submit handler never reads the response status.',
+          afterLog: 'The status is checked, the fields stay filled in, Retry is one tap.',
+          beforeNote: 'The request fails, the visitor sees a green "Booking Sent!" and the lead is gone.',
+          afterNote: 'The visitor sees what happened and can try again without retyping.'
         }
       ];
 
+      const SHOTS = {
+        before: { src: 'images/rescue-before-desktop.webp', set: 'images/rescue-before-desktop-800.webp 800w, images/rescue-before-desktop.webp 1216w', w: 1216, h: 2966 },
+        after: { src: 'images/rescue-after-desktop.webp', set: 'images/rescue-after-desktop-800.webp 800w, images/rescue-after-desktop.webp 1216w', w: 1216, h: 3165 }
+      };
       let mode = 'before';
       let activeIdx = 0;
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
       const screenImg = document.getElementById('screen-img');
       const screenUrl = document.getElementById('screen-url');
@@ -726,20 +751,26 @@
 
       function renderInspector() {
         const isAfter = mode === 'after';
-        screenImg.src = isAfter ? 'images/rescue-after-desktop.webp' : 'images/rescue-before-desktop.webp';
+        const shot = SHOTS[mode];
+        if (screenImg.getAttribute('src') !== shot.src) {
+          screenImg.srcset = shot.set;
+          screenImg.src = shot.src;
+          screenImg.width = shot.w;
+          screenImg.height = shot.h;
+        }
         screenImg.alt = isAfter
           ? 'Rescue Lab Next.js 15 booking app after fixes with five verified green markers'
           : 'Rescue Lab Next.js 15 booking app before fixes with five numbered fault markers';
         screenUrl.textContent = isAfter ? '/rescue-lab/after/' : '/rescue-lab/before/';
-        screenBadge.textContent = isAfter ? 'PASS · 5/5 verified' : 'FAIL · 5 faults caught';
+        screenBadge.textContent = isAfter ? 'All 5 fixed' : '5 faults found';
         screenBadge.style.color = isAfter ? 'var(--good)' : 'var(--bad)';
         logPane.classList.toggle('is-after-mode', isAfter);
-        logCmd.textContent = isAfter ? '$ py audit_live_url.py /rescue-lab/after/' : '$ py audit_live_url.py /rescue-lab/before/';
-        logExit.textContent = isAfter ? 'EXIT 0' : 'EXIT 1';
+        logCmd.textContent = isAfter ? 'Release check, /rescue-lab/after/' : 'Release check, /rescue-lab/before/';
+        logExit.textContent = isAfter ? 'PASS' : '5 FAULTS';
         logExit.style.color = isAfter ? '#86EFAC' : '#FCA5A5';
         logSummary.textContent = isAfter
-          ? '0 console errors · 40.7 KB hero WebP · LCP 1.8s · Perf 99'
-          : '2 console errors · 2.6 MB hero PNG · LCP 16.1s · Perf 73';
+          ? 'Performance 99, LCP 1.9s, 48 KB photo'
+          : 'Performance 67, LCP 16.0s, 2.6 MB photo';
         logSummary.style.color = isAfter ? '#86EFAC' : '#FCA5A5';
 
         document.querySelectorAll('.fault-pin').forEach((pin) => {
@@ -758,10 +789,10 @@
           '<button type="button" class="log-item" data-idx="' + i + '" aria-pressed="' + (i === activeIdx ? 'true' : 'false') + '">' +
             '<div class="log-item-top">' +
               '<span class="log-code ' + (isAfter ? 'log-code--good' : 'log-code--bad') + '">' + (isAfter ? 'FIXED ' : 'FAULT ') + f.num + '</span>' +
-              '<span class="mono" style="font-size:11px;color:#98A89F;">Highlight &rarr;</span>' +
+              '<span class="log-go">Show &rarr;</span>' +
             '</div>' +
             '<span class="log-item-title">' + f.title + '</span>' +
-            '<span class="log-item-detail mono">' + (isAfter ? f.afterLog : f.beforeLog) + '</span>' +
+            '<span class="log-item-detail">' + (isAfter ? f.afterLog : f.beforeLog) + '</span>' +
           '</button>'
         ).join('');
 
@@ -770,7 +801,11 @@
             activeIdx = Number(btn.getAttribute('data-idx'));
             renderInspector();
             const pin = document.querySelector('.fault-pin[data-pin="' + activeIdx + '"]');
-            if (pin) pin.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            const box = document.getElementById('screen-scroll');
+            if (pin) box.scrollTo({ top: Math.max(0, pin.offsetTop - box.clientHeight / 2), behavior: calm ? 'auto' : 'smooth' });
+            // On a phone the page view sits above the list, so bring it back on screen.
+            const pane = document.getElementById('screen-pane');
+            if (pane.getBoundingClientRect().top < 0) pane.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
           });
         });
 
@@ -829,7 +864,7 @@
       document.getElementById('pdf-zoom').addEventListener('click', (e) => {
         const z = pdfImg.classList.toggle('is-zoomed');
         e.currentTarget.setAttribute('aria-pressed', z ? 'true' : 'false');
-        e.currentTarget.textContent = z ? 'Fit 100%' : 'Zoom 140%';
+        e.currentTarget.textContent = z ? 'Fit 100%' : 'Zoom';
       });
 
       // Hydrate latest portfolio gate metrics from /facts.json

@@ -741,7 +741,7 @@
         btn.textContent = 'Private Consultation Requested';
         if (status) {
           status.hidden = false;
-          status.textContent = 'Thank you. Our West Hollywood concierge will confirm your 90-minute private suite window within 4 hours.';
+          status.textContent = 'Thank you. On a live site this request would now be with the clinic. Nothing was sent from this preview.';
         }
         window.setTimeout(() => {
           form.reset();

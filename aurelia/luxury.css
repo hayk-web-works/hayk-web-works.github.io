@@ -1,6 +1,6 @@
 /* ============================================================
    AURELIA SMILE ATELIER — luxury.css
-   Senior UI/UX System | Beverly Hills Design Agency
+   Styles for the Aurelia concept site
    Every value is intentional. Nothing is a default.
    ============================================================ */
 
@@ -46,9 +46,9 @@ html {
   --text-6xl: 5.96rem;
 
   /* Font Families */
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
 
   /* Spacing System — 8pt Grid */
   --space-1: 0.5rem;
@@ -3905,9 +3905,9 @@ h6,
   --soft-cream: #EAEAE5;
   --gold-display: #7A5C12;
   --espresso-muted: #524B47;
-  --font-display: 'Cormorant Garamond', Georgia, serif;
-  --font-editorial: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
+  --font-editorial: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
+  --font-body: 'Inter', 'Inter Fallback', system-ui, -apple-system, sans-serif;
 }
 
 body {
@@ -4063,7 +4063,7 @@ body {
   cursor: pointer;
 }
 .ba-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Cormorant Garamond', 'Cormorant Garamond Fallback', Georgia, serif;
   font-size: 22px;
   font-weight: 600;
   margin: 4px 0 4px;
@@ -4348,3 +4348,20 @@ section.hero:not(.hero--editorial) {
   padding-bottom: 52px !important;
   align-content: start !important;
 }
+/* ---- Dec 25 polish ---- */
+.section-lg.pt-nav{padding-top:calc(var(--nav-height) + var(--concept-h,30px) + 64px)!important}
+.eyebrow[style*="E6CE92"],.eyebrow[style*="champagne"]{color:#E6CE92!important}
+.site-nav,.site-nav.is-scrolled{background:rgba(253,252,248,.97)!important}
+.ba-layer img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
+.scroll-item img{height:auto!important;aspect-ratio:4/3!important;object-fit:cover}
+.concept-bar a{font-weight:600}
+@media (max-width:900px){
+  .display-xl{font-size:clamp(2.2rem,9.4vw,3.2rem)!important;line-height:1.08!important}
+  .display-lg{font-size:clamp(1.95rem,8.2vw,2.8rem)!important;line-height:1.12!important}
+  .display-md{font-size:clamp(1.8rem,7.4vw,2.5rem)!important;line-height:1.15!important}
+  .section-lg.pt-nav{padding-top:calc(var(--nav-height) + var(--concept-h,30px) + 40px)!important}
+}
+@media print{.concept-bar a{display:none}}
+.card-hint__on{display:none}
+.treatment-card.is-selected .card-hint__on{display:inline;color:#7A5C12;font-weight:600}
+.treatment-card.is-selected .card-hint__off{display:none}

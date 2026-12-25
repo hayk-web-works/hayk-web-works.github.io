@@ -8,50 +8,50 @@
   "live_builds": 9,
   "lighthouse": {
     "hub": {
-      "perf": 98,
+      "perf": 100,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2068,
-      "cls": 0.065,
+      "lcp_ms": 1675,
+      "cls": 0.025,
       "date": "Dec 25, 2026"
     },
     "rescue_hub": {
-      "perf": 84,
+      "perf": 94,
       "a11y": 100,
       "bp": 96,
-      "lcp_ms": 1075,
-      "cls": 0.0,
+      "lcp_ms": 1085,
+      "cls": 0.019,
       "date": "Dec 25, 2026"
     },
     "rescue_before": {
-      "perf": 73,
+      "perf": 67,
       "a11y": 96,
       "bp": 96,
-      "lcp_ms": 16078,
-      "cls": 0.001,
+      "lcp_ms": 16008,
+      "cls": 0.123,
       "date": "Dec 25, 2026"
     },
     "rescue_after": {
       "perf": 99,
       "a11y": 100,
-      "bp": 96,
-      "lcp_ms": 1824,
-      "cls": 0.001,
+      "bp": 100,
+      "lcp_ms": 1900,
+      "cls": 0,
       "date": "Dec 25, 2026"
     },
     "directions_kit": {
-      "perf": 100,
+      "perf": 99,
       "a11y": 100,
-      "bp": 96,
-      "lcp_ms": 1211,
-      "cls": 0.002,
+      "bp": 100,
+      "lcp_ms": 2189,
+      "cls": 0,
       "date": "Dec 25, 2026"
     },
     "calculators": {
-      "perf": 98,
+      "perf": 99,
       "a11y": 100,
-      "bp": 96,
-      "lcp_ms": 2189,
+      "bp": 100,
+      "lcp_ms": 1982,
       "cls": 0,
       "date": "Dec 25, 2026"
     },
@@ -59,23 +59,23 @@
       "perf": 99,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 1071,
-      "cls": 0.0,
+      "lcp_ms": 1085,
+      "cls": 0,
       "date": "Dec 25, 2026"
     },
     "crestline_hub": {
       "perf": 100,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 912,
-      "cls": 0.006,
+      "lcp_ms": 1589,
+      "cls": 0.03,
       "date": "Dec 25, 2026"
     },
     "crestline_a": {
-      "perf": 89,
+      "perf": 91,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2129,
+      "lcp_ms": 2134,
       "cls": 0,
       "date": "Dec 25, 2026"
     },
@@ -83,7 +83,7 @@
       "perf": 85,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2578,
+      "lcp_ms": 2871,
       "cls": 0,
       "date": "Dec 25, 2026"
     },
@@ -91,40 +91,40 @@
       "perf": 99,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 1758,
+      "lcp_ms": 1835,
       "cls": 0.018,
       "date": "Dec 25, 2026"
     },
     "aurelia_home": {
       "perf": 98,
-      "a11y": 96,
+      "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2194,
-      "cls": 0.0,
+      "lcp_ms": 2196,
+      "cls": 0.03,
       "date": "Dec 25, 2026"
     },
     "aurelia_treatments": {
-      "perf": 91,
+      "perf": 92,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 3288,
-      "cls": 0.016,
+      "lcp_ms": 3208,
+      "cls": 0.0,
       "date": "Dec 25, 2026"
     },
     "nodeframe": {
-      "perf": 88,
+      "perf": 100,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 1503,
-      "cls": 0.228,
+      "lcp_ms": 1518,
+      "cls": 0,
       "date": "Dec 25, 2026"
     },
     "audit_showcase": {
-      "perf": 94,
+      "perf": 97,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2628,
-      "cls": 0.105,
+      "lcp_ms": 2418,
+      "cls": 0.0,
       "date": "Dec 25, 2026"
     }
   }

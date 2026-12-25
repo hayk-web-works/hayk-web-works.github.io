@@ -12,7 +12,7 @@
   <noscript><link rel="stylesheet" href="/assets/fonts/cinzel.css" />
   <link rel="stylesheet" href="/assets/fonts/inter.css" />
   </noscript>
-  <link rel="stylesheet" href="css/dark-luxury.css?v=20261124_v4" />
+  <link rel="stylesheet" href="css/dark-luxury.css?v=20261225_v7" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505' stroke='%236EE7B7' stroke-width='1.5'/%3E%3Cpath d='M9.5 23.5 16 8.5l6.5 15M12.2 18.5h7.6' fill='none' stroke='%236EE7B7' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
@@ -166,10 +166,10 @@
       <div class="wrap">
         <div class="matcher-box">
           <span class="overline" style="margin-bottom:0.6rem;"><span class="deco-line"></span>3-Tap Protocol Matcher</span>
-          <h2 id="matcher-heading" class="heading-lg" style="margin-bottom:0.5rem;">Narrow 40 protocols down to three.</h2>
+          <h2 id="matcher-heading" class="heading-lg" style="margin-bottom:0.5rem;">Narrow the full menu down to three.</h2>
           <p class="body-lg" style="max-width:58ch;margin-bottom:0;">Three quick choices match you to fitting sessions and carry your pick plus an evening slot straight into booking.</p>
 
-          <div class="matcher-steps">
+          <div class="matcher-steps" data-cursor-dot="true">
             <div>
               <span class="matcher-step-title">1. What bothers you?</span>
               <div class="matcher-opts" id="m-concern">
@@ -196,7 +196,7 @@
             </div>
           </div>
 
-          <div class="matcher-results" id="matcher-results" aria-live="polite"></div>
+          <div class="matcher-results" data-cursor-dot="true" id="matcher-results" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -209,15 +209,16 @@
           { name: 'Barrier Reset Enzyme + LED', concern: 'tone', down: 'none', budget: 'mid', price: '$420', reason: 'Calms redness and restores barrier radiance with zero peeling.', slug: 'Barrier Reset Enzyme + LED' },
           { name: 'Tranexamic Brightening Infusion', concern: 'tone', down: 'short', budget: 'core', price: '$780', reason: 'Targets uneven pigment gently across Fitzpatrick skin types II–VI.', slug: 'Tranexamic Brightening Infusion' },
           { name: 'Fractional Laser Pigment Clear', concern: 'tone', down: 'full', budget: 'full', price: '$1,450', reason: 'Non-ablative thulium pass for deep sun damage and pore refinement.', slug: 'Fractional Laser Pigment Clear' },
-          { name: 'Glutathione Cellular Drip', concern: 'energy', down: 'none', budget: 'mid', price: '$380', reason: '45-minute evening antioxidant infusion in a private quiet suite.', slug: 'Glutathione Cellular Drip' },
-          { name: 'NAD+ Longevity IV (500mg)', concern: 'energy', down: 'none', budget: 'core', price: '$950', reason: 'Slow-drip mitochondrial cofactor protocol with physician oversight.', slug: 'NAD+ Longevity IV' },
+          { name: 'Glutathione Cellular Drip', concern: 'energy', down: 'none', budget: 'mid', price: '$280', reason: '45-minute evening antioxidant infusion in a private quiet suite.', slug: 'Glutathione Cellular Drip' },
+          { name: 'Quarterly Longevity Panel + IV', concern: 'energy', down: 'none', budget: 'core', price: '$1,200', reason: 'A blood panel followed by an infusion made up to match your results.', slug: 'Quarterly Longevity Panel + IV' },
+          { name: 'NAD+ Longevity IV (500mg)', concern: 'energy', down: 'none', budget: 'mid', price: '$650', reason: 'Slow-drip mitochondrial cofactor protocol with physician oversight.', slug: 'NAD+ Longevity IV' },
           { name: 'Full Longevity Biomarker + NAD+', concern: 'energy', down: 'short', budget: 'full', price: '$1,850', reason: 'Comprehensive blood panel paired with an individualized quarterly plan.', slug: 'Full Longevity Biomarker + NAD+' }
         ];
         const sel = { concern: 'firmness', down: 'none', budget: 'core' };
         function renderMatches() {
           const ranked = CATALOG.slice().sort((a, b) => {
-            const sa = (a.concern === sel.concern ? 4 : 0) + (a.down === sel.down ? 2 : 0) + (a.budget === sel.budget ? 2 : 0);
-            const sb = (b.concern === sel.concern ? 4 : 0) + (b.down === sel.down ? 2 : 0) + (b.budget === sel.budget ? 2 : 0);
+            const sa = (a.concern === sel.concern ? 5 : 0) + (a.down === sel.down ? 2 : 0) + (a.budget === sel.budget ? 2 : 0);
+            const sb = (b.concern === sel.concern ? 5 : 0) + (b.down === sel.down ? 2 : 0) + (b.budget === sel.budget ? 2 : 0);
             return sb - sa;
           }).slice(0, 3);
           const mount = document.getElementById('matcher-results');
@@ -263,7 +264,7 @@
             <span class="overline" style="margin-bottom:0.9rem;"><span class="deco-line"></span>Signature Protocols</span>
             <h2 class="heading-lg">The Aura Edit</h2>
           </div>
-          <a href="rejuvenation.html" class="btn-luxury reveal" data-cursor="Menu">Full 40-Protocol Menu &#8594;</a>
+          <a href="rejuvenation.html" class="btn-luxury reveal" data-cursor="Menu">Full Treatment Menu &#8594;</a>
         </div>
 
         <div class="grid-3">
@@ -290,7 +291,7 @@
               <div class="xray-hint">Press and hold to look closer</div><div class="num-tag">02</div>
               <h3 class="heading-md" style="margin-bottom:0.65rem;">Exosome &amp; Autologous PRP</h3>
               <p class="body-lg" style="font-size:0.88rem; margin-bottom:1.25rem;">
-                Concentrated growth factors and mRNA signaling exosomes accelerate cellular turnover, refining pore architecture and dermal density.
+                Growth factors from your own blood, paired with exosomes, to support smoother texture and a calmer surface.
               </p>
               <div style="display:flex; align-items:center; justify-content:space-between;">
                 <div><span class="price-from">From</span><span class="price-tag">$850</span></div>
@@ -299,14 +300,14 @@
             </div>
           </article>
 
-          <article class="xray-card reveal" data-primary="images/card-nad.webp" data-xray="images/card-nad-alt.webp" data-cursor="Explore">
+          <article class="xray-card reveal" data-primary="images/card-nad.webp" data-xray="images/card-nad-tray.webp" data-cursor="Explore">
             <div class="xray-bg"></div>
             <div class="xray-overlay"></div>
             <div class="xray-content">
               <div class="xray-hint">Press and hold to look closer</div><div class="num-tag">03</div>
               <h3 class="heading-md" style="margin-bottom:0.65rem;">NAD+ Longevity IV Suite</h3>
               <p class="body-lg" style="font-size:0.88rem; margin-bottom:1.25rem;">
-                500mg pharmaceutical-grade NAD+ administered in a private acoustic suite to replenish mitochondrial energy and DNA repair pathways.
+                500mg pharmaceutical-grade NAD+ administered in a private acoustic suite with a physician on site throughout the visit.
               </p>
               <div style="display:flex; align-items:center; justify-content:space-between;">
                 <div><span class="price-from">From</span><span class="price-tag">$650</span></div>
@@ -352,10 +353,10 @@
             </div>
             <div style="margin-top:1.75rem; padding-top:1.5rem; border-top:1px solid var(--rule-subtle); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem;">
               <div>
-                <div style="color:var(--accent-mint); letter-spacing:0.15em; font-size:0.9rem;">&#9733;&#9733;&#9733;&#9733;&#9733; 4.9 / 5.0</div>
-                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">Sample concept benchmark · Fictional studio data</div>
+                <div style="color:var(--accent-mint); font-size:0.95rem;">What to expect, day by day</div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:0.25rem;">See how skin recovers from Day 0 to Day 90</div>
               </div>
-              <a href="results.html" class="overline">Clinical Data &#8594;</a>
+              <a href="results.html" class="overline">Open the timeline &#8594;</a>
             </div>
           </div>
         </div>
@@ -417,8 +418,8 @@
             <a href="rejuvenation.html" class="footer-link" data-cursor="Open">RF Microneedling</a>
             <a href="rejuvenation.html" class="footer-link" data-cursor="Open">Exosome Therapy</a>
             <a href="rejuvenation.html" class="footer-link" data-cursor="Open">NAD+ Longevity IV</a>
-            <a href="rejuvenation.html" class="footer-link" data-cursor="Open">Fractional laser Dual Laser</a>
-            <a href="results.html" class="footer-link" data-cursor="Open">Skin imaging Cohorts</a>
+            <a href="rejuvenation.html" class="footer-link" data-cursor="Open">Fractional Laser</a>
+            <a href="results.html" class="footer-link" data-cursor="Open">Skin Imaging</a>
           </div>
         </div>
 
@@ -426,7 +427,7 @@
           <p class="footer-heading" style="margin-bottom:0.75rem;">Concierge Hours</p>
           <div class="footer-hours-row"><span>Mon – Fri</span><strong>9:00 AM – 7:00 PM</strong></div>
           <div class="footer-hours-row"><span>Saturday</span><strong>10:00 AM – 5:00 PM</strong></div>
-          <div class="footer-hours-row"><span>Sunday</span><strong>Private Charter</strong></div>
+          <div class="footer-hours-row"><span>Sunday</span><strong>By appointment</strong></div>
           <a href="booking.html" class="footer-link" style="margin-top:0.9rem; margin-bottom:0; color:var(--accent-mint);" data-cursor="Mail">Preview Booking Only</a>
         </div>
       </div>
@@ -438,6 +439,6 @@
     </div>
   <div class="wrap" style="padding:14px var(--gutter, 20px) 24px;border-top:1px solid rgba(110,231,183,0.16);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#A9BDB5;"><span>Concept site &middot; fictional clinic designed by Hayk S., two-person web studio.</span><a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="color:#6EE7B7;text-decoration:none;font-weight:600;">Upwork Profile &rarr;</a></div></footer>
 
-  <script src="js/core.js?v=20261124_v4" defer></script>
+  <script src="js/core.js?v=20261225_v7" defer></script>
 </body>
 </html>

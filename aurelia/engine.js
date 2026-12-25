@@ -1,7 +1,7 @@
 /**
  * ============================================================
  * AURELIA SMILE ATELIER — engine.js
- * Senior UI/UX Engine | Beverly Hills Design Agency
+ * Site scripts for the Aurelia concept site (vanilla JS)
  *
  * Modules:
  *  1.  Noise Overlay
@@ -1183,7 +1183,7 @@ function initBookingForm() {
         </div>
       </div>
       <ul class="plan-summary-card__list">${rowsHtml}</ul>
-      <div class="plan-summary-card__total"><span>Estimated total &middot; ${timelineStr}</span><span>${totalFmt}</span></div>
+      <div class="plan-summary-card__total"><span>Estimated total</span><span>${totalFmt}</span></div>
     `;
     if (planBox)     { planBox.innerHTML = cardHtml(true);  planBox.hidden = false; }
     if (planReview)  { planReview.innerHTML = cardHtml(true); planReview.hidden = false; }

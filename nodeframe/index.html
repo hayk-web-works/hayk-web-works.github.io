@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nodeframe — Offline-First Spatial Canvas Workspace</title>
+  <title>Nodeframe: a canvas for specs, roadmaps and notes</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%23111019'/%3E%3Cg fill='none' stroke='%23A78BFA' stroke-width='1.6'%3E%3Crect x='3' y='3' width='5.5' height='5.5' rx='1.4'/%3E%3Crect x='11.5' y='11.5' width='5.5' height='5.5' rx='1.4'/%3E%3Cpath d='M8.5 5.75h3.5M5.75 8.5v4.25a2 2 0 0 0 2 2h3.75' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='14.25' cy='5.75' r='2.2' fill='%23A78BFA'/%3E%3C/svg%3E">
-  <meta name="description" content="Zero-dependency Vanilla JavaScript spatial workspace with infinite node canvas, 12 modular productivity blocks, nested portals, Kanban board, Ctrl+K command palette, and offline IndexedDB persistence." />
+  <meta name="description" content="A visual workspace in plain JavaScript: connected blocks on an open canvas, a task board, Ctrl+K search and saving in your browser." />
   <link rel="stylesheet" href="/assets/fonts/inter.css">
   <link rel="stylesheet" href="/assets/fonts/jetbrains-mono.css">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Nodeframe — Offline-First Spatial Canvas Workspace" />
+  <meta property="og:title" content="Nodeframe: a canvas for specs, roadmaps and notes" />
   <meta property="og:description" content="Zero-dependency vanilla JavaScript canvas app with wired blocks, Kanban board, Ctrl+K search, and IndexedDB auto-save." />
   <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/nodeframe.jpg" />
 </head>
@@ -141,7 +141,7 @@
   <section id="nf-mobile-reader" class="nf-mobile-reader" hidden aria-label="Mobile linear workspace view">
     <div class="nf-mr-head">
       <div>
-        <div class="nf-mr-kicker">MOBILE READING VIEW</div>
+        <div class="nf-mr-kicker">Reading view</div>
         <h2 id="nf-mr-title" style="margin:2px 0 0;font-size:18px;">Q1 SaaS Launch Plan</h2>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
@@ -151,7 +151,7 @@
     </div>
     <div id="nf-mr-minimap" class="nf-mr-minimap"></div>
     <div id="nf-mr-list" class="nf-mr-list"></div>
-    <p class="nf-mr-note">Ordered by wire flow for phone reading. Edit blocks and pull wires on desktop or tap Canvas above.</p>
+    <p class="nf-mr-note">Blocks follow the wires, top to bottom. Tap Canvas to see the map.</p>
   </section>
 
   <main id="dashboard" class="dashboard">
@@ -167,7 +167,7 @@
             </svg>
             <span>Nodeframe</span>
           </h1>
-          <span class="dashboard-subtitle">Offline-First Spatial Canvas &bull; Vanilla JS &bull; IndexedDB</span>
+          <span class="dashboard-subtitle">A canvas for specs, roadmaps and connected notes. It saves as you go.</span>
         </div>
         <div class="dashboard-actions">
           <div class="dashboard-tabs" role="tablist" aria-label="Hub views">
@@ -179,41 +179,22 @@
         </div>
       </header>
 
-      <section class="hub-blueprint-bar" aria-label="Workspace architecture overview">
-        <div class="hub-blueprint-item">
-          <span class="hub-bp-label">ENGINE</span>
-          <span class="hub-bp-val">Zero Dependencies</span>
-        </div>
-        <div class="hub-blueprint-item">
-          <span class="hub-bp-label">BLOCKS</span>
-          <span class="hub-bp-val">12 Modular Tools</span>
-        </div>
-        <div class="hub-blueprint-item">
-          <span class="hub-bp-label">STORAGE</span>
-          <span class="hub-bp-val" id="hub-storage-badge">IndexedDB + JSON</span>
-        </div>
-        <div class="hub-blueprint-item">
-          <span class="hub-bp-label">NAVIGATION</span>
-          <span class="hub-bp-val">Ctrl+K &bull; Nested Portals</span>
-        </div>
-      </section>
-
       <!-- Dismissible & Re-openable Quick Guide -->
       <section id="nf-guide-card" class="nf-guide-card" aria-label="Quick start guide">
         <div class="nf-guide-head">
           <div>
-            <span class="nf-guide-kicker">QUICK GUIDE &middot; HOW NODEFRAME WORKS</span>
-            <h2>Spatial workspace for specs, roadmaps, and connected notes</h2>
+            <h2 style="margin:0;">How Nodeframe works</h2>
           </div>
           <button type="button" id="nf-guide-close" class="nf-guide-close" aria-label="Close guide">Hide &times;</button>
         </div>
         <div class="nf-guide-steps">
-          <div class="nf-guide-step"><strong>1. Open any workspace</strong><span>Click a card below (start with <em>Q1 SaaS Launch Plan</em>) to enter the infinite node canvas.</span></div>
-          <div class="nf-guide-step"><strong>2. Wire &amp; navigate</strong><span>Drag blocks, pull wires between side ports, zoom with scroll, or press <kbd>Ctrl+K</kbd> to jump to any node.</span></div>
-          <div class="nf-guide-step"><strong>3. Benchmark live FPS</strong><span>Inside the canvas, click <em>Load 500 nodes</em> in the top toolbar and pan around while watching the live FPS badge.</span></div>
-          <div class="nf-guide-step"><strong>4. Kanban ↔ Canvas sync</strong><span>Switch to the <em>Tasks</em> tab above and click any task's <em>Jump &rarr;</em> button to highlight its linked node on the canvas.</span></div>
+          <div class="nf-guide-step"><strong>1. Open a workspace</strong><span>Click a card below. <em>Q1 SaaS Launch Plan</em> is a good start.</span></div>
+          <div class="nf-guide-step"><strong>2. Drag and connect</strong><span>Drag blocks, pull a wire from a side port, scroll to zoom. <kbd>Ctrl+K</kbd> finds any node.</span></div>
+          <div class="nf-guide-step"><strong>3. Test the speed</strong><span>On the canvas, click <em>Load 500 nodes</em>, move around and watch the frame rate.</span></div>
+          <div class="nf-guide-step"><strong>4. Jump from a task</strong><span>Open <em>Tasks</em> above and click <em>Jump &rarr;</em> to see the linked block on the canvas.</span></div>
         </div>
       </section>
+      <script>try{var g=localStorage.getItem('nf_guide_hidden_v2');if(g==='1'||(g===null&&innerWidth<768))document.getElementById('nf-guide-card').hidden=true}catch(e){}</script>
 
       <div id="dash-workspaces" class="dash-panel">
         <div id="dashboard-breadcrumb" class="dashboard-breadcrumb"></div>
@@ -223,9 +204,17 @@
         <div class="kanban-board" id="kanban-board"></div>
       </div>
 
+      <ul class="hub-facts" aria-label="What is inside">
+        <li>12 block types</li>
+        <li>No libraries, plain JavaScript</li>
+        <li id="hub-storage-badge">Saves in your browser</li>
+        <li>Ctrl+K finds any node</li>
+      </ul>
+
       <footer class="dashboard-footer">
-        <span class="dashboard-footer-note">Client-side only &mdash; all edits persist locally in your browser via IndexedDB.</span>
-        <a class="dashboard-upwork-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">View Upwork Profile &rarr;</a>
+        <span class="dashboard-footer-note">Concept by Hayk S. Your edits stay in this browser.</span>
+        <a class="dashboard-back-link" href="/">Back to all 9 builds</a>
+        <a class="dashboard-upwork-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hayk S. on Upwork &rarr;</a>
       </footer>
     </div>
   </main>
@@ -235,8 +224,7 @@
     <div class="cp-box" style="max-width:560px;padding:22px;">
       <div class="nf-guide-head" style="margin-bottom:14px;">
         <div>
-          <span class="nf-guide-kicker">CANVAS GUIDE</span>
-          <h2 style="margin:4px 0 0;font-size:18px;">Controls &amp; Shortcuts</h2>
+          <h2 style="margin:0;font-size:18px;">Controls and shortcuts</h2>
         </div>
         <button type="button" id="nf-guide-modal-close" class="nf-guide-close" aria-label="Close guide">&times;</button>
       </div>
@@ -251,8 +239,8 @@
 
   <input type="file" id="file-input" accept="application/json,.json" />
 
-  <script src="app.js" defer></script>
-  <script src="w2-enhancements.js" defer></script>
+  <script src="app.js?v=5" defer></script>
+  <script src="w2-enhancements.js?v=5" defer></script>
 </body>
 
 </html>

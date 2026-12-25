@@ -11,7 +11,7 @@
   <noscript><link rel="stylesheet" href="/assets/fonts/cinzel.css" />
   <link rel="stylesheet" href="/assets/fonts/inter.css" />
   </noscript>
-  <link rel="stylesheet" href="css/dark-luxury.css?v=20261124_v4" />
+  <link rel="stylesheet" href="css/dark-luxury.css?v=20261225_v7" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23050505' stroke='%236EE7B7' stroke-width='1.5'/%3E%3Cpath d='M9.5 23.5 16 8.5l6.5 15M12.2 18.5h7.6' fill='none' stroke='%236EE7B7' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 </head>
@@ -82,7 +82,7 @@
           <h2 class="heading-lg">Day 0 to Day 90 Progression</h2>
         </div>
 
-        <div class="skin-tabs" role="tablist" aria-label="Select recovery day">
+        <div class="skin-tabs" data-cursor-dot="true" role="tablist" aria-label="Select recovery day">
           <button type="button" class="skin-tab" role="tab" aria-selected="true" data-day="0">Day 0 · Session Evening</button>
           <button type="button" class="skin-tab" role="tab" aria-selected="false" data-day="7">Day 7 · Barrier Calms</button>
           <button type="button" class="skin-tab" role="tab" aria-selected="false" data-day="30">Day 30 · Early Fibroblasts</button>
@@ -118,7 +118,7 @@
             </p>
             <div class="btn-row">
               <a href="booking.html?slot=Fri+7%3A20+PM" class="btn-mint">Hold Fri 7:20 PM</a>
-              <a href="rejuvenation.html" class="btn-luxury">Browse 40 Protocols &#8594;</a>
+              <a href="rejuvenation.html" class="btn-luxury">Browse Treatments &#8594;</a>
             </div>
           </div>
         </div>
@@ -133,8 +133,8 @@
           title: 'Targeted Micro-Thermal Channels',
           desc: 'Controlled subdermal warmth creates microscopic remodeling zones while leaving surrounding epidermal bridges intact for rapid overnight calming.',
           wave: '#34d399',
-          fibers: 6,
-          glow: 0.45,
+          fibers: 9,
+          length: 46, slope: 30, cells: 3, channels: 0.85,
           label: 'Day 0 — Initial micro-channels in dermis'
         },
         '7': {
@@ -142,8 +142,8 @@
           title: 'Surface Barrier Restored',
           desc: 'Visible warmth subsides in 24 to 48 hours. By Day 7, the upper epidermal barrier feels smooth and evenly hydrated while deeper signaling begins.',
           wave: '#6ee7b7',
-          fibers: 10,
-          glow: 0.25,
+          fibers: 13,
+          length: 66, slope: 34, cells: 6, channels: 0.14,
           label: 'Day 7 — Calm surface, early dermal signaling'
         },
         '30': {
@@ -151,8 +151,8 @@
           title: 'Active Fibroblast Organization',
           desc: 'New Type III collagen fibers begin weaving across the treated dermis, supporting smoother surface reflectance and steadier elasticity.',
           wave: '#34d399',
-          fibers: 16,
-          glow: 0.18,
+          fibers: 20,
+          length: 104, slope: 44, cells: 9, channels: 0,
           label: 'Day 30 — Emerging collagen lattice'
         },
         '90': {
@@ -160,36 +160,48 @@
           title: 'Mature Collagen Architecture',
           desc: 'Dermal fibers cross-link into a denser supportive mesh. Follow-up imaging at Day 90 checks tone and texture before planning maintenance.',
           wave: '#10b981',
-          fibers: 22,
-          glow: 0.12,
+          fibers: 34,
+          length: 150, slope: 60, cells: 7, channels: 0,
           label: 'Day 90 — Organized supportive dermal mesh'
         }
       };
+      function rng(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
       function drawStage(key) {
         const s = STAGES[key];
         document.getElementById('skin-kicker').textContent = s.kicker;
         document.getElementById('skin-title').textContent = s.title;
         document.getElementById('skin-desc').textContent = s.desc;
-        let lines = '';
-        for (let i = 0; i < s.fibers; i++) {
-          const y = 126 + (i % 4) * 15;
-          const x1 = 30 + ((i * 37) % 180);
-          const x2 = x1 + 110 + ((i * 23) % 90);
-          lines += '<path d="M' + x1 + ',' + y + ' Q' + ((x1 + x2) / 2) + ',' + (y - 6) + ' ' + Math.min(445, x2) + ',' + y + '" fill="none" stroke="' + s.wave + '" stroke-width="2" opacity="0.72" />';
+        const r = rng(41), W = 560, H = 380;
+        const top = 'M0,46 C70,38 120,52 190,45 S320,38 380,47 S500,40 560,46';
+        const base = 'M0,118 C22,118 26,134 46,134 S70,114 92,116 S118,138 140,136 S166,115 188,117 S214,137 236,135 S262,114 284,117 S310,138 332,136 S358,115 380,117 S406,137 428,135 S454,115 476,117 S502,136 524,134 S548,118 560,118';
+        let cells = '', lobes = '', fibers = '', cores = '', marks = '';
+        for (let row = 0; row < 4; row++) for (let i = 0; i < 25; i++) {
+          cells += '<ellipse cx="' + (i * 24 + (row % 2) * 12 + r() * 4).toFixed(1) + '" cy="' + (62 + row * 15 + r() * 3).toFixed(1) + '" rx="' + (11.4 - row * 1.1).toFixed(1) + '" ry="' + (4.2 + row * 1.2).toFixed(1) + '" fill="#F3D6BF" fill-opacity="' + (0.16 + row * 0.035).toFixed(2) + '" stroke="#7A4B3A" stroke-opacity=".32"/>';
         }
-        const channels = key === '0'
-          ? '<g stroke="#34d399" stroke-width="2" stroke-dasharray="4 4" opacity="0.9"><line x1="120" y1="48" x2="120" y2="150"/><line x1="200" y1="48" x2="200" y2="150"/><line x1="280" y1="48" x2="280" y2="150"/><line x1="360" y1="48" x2="360" y2="150"/></g>'
-          : '';
+        for (let i = 0; i < 26; i++) lobes += '<circle cx="' + ((i % 13) * 46 + (i > 12 ? 22 : 0) + r() * 8).toFixed(1) + '" cy="' + (i > 12 ? 366 : 326 + r() * 6).toFixed(1) + '" r="' + (23 + r() * 5).toFixed(1) + '" fill="url(#skFat)" stroke="#8C6A34" stroke-opacity=".45"/>';
+        for (let i = 0; i < s.fibers * 3; i++) {
+          const x = r() * 540 - 30, y = 156 + r() * 132, l = s.length * (0.75 + r() * 0.5), k = (r() - 0.5) * s.slope, w = 5 + r() * 5;
+          fibers += '<path d="M' + x.toFixed(1) + ',' + y.toFixed(1) + ' q' + (l * 0.25).toFixed(1) + ',' + (-w + k / 4).toFixed(1) + ' ' + (l / 2).toFixed(1) + ',' + (k / 2).toFixed(1) + ' t' + (l / 2).toFixed(1) + ',' + (k / 2).toFixed(1) + '" stroke="' + (i % 3 ? s.wave : '#F2E3C9') + '" stroke-opacity="' + (i % 3 ? 0.78 : 0.42) + '" stroke-width="' + (1.6 + r() * 1.5).toFixed(1) + '"/>';
+        }
+        for (let i = 0; i < s.cells; i++) {
+          const x = 40 + r() * 480, y = 165 + r() * 112;
+          cores += '<g transform="translate(' + x.toFixed(1) + ',' + y.toFixed(1) + ') rotate(' + (r() * 50 - 25).toFixed(0) + ')"><path d="M-17,0 Q0,-8 17,0 Q0,8 -17,0Z" fill="#E9B08E" fill-opacity=".85"/><circle r="3.2" fill="#5B2E27"/></g>';
+        }
+        if (s.channels) [92, 184, 276, 368, 460].forEach((x) => {
+          marks += '<path d="M' + (x - 3) + ',42 L' + x + ',228 L' + (x + 3) + ',42Z" fill="#34d399" fill-opacity="' + s.channels + '"/>' + (s.channels > 0.5 ? '<circle cx="' + x + '" cy="228" r="24" fill="url(#skWarm)"/><circle cx="' + x + '" cy="228" r="3.4" fill="#D1FAE5"/>' : '');
+        });
         document.getElementById('skin-svg-mount').innerHTML =
-          '<svg viewBox="0 0 480 250" width="480" height="250" style="width:100%;height:auto;border-radius:12px;background:#070A08;border:1px solid rgba(255,255,255,0.1);" role="img" aria-label="' + s.label + '">' +
-            '<rect x="18" y="28" width="444" height="44" rx="6" fill="#18231D" stroke="#2D4236" />' +
-            '<text x="32" y="54" font-size="11" fill="#ECE9E2" font-family="Inter, sans-serif">EPIDERMIS (Surface Barrier)</text>' +
-            '<rect x="18" y="82" width="444" height="106" rx="6" fill="#101814" stroke="#23372C" />' +
-            '<text x="32" y="101" font-size="11" fill="#A7F3D0" font-family="Inter, sans-serif">DERMIS (Collagen &amp; Elastin Matrix)</text>' +
-            lines + channels +
-            '<rect x="18" y="198" width="444" height="36" rx="6" fill="#0B100D" stroke="#1E2C24" />' +
-            '<text x="32" y="220" font-size="11" fill="#93A49A" font-family="Inter, sans-serif">SUBDERMAL SUPPORT</text>' +
-          '</svg>';
+          '<div class="skin-figure"><svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + s.label + '"><defs>' +
+            '<linearGradient id="skEpi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E2B89A"/><stop offset="1" stop-color="#A9705A"/></linearGradient>' +
+            '<linearGradient id="skDer" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E3B35"/><stop offset="1" stop-color="#40211F"/></linearGradient>' +
+            '<radialGradient id="skFat" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#E2C27C"/><stop offset="1" stop-color="#8F6A33"/></radialGradient>' +
+            '<radialGradient id="skWarm"><stop offset="0" stop-color="#6EE7B7" stop-opacity=".75"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient></defs>' +
+            '<rect width="560" height="380" fill="#0A0F0C"/><rect y="300" width="560" height="80" fill="#5E4522"/>' + lobes +
+            '<path d="' + base + ' V302 C420,312 300,294 190,304 S60,298 0,304Z" fill="url(#skDer)"/>' +
+            '<g fill="none" stroke-linecap="round">' + fibers + '</g>' + cores +
+            '<path d="' + top + ' V118 ' + 'C548,118 546,134 524,134 S502,117 476,117 S454,135 428,135 S406,117 380,117 S358,136 332,136 S310,117 284,117 S262,135 236,135 S214,117 188,117 S166,136 140,136 S118,116 92,116 S66,134 46,134 S22,118 0,118Z" fill="url(#skEpi)"/>' + cells +
+            '<path d="' + top + '" fill="none" stroke="#F8E4D3" stroke-width="3" stroke-opacity=".8"/>' + marks +
+          '</svg><span class="skin-tag" style="top:19%">Outer skin</span><span class="skin-tag" style="top:55%">Collagen layer</span><span class="skin-tag" style="top:88%">Fat layer</span></div>';
       }
       document.querySelectorAll('.skin-tab').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -239,8 +251,8 @@
             <a href="rejuvenation.html" class="footer-link" data-cursor="Open">RF Microneedling</a>
             <a href="rejuvenation.html" class="footer-link" data-cursor="Open">Exosome Therapy</a>
             <a href="rejuvenation.html" class="footer-link" data-cursor="Open">NAD+ Longevity IV</a>
-            <a href="rejuvenation.html" class="footer-link" data-cursor="Open">Fractional laser Dual Laser</a>
-            <a href="results.html" class="footer-link" data-cursor="Open">Skin imaging Cohorts</a>
+            <a href="rejuvenation.html" class="footer-link" data-cursor="Open">Fractional Laser</a>
+            <a href="results.html" class="footer-link" data-cursor="Open">Skin Imaging</a>
           </div>
         </div>
 
@@ -248,7 +260,7 @@
           <p class="footer-heading" style="margin-bottom:0.75rem;">Concierge Hours</p>
           <div class="footer-hours-row"><span>Mon – Fri</span><strong>9:00 AM – 7:00 PM</strong></div>
           <div class="footer-hours-row"><span>Saturday</span><strong>10:00 AM – 5:00 PM</strong></div>
-          <div class="footer-hours-row"><span>Sunday</span><strong>Private Charter</strong></div>
+          <div class="footer-hours-row"><span>Sunday</span><strong>By appointment</strong></div>
           <a href="booking.html" class="footer-link" style="margin-top:0.9rem; margin-bottom:0; color:var(--accent-mint);" data-cursor="Mail">Preview Booking Only</a>
         </div>
       </div>
@@ -260,6 +272,6 @@
     </div>
   <div class="wrap" style="padding:14px var(--gutter, 20px) 24px;border-top:1px solid rgba(110,231,183,0.16);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:#A9BDB5;"><span>Concept site &middot; fictional clinic designed by Hayk S., two-person web studio.</span><a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="color:#6EE7B7;text-decoration:none;font-weight:600;">Upwork Profile &rarr;</a></div></footer>
 
-  <script src="js/core.js?v=20261124_v4" defer></script>
+  <script src="js/core.js?v=20261225_v7" defer></script>
 </body>
 </html>

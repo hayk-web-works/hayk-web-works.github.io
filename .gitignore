@@ -9,3 +9,11 @@ __pycache__/
 Thumbs.db
 desktop.ini
 crestline-dental/_cf_build/
+
+# Unused photos that show a maker name or lettering. Kept on disk, not published.
+aura-medspa/images/card-nad-alt.webp
+aurelia/images/hightechmedicaloverlaboratorglowingheat.webp
+aurelia/images/macromedicalopticainstrumentwhite.webp
+aurelia/images/dentistholdingdigital3dscannermodernclinic.webp
+crestline-dental/a/images/digital_scan_consultation.webp
+crestline-dental/b/images/digital_scan_consultation.webp

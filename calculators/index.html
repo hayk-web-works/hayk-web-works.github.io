@@ -26,8 +26,8 @@
       --warn-border: #FDBA74;
       --border: #D4DFD8;
       --border-strong: #B4C6BC;
-      --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
-      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --font-sans: 'Instrument Sans', 'Instrument Sans Fallback', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, monospace;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -81,10 +81,7 @@
     }
 
     .eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
+      font-size: 14px;
       color: var(--accent);
       font-weight: 600;
     }
@@ -143,6 +140,8 @@
       display: block;
     }
 
+    .tab-art { flex-shrink: 0; display: block; }
+
     .calc-tab-title {
       font-weight: 700;
       font-size: 14.5px;
@@ -182,6 +181,31 @@
       margin-bottom: 16px;
       border: 1px solid var(--border);
     }
+
+    #panel-flooring .panel-photo, #tab-flooring img { filter: sepia(0.42) hue-rotate(-10deg) saturate(1.12) brightness(0.97); }
+    #panel-flooring .panel-photo { transition: filter 0.35s ease; }
+    #panel-flooring[data-grade="refinish"] .panel-photo { filter: saturate(0.7) brightness(1.06); }
+    #panel-flooring[data-grade="hickory"] .panel-photo { filter: sepia(0.45) saturate(1.5) brightness(0.72) contrast(1.12); }
+
+    /* Sketch of the build: one tile per view, one label per chosen feature */
+    .scope-map {
+      display: grid;
+      grid-template-columns: 148px minmax(0, 1fr);
+      height: 170px;
+      margin-bottom: 16px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #14201A;
+      color: #E7EFEA;
+      font-size: 13px;
+    }
+    .scope-side { padding: 14px 12px; background: #1D2E26; display: flex; flex-direction: column; gap: 6px; }
+    .scope-side strong { font-size: 13.5px; line-height: 1.25; margin-bottom: 4px; }
+    .scope-side span { color: #A7DFC3; line-height: 1.25; }
+    .scope-tiles { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 7px; padding: 14px; }
+    .scope-tiles i { border-radius: 4px; border: 1px solid #33493E; }
+    .scope-tiles i.on { background: #34D399; border-color: #34D399; }
+    .scope-tiles i.over { background: #FDBA74; border-color: #FDBA74; }
 
     .panel h2 {
       font-size: 21px;
@@ -334,7 +358,7 @@
 
     .tooth-btn span {
       font-family: var(--font-sans);
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 500;
       opacity: 0.85;
     }
@@ -370,6 +394,9 @@
       gap: 12px;
     }
 
+    .quote-lbl { font-size: 13px; color: var(--ink-muted); }
+    .quote-side { text-align: right; }
+
     .quote-total {
       font-size: 28px;
       font-weight: 700;
@@ -387,9 +414,13 @@
     }
 
     .rates-card h3 {
-      margin: 0 0 4px;
-      font-size: 16px;
+      margin: 0;
+      font-size: 17px;
     }
+
+    .rates-note { margin: 2px 0 0; font-size: 14px; color: var(--ink-muted); }
+    .unit-col { color: var(--ink-muted); }
+    .unit-inline { display: none; }
 
     .rates-table {
       width: 100%;
@@ -400,9 +431,7 @@
 
     .rates-table th {
       text-align: left;
-      font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+      font-size: 13px;
       color: var(--ink-muted);
       padding: 8px 6px;
       border-bottom: 1px solid var(--border);
@@ -470,15 +499,14 @@
     .inbox-meta strong { color: var(--ink); }
 
     .inbox-body {
-      padding: 16px 18px;
-      font-size: 13.5px;
+      padding: 8px 18px 16px;
+      font-size: 14px;
     }
 
     .inbox-lines {
       list-style: none;
-      margin: 10px 0 14px;
+      margin: 0 0 14px;
       padding: 0;
-      border-top: 1px solid var(--border);
     }
 
     .inbox-lines li {
@@ -620,11 +648,35 @@
       .mobile-lead-bar { display: flex; }
       .field-row { grid-template-columns: 1fr; }
     }
+
+    @media (max-width: 560px) {
+      .panel { padding: 16px; }
+      .hero { padding-top: 24px; }
+      .calc-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .calc-tab { flex-direction: column; align-items: flex-start; gap: 8px; padding: 8px; }
+      .calc-tab img, .tab-art { width: 100%; height: 52px; }
+      .calc-tab-title { font-size: 13.5px; }
+      .calc-tab-sub { display: none; }
+      .quote-strip { display: grid; grid-template-columns: 1fr 1fr; align-items: start; padding: 14px; }
+      .quote-side { text-align: left; }
+      .quote-total { font-size: 25px; }
+      .rates-card { padding: 16px; }
+      .unit-col { display: none; }
+      .unit-inline { display: block; font-size: 13px; color: var(--ink-muted); }
+      .arch-box { padding: 10px; }
+      .arch-buttons { gap: 5px; }
+      .tooth-btn { padding: 4px 1px; }
+      .tooth-btn span { font-size: 11.5px; letter-spacing: -0.02em; }
+      .panel-photo { height: 116px; }
+      .scope-map { grid-template-columns: 124px minmax(0, 1fr); }
+      .scope-tiles { gap: 5px; padding: 12px; }
+      #mobile-inbox-mount .inbox-head { display: none; }
+    }
   </style>
 </head>
 <body>
   <div class="top-bar">
-    <span>Interactive calculator concepts &middot; Fictional businesses &amp; sample prices</span>
+    <span>These businesses are fictional. Prices are samples.</span>
     <div style="display:flex;gap:16px;">
       <a href="/">All 9 builds</a>
       <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hayk S. on Upwork &rarr;</a>
@@ -633,10 +685,10 @@
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">CUSTOM QUOTE ESTIMATORS &middot; ONE CONFIG FILE</div>
+      <div class="eyebrow">Quote calculators</div>
       <h1>Your visitor picks the options. You get a clean lead.</h1>
       <p class="hero-sub">
-        Three working calculators built for three different industries. As the visitor taps options on the left, the exact message you would receive updates live on the right. Edit any rate below to prove prices live in one file.
+        Three working calculators for three kinds of business. Tap a few options and watch the message you would receive write itself. Change any price in the table and the total follows.
       </p>
 
       <div class="calc-tabs" role="tablist" aria-label="Choose calculator industry">
@@ -649,7 +701,7 @@
         </button>
 
         <button type="button" class="calc-tab" role="tab" id="tab-saas" aria-selected="false" data-calc="saas">
-          <img src="images/laptop_desk.webp" alt="Wooden desk with coffee cup in daylight" width="64" height="46" />
+          <svg class="tab-art" viewBox="0 0 64 46" width="64" height="46" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="64" height="46" rx="7" fill="#14201A"/><rect x="8" y="9" width="12" height="28" rx="2" fill="#2F4A3D"/><rect x="24" y="9" width="32" height="8" rx="2" fill="#34D399"/><rect x="24" y="21" width="14" height="16" rx="2" fill="#5E7A6C"/><rect x="42" y="21" width="14" height="16" rx="2" fill="#5E7A6C"/></svg>
           <span>
             <span class="calc-tab-title">Software Scope</span>
             <span class="calc-tab-sub">Modules, timeline &amp; milestones</span>
@@ -728,11 +780,11 @@
 
           <div class="quote-strip">
             <div>
-              <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">ESTIMATED RANGE (SAMPLE)</div>
+              <div class="quote-lbl">Estimated total (sample)</div>
               <div class="quote-total mono" id="fl-total">$8,250</div>
             </div>
-            <div style="text-align:right;">
-              <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">CREW SCHEDULE</div>
+            <div class="quote-side">
+              <div class="quote-lbl">Crew time</div>
               <strong id="fl-days">3–4 workdays</strong>
             </div>
           </div>
@@ -740,7 +792,7 @@
 
         <!-- 2. SAAS SCOPE CALCULATOR -->
         <section class="panel" id="panel-saas" aria-labelledby="tab-saas" hidden>
-          <img class="panel-photo" src="images/laptop_desk.webp" alt="Minimal wooden work desk in daylight" width="1080" height="720" />
+          <div class="scope-map" id="saas-map" role="img" aria-label="Sketch of the chosen build"></div>
           <h2>Software Scope &amp; Timeline Estimator</h2>
           <p class="panel-lead">Fixed-price scope builder for founders and product leads &middot; Sample prices.</p>
 
@@ -791,11 +843,11 @@
 
           <div class="quote-strip">
             <div>
-              <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">FIXED-PRICE ESTIMATE (SAMPLE)</div>
+              <div class="quote-lbl">Fixed price (sample)</div>
               <div class="quote-total mono" id="saas-total">$6,100</div>
             </div>
-            <div style="text-align:right;">
-              <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">ESTIMATED DELIVERY</div>
+            <div class="quote-side">
+              <div class="quote-lbl">Delivery</div>
               <strong id="saas-weeks">3 weeks (3 milestones)</strong>
             </div>
           </div>
@@ -857,11 +909,11 @@
 
           <div class="quote-strip">
             <div>
-              <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">ESTIMATED FEE (SAMPLE)</div>
+              <div class="quote-lbl">Estimated fee (sample)</div>
               <div class="quote-total mono" id="den-total">$7,400</div>
             </div>
-            <div style="text-align:right;">
-              <div class="mono" style="font-size:11.5px;color:var(--ink-muted);">TYPICAL VISITS</div>
+            <div class="quote-side">
+              <div class="quote-lbl">Typical visits</div>
               <strong id="den-visits">2 visits · 2 weeks</strong>
             </div>
           </div>
@@ -871,8 +923,8 @@
         <section class="rates-card" aria-label="Change a price live">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div>
-              <div class="eyebrow">ONE CONFIG FILE</div>
-              <h3>Change a price &mdash; watch the total and lead email update live</h3>
+              <h3>Change a price and the total follows</h3>
+              <p class="rates-note">All prices live in one file, so you can edit them without touching the rest of the site.</p>
             </div>
             <button type="button" class="btn-ghost" id="reset-rates">Reset defaults</button>
           </div>
@@ -880,7 +932,7 @@
             <thead>
               <tr>
                 <th>Price item</th>
-                <th>Unit</th>
+                <th class="unit-col">Unit</th>
                 <th>Sample rate ($)</th>
               </tr>
             </thead>
@@ -904,7 +956,7 @@
   <!-- Mobile Sticky Bottom Bar -->
   <div class="mobile-lead-bar" role="region" aria-label="Mobile quote summary">
     <div>
-      <div class="mono" style="font-size:11px;opacity:0.78;">LIVE ESTIMATE</div>
+      <div style="font-size:13px;opacity:0.85;">Your estimate</div>
       <strong class="mono" id="mob-bar-total" style="font-size:18px;">$8,250</strong>
     </div>
     <button type="button" id="open-lead-drawer">See the lead &rarr;</button>
@@ -982,16 +1034,16 @@
       };
 
       const TEETH = [
-        { num: 4, lbl: 'R 1st PM' },
-        { num: 5, lbl: 'R 2nd PM' },
-        { num: 6, lbl: 'R Canine' },
-        { num: 7, lbl: 'R Lateral' },
-        { num: 8, lbl: 'R Central' },
-        { num: 9, lbl: 'L Central' },
-        { num: 10, lbl: 'L Lateral' },
-        { num: 11, lbl: 'L Canine' },
-        { num: 12, lbl: 'L 1st PM' },
-        { num: 13, lbl: 'L 2nd PM' }
+        { num: 4, lbl: 'Premolar', full: 'Right second premolar' },
+        { num: 5, lbl: 'Premolar', full: 'Right first premolar' },
+        { num: 6, lbl: 'Canine', full: 'Right canine' },
+        { num: 7, lbl: 'Lateral', full: 'Right lateral incisor' },
+        { num: 8, lbl: 'Central', full: 'Right central incisor' },
+        { num: 9, lbl: 'Central', full: 'Left central incisor' },
+        { num: 10, lbl: 'Lateral', full: 'Left lateral incisor' },
+        { num: 11, lbl: 'Canine', full: 'Left canine' },
+        { num: 12, lbl: 'Premolar', full: 'Left first premolar' },
+        { num: 13, lbl: 'Premolar', full: 'Left second premolar' }
       ];
 
       function fmtMoney(n) {
@@ -1117,9 +1169,11 @@
         };
       }
 
+      const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
       function renderInboxHtml(q) {
         const rows = q.lines
-          .map((l) => '<li><span>' + l.label + '</span><strong class="mono">' + l.amount + '</strong></li>')
+          .map((l) => '<li><span>' + esc(l.label) + '</span><strong class="mono">' + l.amount + '</strong></li>')
           .join('');
         const edgeHtml = q.isEdge
           ? '<p style="margin:0 0 12px;padding:10px 12px;border-radius:8px;background:#FFF7ED;border:1px solid #FDBA74;color:#9A3412;font-size:12.5px;"><strong>Auto-flag:</strong> ' + q.edgeReason + '</p>'
@@ -1127,13 +1181,13 @@
         return (
           '<div class="inbox-head">' +
             '<span class="inbox-head-title">What lands in your inbox</span>' +
-            '<span class="mono" style="font-size:11px;opacity:0.8;">LIVE PREVIEW</span>' +
+            '<span style="font-size:13px;opacity:0.85;">Live preview</span>' +
           '</div>' +
           '<div class="inbox-meta">' +
-            '<div><strong>To:</strong> ' + q.recipient + '</div>' +
-            '<div><strong>Subject:</strong> ' + q.subject + '</div>' +
-            '<div><strong>From:</strong> ' + q.visitor + '</div>' +
-            '<div><strong>Selection:</strong> ' + q.summaryMeta + '</div>' +
+            '<div><strong>To:</strong> ' + esc(q.recipient) + '</div>' +
+            '<div><strong>Subject:</strong> ' + esc(q.subject) + '</div>' +
+            '<div><strong>From:</strong> ' + esc(q.visitor) + '</div>' +
+            '<div><strong>Selection:</strong> ' + esc(q.summaryMeta) + '</div>' +
           '</div>' +
           '<div class="inbox-body">' +
             '<ul class="inbox-lines">' + rows + '</ul>' +
@@ -1143,10 +1197,10 @@
               '<span class="mono">' + q.totalText + '</span>' +
             '</div>' +
             '<div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink-muted);margin-bottom:14px;">' +
-              '<span>Schedule / Timeline</span><strong>' + q.timeline + '</strong>' +
+              '<span>Timeline</span><strong>' + q.timeline + '</strong>' +
             '</div>' +
             '<button type="button" class="btn-action js-copy-lead">Copy sample lead text</button>' +
-            '<p class="demo-note js-copy-status">Demo preview. Nothing is sent to a server.</p>' +
+            '<p class="demo-note js-copy-status">This is a demo. Nothing is sent.</p>' +
           '</div>'
         );
       }
@@ -1170,7 +1224,7 @@
               '<text x="' + (x + 15) + '" y="' + (arcY + 21).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#14201A" font-family="IBM Plex Mono, monospace">' + t.num + '</text>' +
             '</g>';
           btnParts +=
-            '<button type="button" class="tooth-btn" data-tooth="' + t.num + '" aria-pressed="' + (selected ? 'true' : 'false') + '">' +
+            '<button type="button" class="tooth-btn" data-tooth="' + t.num + '" aria-pressed="' + (selected ? 'true' : 'false') + '" aria-label="Tooth ' + t.num + ', ' + t.full + '">' +
               '#' + t.num + '<span>' + t.lbl + '</span>' +
             '</button>';
         });
@@ -1208,8 +1262,8 @@
             const item = group[k];
             return (
               '<tr>' +
-                '<td><strong>' + item.label + '</strong></td>' +
-                '<td style="color:var(--ink-muted);">' + item.unit + '</td>' +
+                '<td><strong>' + item.label + '</strong><span class="unit-inline">' + item.unit + '</span></td>' +
+                '<td class="unit-col">' + item.unit + '</td>' +
                 '<td><input type="number" class="rate-input" min="1" step="1" data-rate-key="' + k + '" value="' + item.val + '" aria-label="Rate for ' + item.label + '" /></td>' +
               '</tr>'
             );
@@ -1226,11 +1280,25 @@
         });
       }
 
+      const MOD_SHORT = { auth: 'Login and roles', billing: 'Subscriptions', calc: 'Quote calculator', seo: '301 redirects', qa: 'Automated QA' };
+      const BASE_SHORT = { marketing: 'Service site', portal: 'Customer web app', rescue: 'Next.js rescue' };
+
+      function renderScopeMap() {
+        const s = state.saas;
+        const mods = Object.keys(MOD_SHORT).filter((m) => s.mods.has(m));
+        let tiles = '';
+        for (let i = 1; i <= 28; i++) tiles += '<i class="' + (i > s.views ? '' : i > 20 ? 'over' : 'on') + '"></i>';
+        const map = document.getElementById('saas-map');
+        map.innerHTML = '<div class="scope-side"><strong>' + BASE_SHORT[s.base] + '</strong>' + mods.map((m) => '<span>' + MOD_SHORT[m] + '</span>').join('') + '</div><div class="scope-tiles">' + tiles + '</div>';
+        map.setAttribute('aria-label', BASE_SHORT[s.base] + ', ' + s.views + ' views' + (mods.length ? ', with ' + mods.map((m) => MOD_SHORT[m].toLowerCase()).join(', ') : ''));
+      }
+
       function updateAll(rebuildRates = false) {
         const q = computeActiveQuote();
 
         if (activeTab === 'flooring') {
-          document.getElementById('fl-room-count').textContent = state.flooring.rooms.size + ' rooms';
+          document.getElementById('panel-flooring').dataset.grade = state.flooring.grade;
+          document.getElementById('fl-room-count').textContent = state.flooring.rooms.size + (state.flooring.rooms.size === 1 ? ' room' : ' rooms');
           document.getElementById('fl-sqft-val').textContent = state.flooring.sqft.toLocaleString('en-US') + ' sq ft';
           document.getElementById('fl-total').textContent = q.totalText;
           document.getElementById('fl-days').textContent = q.timeline;
@@ -1238,6 +1306,7 @@
           eb.hidden = !q.isEdge;
           document.getElementById('fl-edge-reason').textContent = q.edgeReason;
         } else if (activeTab === 'saas') {
+          renderScopeMap();
           document.getElementById('saas-pages-val').textContent = state.saas.views + ' views';
           document.getElementById('saas-total').textContent = q.totalText;
           document.getElementById('saas-weeks').textContent = q.timeline;
@@ -1246,7 +1315,7 @@
           document.getElementById('saas-edge-reason').textContent = q.edgeReason;
         } else {
           document.getElementById('den-tooth-count').textContent =
-            state.dental.mode === 'aligners' ? 'Full arch' : state.dental.teeth.size + ' teeth selected';
+            state.dental.mode === 'aligners' ? 'Full arch' : state.dental.teeth.size + (state.dental.teeth.size === 1 ? ' tooth selected' : ' teeth selected');
           document.getElementById('den-total').textContent = q.totalText;
           document.getElementById('den-visits').textContent = q.timeline;
           const eb = document.getElementById('den-edge');
@@ -1268,12 +1337,15 @@
               q.summaryMeta + '\n' +
               q.lines.map((l) => '- ' + l.label + ': ' + l.amount).join('\n') + '\n' +
               'Estimated total: ' + q.totalText + ' (' + q.timeline + ')';
+            const say = (msg) => document.querySelectorAll('.js-copy-status').forEach((st) => { st.textContent = msg; });
             if (navigator.clipboard && navigator.clipboard.writeText) {
-              navigator.clipboard.writeText(plain).catch(() => {});
+              navigator.clipboard.writeText(plain).then(
+                () => say('Copied. This is a demo, so nothing was sent.'),
+                () => say('Your browser blocked copying. Select the text above instead.')
+              );
+            } else {
+              say('Your browser blocked copying. Select the text above instead.');
             }
-            document.querySelectorAll('.js-copy-status').forEach((st) => {
-              st.textContent = 'Copied lead summary to clipboard. Demo only — nothing sent.';
-            });
           });
         });
 

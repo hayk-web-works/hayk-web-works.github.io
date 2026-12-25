@@ -75,7 +75,11 @@
 }
 
 /* Performance: sections below #smile-planner render lazily; sections 1-6 stay eager so cold #smile-planner anchors land accurately. */
-main[data-lazy-sections]>section:nth-child(n+6){content-visibility:auto;contain-intrinsic-size:auto 1200px}
+/* Sections below the fold are laid out on approach. Heights are the measured ones, so links to a section land on it. */
+html:not(.all-in) main[data-lazy-sections]>section:nth-child(n+3){content-visibility:auto}
+main[data-lazy-sections]>section:nth-child(3){contain-intrinsic-height:auto 1450px}main[data-lazy-sections]>section:nth-child(4){contain-intrinsic-height:auto 1610px}main[data-lazy-sections]>section:nth-child(5){contain-intrinsic-height:auto 1840px}main[data-lazy-sections]>section:nth-child(6){contain-intrinsic-height:auto 1062px}main[data-lazy-sections]>section:nth-child(7){contain-intrinsic-height:auto 1483px}main[data-lazy-sections]>section:nth-child(8){contain-intrinsic-height:auto 1806px}main[data-lazy-sections]>section:nth-child(9){contain-intrinsic-height:auto 942px}main[data-lazy-sections]>section:nth-child(10){contain-intrinsic-height:auto 902px}
+@media(min-width:600px){main[data-lazy-sections]>section:nth-child(3){contain-intrinsic-height:auto 1734px}main[data-lazy-sections]>section:nth-child(4){contain-intrinsic-height:auto 1397px}main[data-lazy-sections]>section:nth-child(5){contain-intrinsic-height:auto 1771px}main[data-lazy-sections]>section:nth-child(6){contain-intrinsic-height:auto 990px}main[data-lazy-sections]>section:nth-child(7){contain-intrinsic-height:auto 1875px}main[data-lazy-sections]>section:nth-child(8){contain-intrinsic-height:auto 1627px}main[data-lazy-sections]>section:nth-child(9){contain-intrinsic-height:auto 1205px}main[data-lazy-sections]>section:nth-child(10){contain-intrinsic-height:auto 568px}}
+@media(min-width:1100px){main[data-lazy-sections]>section:nth-child(3){contain-intrinsic-height:auto 954px}main[data-lazy-sections]>section:nth-child(4){contain-intrinsic-height:auto 1328px}main[data-lazy-sections]>section:nth-child(5){contain-intrinsic-height:auto 1366px}main[data-lazy-sections]>section:nth-child(6){contain-intrinsic-height:auto 1039px}main[data-lazy-sections]>section:nth-child(7){contain-intrinsic-height:auto 874px}main[data-lazy-sections]>section:nth-child(8){contain-intrinsic-height:auto 1169px}main[data-lazy-sections]>section:nth-child(9){contain-intrinsic-height:auto 883px}main[data-lazy-sections]>section:nth-child(10){contain-intrinsic-height:auto 610px}}
 @media (min-width:900px){main[data-lazy-sections]>section:nth-child(n+6){contain-intrinsic-size:auto 900px}}
 .cad-mode[aria-checked="true"] .cad-mode__m{color:var(--hs-c-ink)}
 
@@ -715,3 +719,15 @@ section.hero {
   color: #F7F4ED !important;
   opacity: 1 !important;
 }
+/* ---- Dec 25 polish ---- */
+.trust__label,.hs-map__art text{letter-spacing:.06em}
+.shade__note{text-transform:none!important;letter-spacing:.01em!important;font-size:.95rem!important;line-height:1.55!important;max-width:44ch}
+.shade__code{font-size:.75rem!important}
+@media (max-width:860px){
+  .hero .mark{width:118vw!important;top:auto!important;bottom:-24vw!important;right:-46vw!important;transform:none!important;opacity:.2!important}
+  .figmark{opacity:.12!important}
+  header.nav .brand__tag,.nav .brand__tag{display:none!important}
+}
+.hs-spec-table td:last-child{font-family:inherit!important;font-size:.92rem!important;color:var(--hs-c-ink)!important;opacity:.82}
+.hs-spec-table th{font-family:inherit!important;font-size:.75rem!important}
+@media (min-width:1000px){.hs-team{grid-template-columns:repeat(3,minmax(0,1fr))}}
