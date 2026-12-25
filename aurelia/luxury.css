@@ -2019,7 +2019,10 @@ body.has-calc-bar {
 
 .form-panels {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
+  padding: 6px 12px 12px;
+  margin: -6px -12px -12px;
 }
 
 .form-panel {
@@ -4327,18 +4330,307 @@ section.hero.hero--editorial {
 .ba-layer, .ba-badge { pointer-events: none; user-select: none; }
 .ba-divider { pointer-events: auto; cursor: ew-resize; }
 
-@media print {
-  .site-nav, .concept-bar, .noise-overlay, #cur-ring, #cur-dot, .page-wipe, .page-wipe__accent, footer, .calculator-bar__cta, .plan-print-btn, .burger {
+/* ═══ AURELIA BOOKING MOBILE LUXURY STACK + STUDIO LIGHT CREDENTIAL BAR + 1-PAGE PRINT DOSSIER ═══ */
+@media (max-width: 900px) {
+  .split-layout {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+  .split-left {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0 !important;
+    background: #FAF8F3 !important;
+    border-bottom: 1px solid rgba(26, 21, 20, 0.08);
+    padding-bottom: 18px;
+  }
+  .split-left > img {
+    width: 100% !important;
+    height: 230px !important;
+    object-fit: cover !important;
+    object-position: 74% 42% !important;
+    display: block;
+  }
+  .split-left__fade {
     display: none !important;
   }
-  body { background: #FFFFFF !important; color: #000000 !important; }
-  .calculator-bar, .plan-summary-card {
+  .booking-badge-wrap {
     position: static !important;
-    box-shadow: none !important;
-    border: 1px solid #333 !important;
+    inset: auto !important;
+    padding: 14px 18px 0 !important;
+    margin: 0 !important;
+  }
+  .booking-badge-wrap > div {
+    background: #FFFFFF !important;
+    border: 1px solid rgba(122, 92, 18, 0.22) !important;
+    border-left: 3px solid #7A5C12 !important;
+    border-radius: 12px !important;
+    padding: 14px 16px !important;
+    box-shadow: 0 8px 24px rgba(26, 21, 20, 0.06) !important;
+    backdrop-filter: none !important;
+  }
+  .booking-badge-wrap .eyebrow {
+    font-size: 10px !important;
+    letter-spacing: 0.18em !important;
+    color: #7A5C12 !important;
+    margin-bottom: 5px !important;
+  }
+  .booking-badge-wrap p:last-child {
+    font-size: 1rem !important;
+    color: #1A1514 !important;
+    line-height: 1.42 !important;
+  }
+}
+
+.studio-cred-bar--light {
+  background: #FFFFFF !important;
+  border-top: 1px solid rgba(26, 21, 20, 0.08) !important;
+  border-bottom: 1px solid rgba(26, 21, 20, 0.1) !important;
+  padding: 18px 0 !important;
+}
+.studio-cred-bar--light .studio-cred-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px 20px;
+}
+.studio-cred-bar--light .studio-cred-bar__item {
+  color: #1A1514 !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  background: #FAF8F3;
+  border: 1px solid rgba(122, 92, 18, 0.24);
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+.studio-cred-bar--light .studio-cred-bar__sep {
+  display: none !important;
+}
+
+/* Dedicated 1-Page Luxury Print Dossier (hidden on screen, sole output on print/PDF) */
+.aurelia-print-sheet {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: letter portrait;
+    margin: 13mm 15mm;
+  }
+  html, body {
+    background: #FFFFFF !important;
+    color: #1A1514 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body > *:not(#aurelia-print-sheet) {
+    display: none !important;
+  }
+  #aurelia-print-sheet {
     display: block !important;
-    transform: none !important;
-    opacity: 1 !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: #1A1514;
+    max-width: 100%;
+    page-break-inside: avoid;
+  }
+  .ps-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 14px;
+  }
+  .ps-brand {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: #1A1514;
+    line-height: 1;
+  }
+  .ps-sub {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #7A5C12;
+    margin-top: 5px;
+  }
+  .ps-meta {
+    text-align: right;
+  }
+  .ps-doc-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #1A1514;
+  }
+  .ps-doc-date {
+    font-size: 11px;
+    color: #5E554E;
+    margin-top: 3px;
+  }
+  .ps-rule {
+    height: 1.5px;
+    background: #7A5C12;
+    margin-bottom: 16px;
+  }
+  .ps-client-row {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: 14px;
+    background: #FAF8F3;
+    border: 1px solid #DFD7C8;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+  }
+  .ps-lbl {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7A5C12;
+    margin-bottom: 3px;
+  }
+  .ps-client-row strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1A1514;
+  }
+  .ps-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+  }
+  .ps-table th {
+    text-align: left;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #5E554E;
+    padding: 8px 10px;
+    border-bottom: 1.5px solid #1A1514;
+  }
+  .ps-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #E5DFD3;
+    vertical-align: top;
+    font-size: 12px;
+  }
+  .ps-code {
+    font-weight: 700;
+    color: #7A5C12;
+    font-size: 11.5px;
+  }
+  .ps-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: #1A1514;
+    line-height: 1.2;
+  }
+  .ps-scope {
+    font-size: 11px;
+    color: #4A433F;
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .ps-sched {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1A1514;
+    white-space: nowrap;
+  }
+  .ps-sched span {
+    font-weight: 400;
+    color: #5E554E;
+    font-size: 11px;
+  }
+  .ps-fee {
+    text-align: right;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1A1514;
+    white-space: nowrap;
+  }
+  .ps-total-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background: #1A1514;
+    color: #FAF8F3;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+  }
+  .ps-total-kicker {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #E6CE92;
+  }
+  .ps-total-note {
+    font-size: 11px;
+    color: #DDD5C7;
+    margin-top: 4px;
+  }
+  .ps-total-val {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: #FFFFFF;
+    white-space: nowrap;
+  }
+  .ps-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .ps-step {
+    border: 1px solid #DFD7C8;
+    border-radius: 8px;
+    padding: 11px 12px;
+    background: #FAF8F3;
+  }
+  .ps-step span {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #7A5C12;
+    margin-bottom: 3px;
+  }
+  .ps-step strong {
+    display: block;
+    font-size: 12px;
+    color: #1A1514;
+    margin-bottom: 3px;
+  }
+  .ps-step p {
+    margin: 0;
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #4A433F;
+  }
+  .ps-foot {
+    border-top: 1px solid #DFD7C8;
+    padding-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 9.5px;
+    color: #5E554E;
   }
 }
 

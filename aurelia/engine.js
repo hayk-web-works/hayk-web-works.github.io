@@ -406,51 +406,53 @@ const Cursor = (() => {
    reduced factor for parallax depth. Resets on mouseleave.
    ═══════════════════════════════════════════════════════════ */
 const MagneticButtons = (() => {
-  if (prefersReducedMotion) return { init() {}, rebind() {} };
+  if (prefersReducedMotion || !finePointer) return { init() {}, rebind() {} };
+
+  const STRENGTH = 0.14;
+  const MAX_X = 6;
+  const MAX_Y = 4;
+  const clamp = (v, lim) => Math.max(-lim, Math.min(lim, v));
 
   function bind(el) {
     if (el._magnetBound) return;
     el._magnetBound = true;
 
     const textEl = el.querySelector('.btn-magnetic__text');
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = null, active = false;
 
-    function onMove(e) {
-      const rect   = el.getBoundingClientRect();
-      const cx     = rect.left + rect.width  / 2;
-      const cy     = rect.top  + rect.height / 2;
-      const dx     = e.clientX - cx;
-      const dy     = e.clientY - cy;
-      const dist   = Math.hypot(dx, dy);
-
-      if (dist > MAGNET_RANGE) {
-        el.style.transform   = '';
-        if (textEl) textEl.style.transform = '';
-        return;
-      }
-
-      // Ease: closer = stronger pull
-      const strength = 1 - dist / MAGNET_RANGE;
-      const tx = dx * MAGNET_PULL * strength;
-      const ty = dy * MAGNET_PULL * strength;
-
-      el.style.transform = `translate(${tx}px, ${ty}px)`;
+    const run = () => {
+      cx = lerp(cx, tx, 0.14);
+      cy = lerp(cy, ty, 0.14);
+      el.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
       if (textEl) {
-        textEl.style.transform = `translate(${dx * MAGNET_TEXT * strength}px, ${dy * MAGNET_TEXT * strength}px)`;
+        textEl.style.transform = `translate3d(${(cx * 0.35).toFixed(2)}px, ${(cy * 0.35).toFixed(2)}px, 0)`;
       }
-    }
-
-    function onLeave() {
-      el.style.transform = '';
-      if (textEl) textEl.style.transform = '';
-    }
-
-    // Listen on document to catch cursor from outside rect
-    document.addEventListener('mousemove', onMove, { passive: true });
-    el.addEventListener('mouseleave', onLeave);
-    el._magnetCleanup = () => {
-      document.removeEventListener('mousemove', onMove);
-      el.removeEventListener('mouseleave', onLeave);
+      if (active || Math.abs(cx) > 0.08 || Math.abs(cy) > 0.08) {
+        raf = requestAnimationFrame(run);
+      } else {
+        el.style.transform = '';
+        if (textEl) textEl.style.transform = '';
+        raf = null;
+      }
     };
+
+    el.addEventListener('mouseenter', () => {
+      active = true;
+      if (!raf) raf = requestAnimationFrame(run);
+    });
+
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      tx = clamp((e.clientX - (r.left + r.width / 2)) * STRENGTH, MAX_X);
+      ty = clamp((e.clientY - (r.top + r.height / 2)) * STRENGTH, MAX_Y);
+    });
+
+    el.addEventListener('mouseleave', () => {
+      active = false;
+      tx = 0;
+      ty = 0;
+      if (!raf) raf = requestAnimationFrame(run);
+    });
   }
 
   return {
@@ -781,10 +783,10 @@ function initMarquee() {
    8. TREATMENT CALCULATOR (W1-04: URL ?plan= handoff to booking.html)
    ═══════════════════════════════════════════════════════════ */
 const AURELIA_CATALOG = {
-  design:         { slug: 'design',         name: 'Digital Smile Design',          price: 3500,  weeks: 1, visits: 1, goal: 'design' },
-  whitening:      { slug: 'whitening',      name: 'Holistic Whitening Experience', price: 5000,  weeks: 1, visits: 2, goal: 'brighter' },
-  veneers:        { slug: 'veneers',        name: 'Mastercrafted Veneers',         price: 28000, weeks: 2, visits: 3, goal: 'veneers' },
-  reconstruction: { slug: 'reconstruction', name: 'Full-Mouth Reconstruction',     price: 60000, weeks: 8, visits: 5, goal: 'full' }
+  design:         { code: '01', slug: 'design',         name: 'Digital Smile Design',          price: 3500,  weeks: 1,  visits: 1, goal: 'design',   scope: 'Golden-ratio facial mapping, 3D smile preview rendering, and wax mock-up trial fitting.' },
+  whitening:      { code: '02', slug: 'whitening',      name: 'Holistic Whitening Experience', price: 5000,  weeks: 3,  visits: 6, goal: 'brighter', scope: 'Six bio-compatible whitening sessions with nano-hydroxyapatite enamel remineralization.' },
+  veneers:        { code: '03', slug: 'veneers',        name: 'Mastercrafted Veneers',         price: 28000, weeks: 3,  visits: 2, goal: 'veneers',  scope: 'Full set of 10 hand-layered 0.3mm feldspathic porcelain veneers fired in our in-house lab.' },
+  reconstruction: { code: '04', slug: 'reconstruction', name: 'Full-Mouth Reconstruction',     price: 60000, weeks: 12, visits: 6, goal: 'full',     scope: 'Complete occlusal and aesthetic re-engineering over a 90-day private Atelier program.' }
 };
 
 function summarizeAureliaTimeline(items) {
@@ -792,6 +794,107 @@ function summarizeAureliaTimeline(items) {
   const totalWeeks = items.reduce((s, it) => s + (it.weeks || 1), 0);
   const totalVisits = items.reduce((s, it) => s + (it.visits || 1), 0);
   return `Est. ${totalWeeks} ${totalWeeks === 1 ? 'week' : 'weeks'} · ${totalVisits} ${totalVisits === 1 ? 'visit' : 'visits'}`;
+}
+
+function getActiveAureliaPlanItems() {
+  const selectedCards = Array.from(document.querySelectorAll('.treatment-card.is-selected'));
+  if (selectedCards.length) {
+    return selectedCards.map(c => AURELIA_CATALOG[c.dataset.slug]).filter(Boolean);
+  }
+  const param = new URLSearchParams(window.location.search).get('plan');
+  if (param) {
+    const parsed = param.split(',').map(s => AURELIA_CATALOG[s.trim().toLowerCase()]).filter(Boolean);
+    if (parsed.length) return parsed;
+  }
+  return Object.values(AURELIA_CATALOG);
+}
+
+function buildAureliaPrintSheet() {
+  const items = getActiveAureliaPlanItems();
+  const total = items.reduce((s, it) => s + it.price, 0);
+  const timeline = summarizeAureliaTimeline(items);
+  const first = (document.getElementById('first-name')?.value || '').trim();
+  const last  = (document.getElementById('last-name')?.value || '').trim();
+  const preparedFor = (first || last) ? `${first} ${last}`.trim() : 'Private Consultation Guest';
+  const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  const isCustomSelection = document.querySelectorAll('.treatment-card.is-selected').length > 0 || !!new URLSearchParams(window.location.search).get('plan');
+
+  let sheet = document.getElementById('aurelia-print-sheet');
+  if (!sheet) {
+    sheet = document.createElement('section');
+    sheet.id = 'aurelia-print-sheet';
+    sheet.className = 'aurelia-print-sheet';
+    sheet.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(sheet);
+  }
+
+  const rows = items.map(it => `
+    <tr>
+      <td class="ps-code">${it.code}</td>
+      <td>
+        <div class="ps-name">${it.name}</div>
+        <div class="ps-scope">${it.scope}</div>
+      </td>
+      <td class="ps-sched">${it.weeks} ${it.weeks === 1 ? 'week' : 'weeks'}<br/><span>${it.visits} ${it.visits === 1 ? 'visit' : 'visits'}</span></td>
+      <td class="ps-fee">$${it.price.toLocaleString('en-US')}</td>
+    </tr>
+  `).join('');
+
+  sheet.innerHTML = `
+    <header class="ps-head">
+      <div>
+        <div class="ps-brand">AURELIA</div>
+        <div class="ps-sub">Smile Atelier &middot; Beverly Hills, California</div>
+      </div>
+      <div class="ps-meta">
+        <div class="ps-doc-title">${isCustomSelection ? 'Selected Treatment Plan' : 'Atelier Protocol Overview'}</div>
+        <div class="ps-doc-date">Prepared ${dateStr}</div>
+      </div>
+    </header>
+    <div class="ps-rule"></div>
+    <div class="ps-client-row">
+      <div><span class="ps-lbl">Prepared for</span><strong>${preparedFor.replace(/[<>&"]/g, '')}</strong></div>
+      <div><span class="ps-lbl">Selected Protocols</span><strong>${items.length} of 4</strong></div>
+      <div><span class="ps-lbl">Estimated Schedule</span><strong>${timeline}</strong></div>
+    </div>
+    <table class="ps-table">
+      <thead>
+        <tr>
+          <th style="width:42px;">No.</th>
+          <th>Protocol &amp; Clinical Scope</th>
+          <th style="width:110px;">Timeline</th>
+          <th style="width:110px;text-align:right;">Sample Fee</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <div class="ps-total-box">
+      <div>
+        <div class="ps-total-kicker">Estimated Atelier Investment</div>
+        <div class="ps-total-note">${timeline} &middot; Written treatment sequence confirmed after 3D facial &amp; intraoral scan.</div>
+      </div>
+      <div class="ps-total-val">$${total.toLocaleString('en-US')}</div>
+    </div>
+    <div class="ps-steps">
+      <div class="ps-step"><span>01</span><strong>Private Consultation</strong><p>90-minute facial analysis, 3D scan, and natural-light shade calibration.</p></div>
+      <div class="ps-step"><span>02</span><strong>Digital Smile Design</strong><p>Photorealistic preview and wax mock-up approved before preparation.</p></div>
+      <div class="ps-step"><span>03</span><strong>In-House Ceramics Lab</strong><p>Hand-layered 0.3mm porcelain fired at 960&deg;C within &plusmn;1&deg;C tolerance.</p></div>
+    </div>
+    <footer class="ps-foot">
+      <span>Aurelia Smile Atelier &middot; Beverly Hills, CA &middot; Mon&ndash;Thu 9:00 AM&ndash;6:00 PM &middot; Fri 9:00 AM&ndash;4:00 PM</span>
+      <span>Fictional studio concept &amp; sample pricing &mdash; not a medical quote.</span>
+    </footer>
+  `;
+}
+
+window.printAureliaPlan = function () {
+  buildAureliaPrintSheet();
+  window.print();
+};
+
+if (!window._aureliaPrintBound) {
+  window._aureliaPrintBound = true;
+  window.addEventListener('beforeprint', buildAureliaPrintSheet);
 }
 
 function initCalculator() {
@@ -1178,7 +1281,7 @@ function initBookingForm() {
           <div style="font-size:12.5px;color:#57504A;margin-top:2px;">${timelineStr}</div>
         </div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-          <button type="button" class="plan-print-btn" style="min-height:36px;padding:5px 13px;font-size:12px;" onclick="window.print()">Print plan</button>
+          <button type="button" class="plan-print-btn" style="min-height:36px;padding:5px 13px;font-size:12px;" onclick="window.printAureliaPlan()">Print plan</button>
           ${showEdit ? `<a class="plan-summary-card__edit" href="treatments.html?plan=${encodeURIComponent(slugsStr)}">Change selection</a>` : ''}
         </div>
       </div>

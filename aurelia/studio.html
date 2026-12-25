@@ -12,7 +12,7 @@
   <noscript><link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
   <link rel="stylesheet" href="/assets/fonts/inter.css" />
   </noscript>
-  <link rel="stylesheet" href="luxury.css?v=21" />
+  <link rel="stylesheet" href="luxury.css?v=22" />
 </head>
 <body>
 <div class="noise-overlay" aria-hidden="true"></div>
@@ -58,25 +58,80 @@
 
   <main id="main-content">
 
-    <!-- ═══ HERO ═══ -->
-    <section class="studio-hero pt-nav" aria-labelledby="studio-heading">
-      <!-- Ambient noise layer -->
-      <div class="studio-hero__noise" aria-hidden="true"></div>
-      <div class="container studio-hero__inner">
-        <span class="eyebrow fade-up" style="color:var(--champagne);letter-spacing:0.25em;">The Atelier Studio</span>
-        <div class="studio-hero__rule fade-up" style="transition-delay:60ms;" aria-hidden="true"></div>
-        <h1 id="studio-heading" class="display-xl fade-up studio-hero__title" style="transition-delay:120ms;" data-reveal="words">
-          The Science Behind<br/>the Smile.
-        </h1>
-        <p class="body-lg fade-up studio-hero__sub" style="transition-delay:280ms;">
-          In Beverly Hills, behind a private door, lives a ceramics lab and digital
-          engineering suite where every Aurelia case is born.
-        </p>
+    <!-- ═══ STUDIO HERO (Luminous Porcelain Architectural Split) ═══ -->
+    <section class="hero hero--editorial studio-hero--editorial" aria-labelledby="studio-heading">
+      <div class="hero-atelier-geo" aria-hidden="true">
+        <svg viewBox="0 0 1440 760" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="48" y1="0" x2="48" y2="760" stroke="#7A5C12" stroke-opacity="0.16" stroke-width="1"/>
+          <line x1="1392" y1="0" x2="1392" y2="760" stroke="#7A5C12" stroke-opacity="0.16" stroke-width="1"/>
+          <line x1="0" y1="36" x2="1440" y2="36" stroke="#1A1514" stroke-opacity="0.07" stroke-width="1"/>
+          <line x1="0" y1="724" x2="1440" y2="724" stroke="#1A1514" stroke-opacity="0.07" stroke-width="1"/>
+          <circle cx="48" cy="36" r="2.5" fill="#7A5C12" fill-opacity="0.48"/>
+          <circle cx="1392" cy="36" r="2.5" fill="#7A5C12" fill-opacity="0.48"/>
+          <circle cx="48" cy="724" r="2.5" fill="#7A5C12" fill-opacity="0.48"/>
+          <circle cx="1392" cy="724" r="2.5" fill="#7A5C12" fill-opacity="0.48"/>
+        </svg>
+      </div>
+
+      <div class="container" style="position:relative;z-index:2;">
+        <div class="hero-split">
+          <div class="hero-split__copy">
+            <p class="hero__tagline">The Atelier Studio &middot; Beverly Hills</p>
+
+            <h1 id="studio-heading" class="display-xl hero-editorial-h1">
+              The Science<br/><em class="hero-accent">Behind the Smile.</em>
+            </h1>
+
+            <p class="hero__hook hero-quote-rail">
+              Behind a private door in Beverly Hills lives an on-site ceramics lab and digital engineering suite where every Aurelia restoration is shaped, fired, and shade-matched in natural daylight.
+            </p>
+
+            <div class="hero-dossier" aria-label="Laboratory tolerances">
+              <div class="hero-dossier__item">
+                <span class="hero-dossier__val">&plusmn;0.01mm</span>
+                <span class="hero-dossier__lbl">3D Optical Scan</span>
+              </div>
+              <div class="hero-dossier__item">
+                <span class="hero-dossier__val">960&deg;C</span>
+                <span class="hero-dossier__lbl">&plusmn;1&deg;C Kiln Control</span>
+              </div>
+              <div class="hero-dossier__item">
+                <span class="hero-dossier__val">24-Bit</span>
+                <span class="hero-dossier__lbl">Daylight Shade Match</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-plate">
+            <span class="hero-plate__corner hero-plate__corner--tl" aria-hidden="true"></span>
+            <span class="hero-plate__corner hero-plate__corner--tr" aria-hidden="true"></span>
+            <span class="hero-plate__corner hero-plate__corner--bl" aria-hidden="true"></span>
+            <span class="hero-plate__corner hero-plate__corner--br" aria-hidden="true"></span>
+            <div class="hero-plate__meta">
+              <span>IN-HOUSE CERAMICS LAB</span>
+              <span>0.3MM FELDSPATHIC</span>
+            </div>
+            <div class="hero-plate__img-wrap">
+              <img
+                src="images/ceramist-porcelain-atelier.webp"
+                alt="Master dental ceramist hand-layering translucent porcelain veneers on an ivory dental model"
+                width="800"
+                height="533"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="hero-plate__foot">
+              <span>Hand-Layered Porcelain &middot; Stereo Magnification</span>
+              <span class="hero-plate__index">LAB &middot; 02</span>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <!-- ═══ CREDENTIAL BAR ═══ -->
-    <section class="studio-cred-bar" aria-label="Studio capabilities">
+    <section class="studio-cred-bar studio-cred-bar--light" aria-label="Studio capabilities">
       <div class="container">
         <div class="studio-cred-bar__inner">
           <span class="studio-cred-bar__item">Digital smile design</span>
@@ -416,7 +471,7 @@
   <div style="max-width:1280px;margin:18px auto 0;padding:14px 24px 0;border-top:1px solid rgba(197,160,89,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;opacity:0.85;"><span>Fictional brand and sample data, designed by Hayk S.</span><a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="color:#d5b473;text-decoration:none;font-weight:600;">View Upwork Profile &rarr;</a></div>
   </footer>
 
-  <script src="engine.js?v=13"></script>
+  <script src="engine.js?v=14"></script>
   
 
   <!-- FULLSCREEN LUXURY MOBILE MENU -->
