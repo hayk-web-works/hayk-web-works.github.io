@@ -67,9 +67,9 @@
 /* Mobile map fix: with aspect-ratio 4/3, min-height:380px used to force the plate to ~507px wide inside a ~354px card, clipping the "Load interactive map" button. A definite width keeps it inside the card. */
 .map__plate{width:100%}
 
-/* Performance: homepage sections below the hero render lazily; the hero stays eager. contain-intrinsic-size:auto remembers each section's real height once it has rendered. */
-main[data-lazy-sections]>section:not(:first-child){content-visibility:auto;contain-intrinsic-size:auto 1500px}
-@media (min-width:900px){main[data-lazy-sections]>section:not(:first-child){contain-intrinsic-size:auto 1000px}}
+/* Performance: sections below #smile-planner render lazily; sections 1-6 stay eager so cold #smile-planner anchors land accurately. */
+main[data-lazy-sections]>section:nth-child(n+7){content-visibility:auto;contain-intrinsic-size:auto 1200px}
+@media (min-width:900px){main[data-lazy-sections]>section:nth-child(n+7){contain-intrinsic-size:auto 900px}}
 .cad-mode[aria-checked="true"] .cad-mode__m{color:var(--hs-c-ink)}
 /* Accessibility (WCAG AA): text-weight terracotta and teal use deeper tones; decorative uses keep the brand values. */
 :root{--terracotta-light:#E99A7E}.hero-atelier__top-tag,.trust__spec,.hs-gmaps__stars{color:#9E5437}.kicker,#smile-planner .cad-mode__n{color:#1A625E}.hs-emergency{--hs-em-cta-bg:#9E5437}
@@ -473,4 +473,153 @@ html.hs-modal-open .crestline-ref-pill {
 .hs-gal-badge--after {
   background: #264B41 !important;
   color: #FFFFFF !important;
+}
+
+/* === 2026-12-25 W1-07 CLEANUP: TOP BAR, DESKTOP MENU HIDE, MAP 375PX, NO FLOATING PILL === */
+.crestline-ref-pill { display: none !important; }
+.crestline-top-note {
+  position: relative;
+  z-index: 6;
+  background: #1B1713;
+  color: #EFEAE0;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.28);
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  font-family: Inter, system-ui, sans-serif;
+}
+.crestline-top-note__links { display: inline-flex; gap: 12px; white-space: nowrap; }
+.crestline-top-note a { color: #F7F4ED; text-decoration: none; font-weight: 600; }
+.crestline-top-note a:hover { color: #D8B472; }
+.crestline-foot-note {
+  max-width: 1180px;
+  margin: 18px auto 0;
+  padding: 12px 20px 0;
+  border-top: 1px solid rgba(128, 128, 128, 0.22);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  opacity: 0.85;
+}
+.crestline-foot-note a { color: inherit; text-decoration: underline; font-weight: 600; }
+@media (min-width: 1024px) {
+  .nav .menu-btn, header .menu-btn, .topbar .menu-btn { display: none !important; }
+}
+.hs-map, .hs-map__art, .hs-map__art svg, .map__plate {
+  max-width: 100% !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+
+/* === WAVE 2 (5.2) CRESTLINE HERO PHOTO + ENAMEL ARCH SHADING + SHADE LINK === */
+.tx__num {
+  color: #523E2A !important;
+  opacity: 1 !important;
+}
+.crestline-hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  width: 100%;
+}
+.crestline-hero-photo {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(27,23,19,0.14);
+  aspect-ratio: 4 / 5;
+  max-height: 560px;
+}
+.crestline-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.crestline-hours-pill {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 14px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(27,23,19,0.16);
+  font-size: 13px;
+  font-weight: 600;
+  color: #1B1713;
+}
+.crestline-shade-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 24px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(27,23,19,0.04);
+  border: 1px solid rgba(27,23,19,0.14);
+}
+.crestline-shade-bar__lbl {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-right: 4px;
+  color: #1B1713;
+}
+.js-linked-shade {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(27,23,19,0.26);
+  background: #FFFFFF;
+  color: #1B1713;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.js-linked-shade__dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.24);
+  flex-shrink: 0;
+}
+.js-linked-shade[aria-pressed="true"] {
+  border-color: #143B32 !important;
+  background: #143B32 !important;
+  color: #FFFFFF !important;
+}
+.arch-tooth-group .arch-tooth {
+  filter: drop-shadow(0 2px 3px rgba(27,23,19,0.12));
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+.arch-tooth-group.is-selected .arch-tooth {
+  fill: var(--selected-shade-hex, #FAF9F4);
+  stroke: #7D561F;
+  stroke-width: 1.8px;
+}
+.tx-b-thumb {
+  width: 84px;
+  height: 62px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  display: block;
+  border: 1px solid rgba(30,38,35,0.14);
+}
+@media (max-width: 860px) {
+  .crestline-hero-split { grid-template-columns: 1fr; }
+  .crestline-hero-photo { aspect-ratio: 16 / 10; max-height: 280px; }
 }

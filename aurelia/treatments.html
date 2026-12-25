@@ -4,14 +4,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Aurelia Smile Atelier treatment menu — Digital Smile Design, Holistic Whitening, Mastercrafted Veneers, and Full-Mouth Reconstruction. Build your bespoke treatment plan with our investment calculator." />
-  <meta name="theme-color" content="#FDFCF8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Treatments &amp; Pricing | Aurelia Smile Atelier</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1514'/%3E%3Cpath d='M9.5 24 16 8l6.5 16M12.2 18.6h7.6' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  <noscript><link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  </noscript>
   <link rel="stylesheet" href="luxury.css?v=12" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aurelia — Interactive Treatment Scope Calculator (Concept)" />
+  <meta property="og:description" content="Select treatment protocols and carry the live total straight into the private booking form." />
+  <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/aurelia-calc.jpg" />
 </head>
 <body>
 <div class="noise-overlay" aria-hidden="true"></div>
@@ -27,7 +33,7 @@
   
 
   <div class="concept-bar" role="region" aria-label="Concept site notice">
-    Concept site &middot; a fictional business designed by Engineering Portfolio to show our work
+    Concept site &middot; a fictional business designed by Hayk S., two-person web studio to show our work
   </div>
 
   <!-- NAV -->
@@ -79,7 +85,10 @@
           <!-- T1: Digital Smile Design -->
           <article
             class="treatment-card scale-up"
+            data-slug="design"
             data-price="3500"
+            data-weeks="1"
+            data-visits="1"
             data-treatment="Digital Smile Design"
             role="checkbox"
             aria-checked="false"
@@ -93,14 +102,14 @@
               </svg>
             </div>
             <img
-              src="images/cropped-doctor-using-stylus.webp"
-              alt="Clinician in a white coat and stethoscope using a white stylus on a tablet next to a silver laptop on a bright desk"
+              src="images/digital-smile-design-desk.webp"
+              alt="Travertine and pale oak consultation desk with a frameless display showing a golden-ratio curve beside porcelain shade tabs"
               class="treatment-card__img"
               width="800" height="560"
               loading="lazy"
             />
             <div class="treatment-card__body">
-              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 01</span>
+              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 01 &middot; 1 week · 1 visit</span>
               <p class="treatment-card__price">$3,500</p>
               <h2 class="treatment-card__title">Digital Smile Design</h2>
               <p class="treatment-card__desc">
@@ -118,7 +127,10 @@
           <!-- T2: Holistic Whitening -->
           <article
             class="treatment-card scale-up"
+            data-slug="whitening"
             data-price="5000"
+            data-weeks="3"
+            data-visits="6"
             data-treatment="Holistic Whitening Experience"
             role="checkbox"
             aria-checked="false"
@@ -132,14 +144,14 @@
               </svg>
             </div>
             <img
-              src="images/womanatspaglowingskin.webp"
-              alt="Close-up studio portrait of a young brunette woman in an off-shoulder white top gently framing her face with both hands"
+              src="images/linen_tools.webp"
+              alt="White ceramic vessel and folded natural linen on an atelier bench"
               class="treatment-card__img"
               width="800" height="560"
               loading="lazy"
             />
             <div class="treatment-card__body">
-              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 02</span>
+              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 02 &middot; 3 weeks · 6 visits</span>
               <p class="treatment-card__price">$5,000</p>
               <h2 class="treatment-card__title">Holistic Whitening Experience</h2>
               <p class="treatment-card__desc">
@@ -147,7 +159,7 @@
               </p>
               <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:var(--space-4);">
                 <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>Six bespoke whitening sessions</li>
-                <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>Nano-hydroxyapatite enamel remineralisation</li>
+                <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>Nano-hydroxyapatite enamel remineralization</li>
                 <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>Bespoke home maintenance protocol kit</li>
               </ul>
               <span style="font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;color:var(--espresso-muted);">Click card to add to plan</span>
@@ -157,7 +169,10 @@
           <!-- T3: Mastercrafted Veneers -->
           <article
             class="treatment-card scale-up"
+            data-slug="veneers"
             data-price="28000"
+            data-weeks="3"
+            data-visits="2"
             data-treatment="Mastercrafted Veneers"
             role="checkbox"
             aria-checked="false"
@@ -171,14 +186,14 @@
               </svg>
             </div>
             <img
-              src="images/elegant-woman-laughing-bright-white-smile.webp"
-              alt="Laughing woman with a bright, even white smile against a warm beige background"
+              src="images/ceramic_craft.webp"
+              alt="Artisan hands shaping porcelain ceramic form in an atelier workshop"
               class="treatment-card__img"
               width="800" height="560"
               loading="lazy"
             />
             <div class="treatment-card__body">
-              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 03</span>
+              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 03 &middot; 3 weeks · 2 visits</span>
               <p class="treatment-card__price">$28,000</p>
               <h2 class="treatment-card__title">Mastercrafted Veneers</h2>
               <p class="treatment-card__desc">
@@ -196,7 +211,10 @@
           <!-- T4: Full-Mouth Reconstruction -->
           <article
             class="treatment-card scale-up"
+            data-slug="reconstruction"
             data-price="60000"
+            data-weeks="12"
+            data-visits="6"
             data-treatment="Full-Mouth Reconstruction"
             role="checkbox"
             aria-checked="false"
@@ -210,23 +228,23 @@
               </svg>
             </div>
             <img
-              src="images/finalsmileportrait.webp"
-              alt="Smiling brunette woman in a soft yellow knit sweater resting her chin lightly above open hands against a white background"
+              src="images/porcelain-atelier-craft.webp"
+              alt="Handcrafted porcelain veneer shade tab on ivory linen beside a ceramicist brush on sunlit white marble"
               class="treatment-card__img"
               width="800" height="560"
               loading="lazy"
             />
             <div class="treatment-card__body">
-              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 04 — The Pinnacle</span>
+              <span class="eyebrow" style="margin-bottom:var(--space-1);">Protocol 04 &middot; 12 weeks · 6 visits</span>
               <p class="treatment-card__price">$60,000</p>
               <h2 class="treatment-card__title">Full-Mouth Reconstruction</h2>
               <p class="treatment-card__desc">
-                The ultimate expression of the Aurelia method. A complete architectural re-engineering of the entire dentition — implants, veneers, gum contouring, and occlusal correction — executed over a 90-day Atelier programme.
+                The ultimate expression of the Aurelia method. A complete architectural re-engineering of the entire dentition — implants, veneers, gum contouring, and occlusal correction — executed over a 90-day Atelier program.
               </p>
               <ul style="display:flex;flex-direction:column;gap:8px;margin-bottom:var(--space-4);">
                 <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>Complete occlusal analysis &amp; correction</li>
                 <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>Implants, veneers, gum contouring, whitening</li>
-                <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>90-day concierge Atelier programme</li>
+                <li class="body-sm" style="display:flex;gap:8px;align-items:flex-start;"><span style="color:var(--champagne);flex-shrink:0;">✦</span>90-day concierge Atelier program</li>
               </ul>
               <span style="font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;color:var(--espresso-muted);">Click card to add to plan</span>
             </div>
@@ -244,11 +262,10 @@
           Discreet, Tailored Payment Arrangements
         </h2>
         <p class="body-base fade-up" style="margin-bottom:var(--space-6);transition-delay:160ms;">
-          We partner with a private wealth management office to offer confidential
-          financing structures. Flexible payment plans, multi-year arrangements, and
-          cryptocurrency settlement are all available upon consultation.
+          We work with private financing partners to offer confidential, multi-year
+          payment structures tailored during your private consultation.
         </p>
-        <a href="booking.html" class="btn-primary btn-magnetic fade-up" style="transition-delay:240ms;" data-cursor="Book">
+        <a href="booking.html" id="calc-financing-cta" class="btn-primary btn-magnetic fade-up" style="transition-delay:240ms;" data-cursor="Book">
           <span class="btn-magnetic__text">Discuss Your Investment</span>
         </a>
         </div>
@@ -257,21 +274,19 @@
   </main>
 
   <!-- ░░ STICKY CALCULATOR BAR ░░ -->
-  <div class="calculator-bar" id="calculator-bar" role="status" aria-live="polite" aria-label="Estimated treatment investment">
+  <div class="calculator-bar" id="calculator-bar" role="status" aria-live="polite" aria-label="Your plan, before you talk to anyone">
     <div class="calculator-bar__inner">
       <div class="calculator-bar__summary">
         <div class="calculator-bar__meta">
-          <p class="calculator-bar__label">Estimated Investment</p>
-          <p class="calculator-bar__note--mobile">Final pricing confirmed at consultation.</p>
+          <p class="calculator-bar__label">Your plan, before you talk to anyone.</p>
+          <div class="plan-meta-chips" id="calc-schedule-meta">Select protocols above to see duration &amp; visits</div>
         </div>
         <p class="calculator-bar__amount" id="calc-amount">$0</p>
       </div>
       <div class="calculator-bar__actions">
-        <p class="calculator-bar__note">
-          Final pricing confirmed during your private consultation.
-        </p>
+        <button type="button" class="plan-print-btn" id="calc-print-btn" onclick="window.print()">Print plan</button>
         <a href="booking.html" class="btn-primary btn-magnetic calculator-bar__cta" data-cursor="Book">
-          <span class="btn-magnetic__text">Begin Application</span>
+          <span class="btn-magnetic__text">Book with this plan</span>
         </a>
       </div>
     </div>

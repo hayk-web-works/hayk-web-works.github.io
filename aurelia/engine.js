@@ -539,10 +539,11 @@ const Router = (() => {
       // Update URL
       history.pushState({ href }, '', href);
 
-      // Update active nav link (desktop + mobile drawer)
+      // Update active nav link (desktop + mobile drawer) — strip query string when matching
+      const cleanHref = href.split('?')[0].split('#')[0];
       document.querySelectorAll('.nav-links a, .menu__link').forEach(link => {
         link.classList.remove('is-active');
-        if (link.getAttribute('href') === href) {
+        if (link.getAttribute('href') === cleanHref) {
           link.classList.add('is-active');
         }
       });
@@ -674,18 +675,24 @@ function initScrollReveals() {
     return;
   }
 
-  /* ── Kinetic Typography ── */
+  /* ── Kinetic Typography (W1-06: preserve <br> tags so adjacent words never glue together) ── */
   document.querySelectorAll('[data-reveal="words"]').forEach(el => {
     if (el._revealBound) return;
     el._revealBound = true;
 
-    const text = el.textContent.trim();
-    const words = text.split(/\s+/);
-    el.innerHTML = words.map((w, i) =>
-      `<span class="reveal-mask" style="display:inline-block;overflow:hidden;vertical-align:bottom;">` +
-      `<span class="reveal-word" style="transition-delay:${i * STAGGER_WORD}ms">${w}</span>` +
-      `</span>`
-    ).join(' ');
+    const lines = el.innerHTML.split(/<br\s*\/?>/i);
+    let idx = 0;
+    el.innerHTML = lines.map(line => {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = line;
+      const words = tmp.textContent.trim().split(/\s+/).filter(Boolean);
+      return words.map(w => {
+        const delay = idx++ * STAGGER_WORD;
+        return `<span class="reveal-mask" style="display:inline-block;overflow:hidden;vertical-align:bottom;">` +
+               `<span class="reveal-word" style="transition-delay:${delay}ms">${w}</span>` +
+               `</span>`;
+      }).join(' ');
+    }).join('<br/>');
   });
 
   document.querySelectorAll('[data-reveal="chars"]').forEach(el => {
@@ -762,73 +769,115 @@ function initMarquee() {
 }
 
 /* ═══════════════════════════════════════════════════════════
-   8. TREATMENT CALCULATOR
-   - Toggle .is-selected on treatment cards
-   - Animate displayed total from old value → new value
-     over CALC_DURATION ms using rAF + easeOutQuart
+   8. TREATMENT CALCULATOR (W1-04: URL ?plan= handoff to booking.html)
    ═══════════════════════════════════════════════════════════ */
+const AURELIA_CATALOG = {
+  design:         { slug: 'design',         name: 'Digital Smile Design',          price: 3500,  weeks: 1, visits: 1, goal: 'design' },
+  whitening:      { slug: 'whitening',      name: 'Holistic Whitening Experience', price: 5000,  weeks: 1, visits: 2, goal: 'brighter' },
+  veneers:        { slug: 'veneers',        name: 'Mastercrafted Veneers',         price: 28000, weeks: 2, visits: 3, goal: 'veneers' },
+  reconstruction: { slug: 'reconstruction', name: 'Full-Mouth Reconstruction',     price: 60000, weeks: 8, visits: 5, goal: 'full' }
+};
+
+function summarizeAureliaTimeline(items) {
+  if (!items || !items.length) return '';
+  const totalWeeks = items.reduce((s, it) => s + (it.weeks || 1), 0);
+  const totalVisits = items.reduce((s, it) => s + (it.visits || 1), 0);
+  return `Est. ${totalWeeks} ${totalWeeks === 1 ? 'week' : 'weeks'} · ${totalVisits} ${totalVisits === 1 ? 'visit' : 'visits'}`;
+}
+
 function initCalculator() {
   const cards = document.querySelectorAll('.treatment-card');
   const bar   = document.querySelector('.calculator-bar');
   const amountEl = document.querySelector('.calculator-bar__amount');
+  const ctaLink  = document.querySelector('.calculator-bar__cta');
+  const finLink  = document.getElementById('calc-financing-cta');
 
   if (!cards.length || !bar || !amountEl) return;
 
   let currentTotal = 0;
   let animRafId    = null;
 
-  /* Easing fn: easeOutQuart */
   function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+  function formatCurrency(n) { return '$' + n.toLocaleString('en-US'); }
 
-  /* Animated number counter */
   function animateTo(from, to) {
     if (animRafId) cancelAnimationFrame(animRafId);
     const startTime = performance.now();
-
     function tick(now) {
-      const elapsed  = now - startTime;
+      const elapsed  = Math.max(0, now - startTime);
       const progress = Math.min(elapsed / CALC_DURATION, 1);
-      const eased    = easeOutQuart(progress);
-      const value    = Math.round(from + (to - from) * eased);
-
+      const value    = Math.round(from + (to - from) * easeOutQuart(progress));
       amountEl.textContent = formatCurrency(value);
-
       if (progress < 1) {
         animRafId = requestAnimationFrame(tick);
       } else {
         currentTotal = to;
       }
     }
-
     animRafId = requestAnimationFrame(tick);
   }
 
-  function formatCurrency(n) {
-    return '$' + n.toLocaleString('en-US');
-  }
-
-  function recalculate() {
+  function recalculate(instant = false) {
     let total = 0;
+    const slugs = [];
+    const chosenItems = [];
     cards.forEach(card => {
       if (card.classList.contains('is-selected')) {
         total += Number(card.dataset.price || 0);
+        if (card.dataset.slug) {
+          slugs.push(card.dataset.slug);
+          if (AURELIA_CATALOG[card.dataset.slug]) chosenItems.push(AURELIA_CATALOG[card.dataset.slug]);
+        }
       }
     });
+    const scheduleMeta = document.getElementById('calc-schedule-meta');
+    if (scheduleMeta) {
+      scheduleMeta.textContent = chosenItems.length
+        ? summarizeAureliaTimeline(chosenItems)
+        : 'Select protocols above to see duration & visits';
+    }
+    const nextHref = slugs.length ? `booking.html?plan=${slugs.join(',')}` : 'booking.html';
+    if (ctaLink) ctaLink.setAttribute('href', nextHref);
+    if (finLink) finLink.setAttribute('href', nextHref);
+
     const oldTotal = currentTotal;
     const isVisible = total > 0;
     bar.classList.toggle('is-visible', isVisible);
     document.body.classList.toggle('has-calc-bar', isVisible);
-    if (total !== oldTotal) {
+    if (instant) {
+      currentTotal = total;
+      amountEl.textContent = formatCurrency(total);
+    } else if (total !== oldTotal) {
       animateTo(oldTotal, total);
     }
   }
 
+  // Restore selections if returning via ?plan=... (Change selection / Back)
+  const initialPlan = new URLSearchParams(window.location.search).get('plan');
+  if (initialPlan) {
+    const wanted = new Set(initialPlan.split(',').map(s => s.trim().toLowerCase()));
+    cards.forEach(card => {
+      if (card.dataset.slug && wanted.has(card.dataset.slug)) {
+        card.classList.add('is-selected');
+        card.setAttribute('aria-checked', 'true');
+      }
+    });
+    recalculate(true);
+  }
+
   cards.forEach(card => {
-    card.addEventListener('click', () => {
+    const toggle = () => {
       card.classList.toggle('is-selected');
       card.setAttribute('aria-checked', String(card.classList.contains('is-selected')));
       Cursor.refreshTarget(card);
       recalculate();
+    };
+    card.addEventListener('click', toggle);
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggle();
+      }
     });
   });
 }
@@ -1094,6 +1143,78 @@ function initBookingForm() {
   if (panels.length) {
     panels[0].classList.add('is-active');
     updateProgress(0);
+  }
+
+  // W1-04: Hydrate carried-over plan from ?plan=design,whitening
+  const planParam = new URLSearchParams(window.location.search).get('plan');
+  const items = planParam
+    ? planParam.split(',').map(s => AURELIA_CATALOG[s.trim().toLowerCase()]).filter(Boolean)
+    : [];
+  const planBox     = document.getElementById('selected-plan-box');
+  const planReview  = document.getElementById('selected-plan-review');
+  const planSuccess = document.getElementById('selected-plan-success');
+
+  if (items.length) {
+    const total = items.reduce((sum, it) => sum + it.price, 0);
+    const totalFmt = '$' + total.toLocaleString('en-US');
+    const timelineStr = summarizeAureliaTimeline(items);
+    const slugsStr = items.map(it => it.slug).join(',');
+    const rowsHtml = items.map(it =>
+      `<li class="plan-summary-card__row"><span>${it.name}</span><strong>$${it.price.toLocaleString('en-US')}</strong></li>`
+    ).join('');
+    const cardHtml = (showEdit) => `
+      <div class="plan-summary-card__head">
+        <div>
+          <span class="plan-summary-card__title">Your plan</span>
+          <div style="font-size:12.5px;color:#57504A;margin-top:2px;">${timelineStr}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="plan-print-btn" style="min-height:36px;padding:5px 13px;font-size:12px;" onclick="window.print()">Print plan</button>
+          ${showEdit ? `<a class="plan-summary-card__edit" href="treatments.html?plan=${encodeURIComponent(slugsStr)}">Change selection</a>` : ''}
+        </div>
+      </div>
+      <ul class="plan-summary-card__list">${rowsHtml}</ul>
+      <div class="plan-summary-card__total"><span>Estimated total &middot; ${timelineStr}</span><span>${totalFmt}</span></div>
+    `;
+    if (planBox)     { planBox.innerHTML = cardHtml(true);  planBox.hidden = false; }
+    if (planReview)  { planReview.innerHTML = cardHtml(true); planReview.hidden = false; }
+    if (planSuccess) { planSuccess.innerHTML = cardHtml(false); planSuccess.hidden = false; }
+
+    // Pre-check matching goals on Step 2
+    const goalSet = new Set(items.map(it => it.goal));
+    goalChips.forEach(chip => {
+      if (goalSet.has(chip.dataset.goal) && !chip.classList.contains('is-selected')) {
+        chip.classList.add('is-selected');
+        chip.setAttribute('aria-checked', 'true');
+        const icon = chip.querySelector('.goal-chip__icon');
+        if (icon) {
+          icon.innerHTML = `<svg width="12" height="9" viewBox="0 0 12 9" fill="none"><path d="M1 4l3.5 3.5L11 1" stroke="#FDFCF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+        }
+      }
+    });
+
+    // Pre-select matching Investment Range on Step 3
+    let budgetVal = '3500-10000';
+    if (total >= 60000) budgetVal = '60000+';
+    else if (total >= 30000) budgetVal = '30000-60000';
+    else if (total >= 10000) budgetVal = '10000-30000';
+    const budgetWrap = form.querySelector('.luxury-select-wrap[data-select-name="budget"]');
+    if (budgetWrap) {
+      const opt = budgetWrap.querySelector(`.luxury-select-option[data-value="${budgetVal}"]`);
+      const triggerText = budgetWrap.querySelector('.luxury-select-trigger__text');
+      const triggerBtn  = budgetWrap.querySelector('.luxury-select-trigger');
+      const hiddenSel   = budgetWrap.querySelector('select.luxury-select-hidden');
+      if (opt && triggerText && triggerBtn) {
+        triggerText.textContent = opt.textContent;
+        triggerBtn.classList.add('has-value');
+        if (hiddenSel) hiddenSel.value = budgetVal;
+        budgetWrap.querySelectorAll('.luxury-select-option').forEach(o => {
+          const isMatch = o === opt;
+          o.classList.toggle('is-selected', isMatch);
+          o.setAttribute('aria-selected', String(isMatch));
+        });
+      }
+    }
   }
 }
 

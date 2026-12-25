@@ -613,34 +613,9 @@
   }
 
   function initCounters() {
-    const counters = document.querySelectorAll('[data-counter]');
-    if (!counters.length) return;
-    const run = (el) => {
-      const target = parseFloat(el.dataset.counter);
-      const isFloat = target % 1 !== 0;
-      const start = performance.now();
-      const dur = 1400;
-      const step = (now) => {
-        const p = Math.min((now - start) / dur, 1);
-        const ease = 1 - Math.pow(1 - p, 3);
-        const val = target * ease;
-        el.textContent = isFloat ? val.toFixed(1) : Math.round(val).toLocaleString('en-US');
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    };
-    if (REDUCED || !('IntersectionObserver' in window)) {
-      counters.forEach((el) => { el.textContent = el.dataset.counter; });
-      return;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        run(entry.target);
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.4 });
-    counters.forEach((el) => io.observe(el));
+    // W1-03: Authoritative numbers are already rendered in HTML; skip animated count-up
+    // so intermediate/negative values (-435, 2.7/5) can never flash on first paint.
+    return;
   }
 
   function initXRayCards() {

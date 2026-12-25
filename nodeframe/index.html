@@ -7,7 +7,14 @@
   <title>Nodeframe — Offline-First Spatial Canvas Workspace</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4.5' fill='%23111019'/%3E%3Cg fill='none' stroke='%23A78BFA' stroke-width='1.6'%3E%3Crect x='3' y='3' width='5.5' height='5.5' rx='1.4'/%3E%3Crect x='11.5' y='11.5' width='5.5' height='5.5' rx='1.4'/%3E%3Cpath d='M8.5 5.75h3.5M5.75 8.5v4.25a2 2 0 0 0 2 2h3.75' stroke-width='1.4' stroke-linecap='round'/%3E%3C/g%3E%3Ccircle cx='14.25' cy='5.75' r='2.2' fill='%23A78BFA'/%3E%3C/svg%3E">
   <meta name="description" content="Zero-dependency Vanilla JavaScript spatial workspace with infinite node canvas, 12 modular productivity blocks, nested portals, Kanban board, Ctrl+K command palette, and offline IndexedDB persistence." />
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="/assets/fonts/inter.css">
+  <link rel="stylesheet" href="/assets/fonts/jetbrains-mono.css">
+  <link rel="stylesheet" href="styles.css?v=4">
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Nodeframe — Offline-First Spatial Canvas Workspace" />
+  <meta property="og:description" content="Zero-dependency vanilla JavaScript canvas app with wired blocks, Kanban board, Ctrl+K search, and IndexedDB auto-save." />
+  <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/nodeframe.jpg" />
 </head>
 
 <body>
@@ -32,21 +39,26 @@
     <button id="btn-add-node" class="tool-btn" type="button" title="Create a new note in the center of the view">
       <span class="tool-icon">&#10010;</span><span>New Node</span>
     </button>
-    <button id="btn-save" class="tool-btn" type="button"
+    <button id="btn-save" class="tool-btn tool-secondary" type="button"
       title="Export all workspaces and tasks to a JSON file">
       <span class="tool-icon">&#8595;</span><span>Export JSON</span>
     </button>
-    <button id="btn-load" class="tool-btn" type="button" title="Import workspaces from a JSON file">
+    <button id="btn-load" class="tool-btn tool-secondary" type="button" title="Import workspaces from a JSON file">
       <span class="tool-icon">&#8593;</span><span>Import JSON</span>
     </button>
-    <div class="tool-divider"></div>
-    <button id="btn-tour" class="tool-btn" type="button" title="Play a guided tour of this canvas">
+    <div class="tool-divider tool-secondary"></div>
+    <button id="btn-tour" class="tool-btn tool-secondary" type="button" title="Play a guided tour of this canvas">
       <span class="tool-icon">&#9654;</span><span>Play Tour</span>
     </button>
+    <button id="btn-load-500" class="tool-btn" type="button" title="Benchmark 500 wired nodes live"><span class="tool-icon">&#9889;</span><span>Load 500 nodes</span></button>
+    <div id="fps-badge" class="zoom-indicator" title="Live canvas frame rate" aria-live="off">60 fps</div>
     <button id="btn-reset-view" class="tool-btn" type="button" title="Fit and center the canvas view">
-      <span class="tool-icon">&#10226;</span><span>Fit View</span>
+      <span class="tool-icon">&#10226;</span><span>Fit all</span>
     </button>
-    <button id="btn-reset-demo-canvas" class="tool-btn" type="button" title="Restore the clean starter demo workspace (local only)">
+    <button id="btn-more-tools" class="tool-btn mobile-more-btn" type="button" aria-expanded="false" title="More canvas actions">
+      <span class="tool-icon">&#8943;</span><span>More</span>
+    </button>
+    <button id="btn-reset-demo-canvas" class="tool-btn tool-secondary" type="button" title="Restore the clean starter demo workspace (local only)">
       <span class="tool-icon">&#8634;</span><span>Reset Demo</span>
     </button>
     <div class="tool-divider"></div>
@@ -106,11 +118,44 @@
     </div>
   </div>
 
+  
+  <!-- Wave 2 (5.6): Collapsible Workspaces Sidebar on live canvas -->
+  <aside id="nf-ws-sidebar" class="glass-panel nf-ws-sidebar" aria-label="Workspaces sidebar" style="display:none;">
+    <div class="nf-ws-sidebar-head">
+      <span>Workspaces (5)</span>
+      <button type="button" id="nf-ws-toggle" class="tool-btn" style="padding:3px 8px;font-size:11px;" aria-expanded="true">&laquo;</button>
+    </div>
+    <div id="nf-ws-sidebar-list" class="nf-ws-sidebar-list"></div>
+  </aside>
+
+  <!-- Wave 2 (5.6): 3-Step Starter Hint Pill -->
+  <div id="nf-starter-hint" class="glass-panel nf-starter-hint" style="display:none;" role="status">
+    <span>Drag a block. Pull a wire. Press Ctrl+K.</span>
+    <button type="button" id="nf-hint-dismiss" aria-label="Dismiss hint">&times;</button>
+  </div>
+
+  <!-- Wave 2 (5.6): Mobile Reading Mode (ordered list following wires + top SVG mini-map) -->
+  <section id="nf-mobile-reader" class="nf-mobile-reader" hidden aria-label="Mobile linear workspace view">
+    <div class="nf-mr-head">
+      <div>
+        <div class="nf-mr-kicker">MOBILE READING VIEW</div>
+        <h2 id="nf-mr-title" style="margin:2px 0 0;font-size:18px;">Q1 SaaS Launch Plan</h2>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="nf-mr-canvas-btn" class="tool-btn">Canvas</button>
+        <button type="button" id="nf-mr-hub-btn" class="tool-btn">Hub</button>
+      </div>
+    </div>
+    <div id="nf-mr-minimap" class="nf-mr-minimap"></div>
+    <div id="nf-mr-list" class="nf-mr-list"></div>
+    <p class="nf-mr-note">Ordered by wire flow for phone reading. Edit blocks and pull wires on desktop or tap Canvas above.</p>
+  </section>
+
   <main id="dashboard" class="dashboard">
     <div class="dashboard-inner">
       <header class="dashboard-header">
         <div class="dashboard-brand-wrap">
-          <span class="brand dashboard-brand">
+          <h1 class="brand dashboard-brand" style="margin:0;font-size:inherit;">
             <svg class="brand-glyph" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true">
               <rect x="2" y="2" width="6" height="6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
               <rect x="12" y="12" width="6" height="6" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
@@ -118,7 +163,7 @@
               <path d="M8 5h4.6M5 8v5a2 2 0 0 0 2 2h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
             </svg>
             <span>Nodeframe</span>
-          </span>
+          </h1>
           <span class="dashboard-subtitle">Offline-First Spatial Canvas &bull; Vanilla JS &bull; IndexedDB</span>
         </div>
         <div class="dashboard-actions">
@@ -166,7 +211,8 @@
 
   <input type="file" id="file-input" accept="application/json,.json" />
 
-  <script src="app.js"></script>
+  <script src="app.js" defer></script>
+  <script src="w2-enhancements.js" defer></script>
 </body>
 
 </html>

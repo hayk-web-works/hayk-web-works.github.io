@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Apply for a private consultation at Aurelia Smile Atelier. Our three-step intake process ensures every client receives the full measure of our attention." />
-  <meta name="theme-color" content="#FDFCF8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Private Consultation | Aurelia Smile Atelier</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1514'/%3E%3Cpath d='M9.5 24 16 8l6.5 16M12.2 18.6h7.6' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  <noscript><link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  </noscript>
   <link rel="stylesheet" href="luxury.css?v=12" />
 </head>
 <body>
@@ -27,7 +28,7 @@
   
 
   <div class="concept-bar" role="region" aria-label="Concept site notice">
-    Concept site &middot; a fictional business designed by Engineering Portfolio to show our work
+    Concept site &middot; a fictional business designed by Hayk S., two-person web studio to show our work
   </div>
 
   <!-- NAV -->
@@ -117,6 +118,7 @@
           </div>
 
           <!-- ─── FORM PANELS ─── -->
+          <div id="selected-plan-box" class="plan-summary-card" hidden aria-live="polite"></div>
           <form id="booking-form" novalidate aria-label="Private consultation application form">
             <div class="form-panels" id="form-panels" style="min-height:380px;">
 
@@ -257,6 +259,7 @@
                 <h2 id="panel-3-heading" style="font-family:var(--font-display);font-size:var(--text-lg);font-weight:500;margin-bottom:var(--space-5);color:var(--espresso);">
                   Protocol Preferences
                 </h2>
+                <div id="selected-plan-review" class="plan-summary-card" hidden></div>
 
                 <div class="field-group">
                   <div class="field">
@@ -348,6 +351,7 @@
             <p class="body-base" style="max-width:380px;margin:0 auto var(--space-6);">
               Thank you. A member of our Atelier team will contact you personally within 24 hours to arrange your consultation.
             </p>
+            <div id="selected-plan-success" class="plan-summary-card" style="text-align:left;max-width:420px;margin:0 auto var(--space-6);" hidden></div>
             <a href="index.html" class="btn-gold btn-magnetic" data-cursor="Home">
               <span class="btn-magnetic__text">Return to the Atelier</span>
             </a>

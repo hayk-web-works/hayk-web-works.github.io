@@ -4,13 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Aurelia Smile Atelier client results — before and after gallery showcasing mastercrafted veneers, full-mouth reconstructions, and smile transformations in Beverly Hills." />
-  <meta name="theme-color" content="#FDFCF8" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Client Results | Aurelia Smile Atelier</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A1514'/%3E%3Cpath d='M9.5 24 16 8l6.5 16M12.2 18.6h7.6' fill='none' stroke='%23D4AF37' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" /></noscript>
+  <link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  <noscript><link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  </noscript>
   <link rel="stylesheet" href="luxury.css?v=12" />
 </head>
 <body>
@@ -27,7 +28,7 @@
   
 
   <div class="concept-bar" role="region" aria-label="Concept site notice">
-    Concept site &middot; a fictional business designed by Engineering Portfolio to show our work
+    Concept site &middot; a fictional business designed by Hayk S., two-person web studio to show our work
   </div>
 
   <!-- NAV -->
@@ -107,125 +108,89 @@
       </div>
     </section>
 
-    <!-- ═══ BEFORE / AFTER GALLERY ═══ -->
+        <!-- ═══ BEFORE / AFTER INTERACTIVE ILLUSTRATIONS ═══ -->
     <section class="section" aria-labelledby="gallery-heading">
       <div class="container">
         <div class="section-header section-header--center">
-          <span class="eyebrow fade-up">Before &amp; After</span>
+          <span class="eyebrow fade-up">Before &amp; After Studies</span>
           <div class="divider-gold fade-up" style="margin:var(--space-3) auto;transition-delay:60ms;"></div>
           <h2 id="gallery-heading" class="display-md fade-up" style="transition-delay:120ms;">
-            Transformations That Defy Expectation.
+            Four Clinical Proportion Studies.
           </h2>
+          <p class="body-base" style="max-width:580px;margin:10px auto 0;color:var(--espresso-muted);">
+            Drag any slider to inspect edge proportion, shade translucency, and symmetry. Illustrations drawn for this concept; real patient outcomes vary.
+          </p>
         </div>
 
-        <div class="gallery-grid" data-stagger="80" data-stagger-target=".gallery-item">
-
-          <!-- Item 1 -->
-          <div class="gallery-item scale-up" style="transition-delay:0ms;" tabindex="0" role="img" aria-label="Full-mouth reconstruction — Client D.V., Sample case">
-            <img
-              src="images/Full-Mouth-Reconstruction.webp"
-              alt="Radiant full-mouth reconstruction result showing perfectly aligned white teeth"
-              width="600" height="750"
-              loading="lazy"
-            />
-            <div class="gallery-item__overlay">
-              <div>
-                <p class="gallery-item__caption">Full-Mouth Reconstruction</p>
-                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client D.V.</p>
-                <p class="gallery-item__sample">Sample case</p>
-              </div>
+        <div class="ba-grid">
+          <article class="ba-card">
+            <div class="ba-stage">  <span class="ba-badge ba-badge--left">Before</span>  <span class="ba-badge ba-badge--right">After</span>  <div class="ba-layer">    <svg viewBox="0 0 480 300" role="img" aria-label="Before illustration showing worn uneven central tooth edges">      <defs>        <linearGradient id="gumB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7A7A0"/><stop offset="100%" stop-color="#C28D86"/></linearGradient>        <linearGradient id="enB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6DEC8"/><stop offset="70%" stop-color="#DDD2B4"/><stop offset="100%" stop-color="#CFC19E"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#F3F3F0"/>      <path d="M0,0 H480 V120 Q240,152 0,120 Z" fill="url(#gumB)"/>      <path d="M0,300 H480 V222 Q240,198 0,222 Z" fill="#C99790" opacity="0.55"/>      <g fill="url(#enB)" stroke="#B8AA8B" stroke-width="1.4"><rect x="66" y="106" width="54" height="90" rx="14"/><rect x="124" y="108" width="54" height="96" rx="13"/><path d="M182,110 h54 v88 l-16,10 l-18,-6 l-20,6 z"/><path d="M244,110 h54 v82 l-18,12 l-18,-5 l-18,4 z"/><rect x="302" y="108" width="54" height="95" rx="13"/><rect x="360" y="106" width="54" height="88" rx="14"/></g>    </svg>  </div>  <div class="ba-layer ba-after">    <svg viewBox="0 0 480 300" role="img" aria-label="After illustration showing restored porcelain veneer edge proportion">      <defs>        <linearGradient id="gumA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DFB2AA"/><stop offset="100%" stop-color="#CE9A92"/></linearGradient>        <linearGradient id="enA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="72%" stop-color="#F7F5EE"/><stop offset="100%" stop-color="#EBE6D9"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#FFFFFF"/>      <path d="M0,0 H480 V112 Q240,136 0,112 Z" fill="url(#gumA)"/>      <path d="M0,300 H480 V228 Q240,208 0,228 Z" fill="#D5A69E" opacity="0.5"/>      <g fill="url(#enA)" stroke="#D5CFC1" stroke-width="1.3"><rect x="66" y="102" width="54" height="106" rx="16"/><rect x="124" y="102" width="54" height="110" rx="16"/><rect x="182" y="100" width="56" height="118" rx="16"/><rect x="242" y="100" width="56" height="118" rx="16"/><rect x="302" y="102" width="54" height="110" rx="16"/><rect x="360" y="102" width="54" height="106" rx="16"/></g><g fill="#FFFFFF" opacity="0.65"><rect x="193" y="114" width="12" height="58" rx="6"/><rect x="253" y="114" width="12" height="58" rx="6"/></g>    </svg>  </div>  <div class="ba-divider"></div></div>
+            <div class="ba-controls">
+              <input type="range" min="10" max="90" value="50" class="js-ba-range" aria-label="Compare Worn Edge Restoration before and after" />
+              <h3 class="ba-title">01 · Incisal Edge &amp; Wear Restoration</h3>
+              <p class="ba-cap">0.3mm hand-layered feldspathic veneers restoring natural central length. Illustration drawn for this concept.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Item 2 -->
-          <div class="gallery-item scale-up" style="transition-delay:80ms;" tabindex="0" role="img" aria-label="Mastercrafted veneers — Client C.M., Sample case">
-            <img
-              src="images/radiant-natural-veneer-portrait.webp"
-              alt="Radiant natural porcelain veneer smile in soft Beverly Hills daylight"
-              style="object-position:50% 24%;"
-              width="600" height="750"
-              loading="lazy"
-            />
-            <div class="gallery-item__overlay">
-              <div>
-                <p class="gallery-item__caption">Mastercrafted Veneers</p>
-                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client C.M. — 10 Feldspathic Veneers</p>
-                <p class="gallery-item__sample">Sample case</p>
-              </div>
+          <article class="ba-card">
+            <div class="ba-stage">  <span class="ba-badge ba-badge--left">Before</span>  <span class="ba-badge ba-badge--right">After</span>  <div class="ba-layer">    <svg viewBox="0 0 480 300" role="img" aria-label="Before illustration showing central spacing between upper front teeth">      <defs>        <linearGradient id="gumB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7A7A0"/><stop offset="100%" stop-color="#C28D86"/></linearGradient>        <linearGradient id="enB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6DEC8"/><stop offset="70%" stop-color="#DDD2B4"/><stop offset="100%" stop-color="#CFC19E"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#F3F3F0"/>      <path d="M0,0 H480 V120 Q240,152 0,120 Z" fill="url(#gumB)"/>      <path d="M0,300 H480 V222 Q240,198 0,222 Z" fill="#C99790" opacity="0.55"/>      <g fill="url(#enB)" stroke="#B8AA8B" stroke-width="1.4"><rect x="62" y="106" width="52" height="104" rx="14"/><rect x="118" y="106" width="50" height="106" rx="14"/><rect x="172" y="104" width="54" height="112" rx="15"/><rect x="254" y="104" width="54" height="112" rx="15"/><rect x="312" y="106" width="50" height="106" rx="14"/><rect x="366" y="106" width="52" height="104" rx="14"/></g>    </svg>  </div>  <div class="ba-layer ba-after">    <svg viewBox="0 0 480 300" role="img" aria-label="After illustration showing balanced midline spacing closure">      <defs>        <linearGradient id="gumA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DFB2AA"/><stop offset="100%" stop-color="#CE9A92"/></linearGradient>        <linearGradient id="enA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="72%" stop-color="#F7F5EE"/><stop offset="100%" stop-color="#EBE6D9"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#FFFFFF"/>      <path d="M0,0 H480 V112 Q240,136 0,112 Z" fill="url(#gumA)"/>      <path d="M0,300 H480 V228 Q240,208 0,228 Z" fill="#D5A69E" opacity="0.5"/>      <g fill="url(#enA)" stroke="#D5CFC1" stroke-width="1.3"><rect x="64" y="102" width="54" height="108" rx="15"/><rect x="121" y="102" width="55" height="110" rx="15"/><rect x="180" y="100" width="58" height="118" rx="16"/><rect x="242" y="100" width="58" height="118" rx="16"/><rect x="304" y="102" width="55" height="110" rx="15"/><rect x="362" y="102" width="54" height="108" rx="15"/></g><g fill="#FFFFFF" opacity="0.65"><rect x="192" y="116" width="12" height="60" rx="6"/><rect x="254" y="116" width="12" height="60" rx="6"/></g>    </svg>  </div>  <div class="ba-divider"></div></div>
+            <div class="ba-controls">
+              <input type="range" min="10" max="90" value="50" class="js-ba-range" aria-label="Compare Diastema Proportion Closure before and after" />
+              <h3 class="ba-title">02 · Midline Spacing &amp; Golden Proportion</h3>
+              <p class="ba-cap">Conservative porcelain additions widening lateral balance without bulky contours. Illustration drawn for this concept.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Item 3 -->
-          <div class="gallery-item scale-up" style="transition-delay:160ms;" tabindex="0" role="img" aria-label="Holistic whitening — Client R.T., Sample case">
-            <img
-              src="images/macro-lips-white-teeth-smile.webp"
-              alt="Luminous bright smile after six-session holistic whitening protocol"
-              width="600" height="750"
-              loading="lazy"
-            />
-            <div class="gallery-item__overlay">
-              <div>
-                <p class="gallery-item__caption">Holistic Whitening</p>
-                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client R.T. — Six-Session Programme</p>
-                <p class="gallery-item__sample">Sample case</p>
-              </div>
+          <article class="ba-card">
+            <div class="ba-stage">  <span class="ba-badge ba-badge--left">Before</span>  <span class="ba-badge ba-badge--right">After</span>  <div class="ba-layer">    <svg viewBox="0 0 480 300" role="img" aria-label="Before illustration showing deep horizontal enamel banding">      <defs>        <linearGradient id="gumB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7A7A0"/><stop offset="100%" stop-color="#C28D86"/></linearGradient>        <linearGradient id="enB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6DEC8"/><stop offset="70%" stop-color="#DDD2B4"/><stop offset="100%" stop-color="#CFC19E"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#F3F3F0"/>      <path d="M0,0 H480 V120 Q240,152 0,120 Z" fill="url(#gumB)"/>      <path d="M0,300 H480 V222 Q240,198 0,222 Z" fill="#C99790" opacity="0.55"/>      <g fill="#D7C79E" stroke="#AA9970" stroke-width="1.4"><rect x="66" y="104" width="54" height="108" rx="15"/><rect x="124" y="104" width="54" height="110" rx="15"/><rect x="182" y="102" width="56" height="116" rx="16"/><rect x="242" y="102" width="56" height="116" rx="16"/><rect x="302" y="104" width="54" height="110" rx="15"/><rect x="360" y="104" width="54" height="108" rx="15"/></g><line x1="66" y1="154" x2="414" y2="154" stroke="#B7A376" stroke-width="8" opacity="0.45"/>    </svg>  </div>  <div class="ba-layer ba-after">    <svg viewBox="0 0 480 300" role="img" aria-label="After illustration showing natural B1 translucent shade">      <defs>        <linearGradient id="gumA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DFB2AA"/><stop offset="100%" stop-color="#CE9A92"/></linearGradient>        <linearGradient id="enA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="72%" stop-color="#F7F5EE"/><stop offset="100%" stop-color="#EBE6D9"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#FFFFFF"/>      <path d="M0,0 H480 V112 Q240,136 0,112 Z" fill="url(#gumA)"/>      <path d="M0,300 H480 V228 Q240,208 0,228 Z" fill="#D5A69E" opacity="0.5"/>      <g fill="url(#enA)" stroke="#D5CFC1" stroke-width="1.3"><rect x="66" y="102" width="54" height="108" rx="15"/><rect x="124" y="102" width="54" height="110" rx="15"/><rect x="182" y="100" width="56" height="118" rx="16"/><rect x="242" y="100" width="56" height="118" rx="16"/><rect x="302" y="102" width="54" height="110" rx="15"/><rect x="360" y="102" width="54" height="108" rx="15"/></g><g fill="#FFFFFF" opacity="0.7"><rect x="194" y="114" width="13" height="62" rx="6"/><rect x="254" y="114" width="13" height="62" rx="6"/></g>    </svg>  </div>  <div class="ba-divider"></div></div>
+            <div class="ba-controls">
+              <input type="range" min="10" max="90" value="50" class="js-ba-range" aria-label="Compare Deep Shade Masking before and after" />
+              <h3 class="ba-title">03 · Deep Banding to Natural B1</h3>
+              <p class="ba-cap">Layered opaque core with translucent incisal halo fired in our ceramics lab. Illustration drawn for this concept.</p>
             </div>
-          </div>
+          </article>
 
-          <!-- Item 4 -->
-          <div class="gallery-item scale-up" style="transition-delay:0ms;" tabindex="0" role="img" aria-label="Digital smile design preview — Client A.K., Sample case">
-            <img
-              src="images/businessman-smile-modern-office.webp"
-              alt="Smiling bearded man in a charcoal blazer and open-collar white shirt seated in a modern glass-walled office holding a pen"
-              width="600" height="750"
-              loading="lazy"
-            />
-            <div class="gallery-item__overlay">
-              <div>
-                <p class="gallery-item__caption">Digital Smile Design</p>
-                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client A.K. — Design &amp; Execution</p>
-                <p class="gallery-item__sample">Sample case</p>
-              </div>
+          <article class="ba-card">
+            <div class="ba-stage">  <span class="ba-badge ba-badge--left">Before</span>  <span class="ba-badge ba-badge--right">After</span>  <div class="ba-layer">    <svg viewBox="0 0 480 300" role="img" aria-label="Before illustration showing uneven gumline zenith levels">      <defs>        <linearGradient id="gumB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D7A7A0"/><stop offset="100%" stop-color="#C28D86"/></linearGradient>        <linearGradient id="enB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#E6DEC8"/><stop offset="70%" stop-color="#DDD2B4"/><stop offset="100%" stop-color="#CFC19E"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#F3F3F0"/>      <path d="M0,0 H480 V120 Q240,152 0,120 Z" fill="url(#gumB)"/>      <path d="M0,300 H480 V222 Q240,198 0,222 Z" fill="#C99790" opacity="0.55"/>      <g fill="url(#enB)" stroke="#B8AA8B" stroke-width="1.4"><rect x="66" y="116" width="54" height="96" rx="14"/><rect x="124" y="98" width="54" height="112" rx="14"/><rect x="182" y="112" width="56" height="102" rx="14"/><rect x="242" y="100" width="56" height="114" rx="14"/><rect x="302" y="114" width="54" height="100" rx="14"/><rect x="360" y="104" width="54" height="108" rx="14"/></g>    </svg>  </div>  <div class="ba-layer ba-after">    <svg viewBox="0 0 480 300" role="img" aria-label="After illustration showing level gingival architecture and harmony">      <defs>        <linearGradient id="gumA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#DFB2AA"/><stop offset="100%" stop-color="#CE9A92"/></linearGradient>        <linearGradient id="enA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="72%" stop-color="#F7F5EE"/><stop offset="100%" stop-color="#EBE6D9"/></linearGradient>      </defs>      <rect width="480" height="300" fill="#FFFFFF"/>      <path d="M0,0 H480 V112 Q240,136 0,112 Z" fill="url(#gumA)"/>      <path d="M0,300 H480 V228 Q240,208 0,228 Z" fill="#D5A69E" opacity="0.5"/>      <g fill="url(#enA)" stroke="#D5CFC1" stroke-width="1.3"><rect x="66" y="102" width="54" height="108" rx="15"/><rect x="124" y="102" width="54" height="110" rx="15"/><rect x="182" y="100" width="56" height="118" rx="16"/><rect x="242" y="100" width="56" height="118" rx="16"/><rect x="302" y="102" width="54" height="110" rx="15"/><rect x="360" y="102" width="54" height="108" rx="15"/></g><g fill="#FFFFFF" opacity="0.65"><rect x="193" y="114" width="12" height="58" rx="6"/><rect x="253" y="114" width="12" height="58" rx="6"/></g>    </svg>  </div>  <div class="ba-divider"></div></div>
+            <div class="ba-controls">
+              <input type="range" min="10" max="90" value="50" class="js-ba-range" aria-label="Compare Gumline and Symmetry Alignment before and after" />
+              <h3 class="ba-title">04 · Gingival Zenith &amp; Arch Symmetry</h3>
+              <p class="ba-cap">Laser gingival leveling paired with six matched ceramic veneers. Illustration drawn for this concept.</p>
             </div>
-          </div>
+          </article>
+        </div>
 
-          <!-- Item 5 -->
-          <div class="gallery-item scale-up" style="transition-delay:80ms;" tabindex="0" role="img" aria-label="Veneers and whitening combination — Client L.S., Sample case">
-            <img
-              src="images/elegant-woman-laughing-bright-white-smile.webp"
-              alt="Veneer and whitening combination case showing natural-looking bright smile"
-              width="600" height="750"
-              loading="lazy"
-            />
-            <div class="gallery-item__overlay">
-              <div>
-                <p class="gallery-item__caption">Veneers &amp; Whitening</p>
-                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client L.S. — Combination Protocol</p>
-                <p class="gallery-item__sample">Sample case</p>
-              </div>
-            </div>
+        <!-- Strictly 2 model portraits across the whole Aurelia concept -->
+        <div style="margin-top:48px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:16px;">
+            <h3 class="display-sm" style="margin:0;">Atelier Portraits</h3>
+            <span class="body-sm" style="color:var(--espresso-muted);">Model photos, not patients.</span>
           </div>
-
-          <!-- Item 6 -->
-          <div class="gallery-item scale-up" style="transition-delay:160ms;" tabindex="0" role="img" aria-label="Full-mouth reconstruction — Client M.K., Sample case">
-            <img
-              src="images/senior-maperfec-teeth-healthy-smile.webp"
-              alt="Complete smile transformation from full-mouth reconstruction programme"
-              width="600" height="750"
-              loading="lazy"
-            />
-            <div class="gallery-item__overlay">
-              <div>
-                <p class="gallery-item__caption">Full-Mouth Reconstruction</p>
-                <p style="color:rgba(253,252,248,0.72);font-size:var(--text-xs);letter-spacing:0.15em;text-transform:uppercase;margin-top:4px;">Client M.K. — Complete Protocol</p>
-                <p class="gallery-item__sample">Sample case</p>
-              </div>
-            </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+            <figure style="margin:0;border:1px solid #DFDFD8;border-radius:12px;overflow:hidden;background:#FFFFFF;">
+              <img src="images/radiant-natural-veneer-portrait.webp" alt="Editorial portrait in soft daylight" width="600" height="750" style="width:100%;height:340px;object-fit:cover;object-position:50% 24%;" loading="lazy" />
+              <figcaption style="padding:12px 14px;font-size:13px;color:#524B47;">Natural B1 porcelain translucency mood study &middot; Model photo, not a patient.</figcaption>
+            </figure>
+            <figure style="margin:0;border:1px solid #DFDFD8;border-radius:12px;overflow:hidden;background:#FFFFFF;">
+              <img src="images/womanatspaglowingskin.webp" alt="Calm studio portrait in natural white lighting" width="800" height="560" style="width:100%;height:340px;object-fit:cover;object-position:50% 22%;" loading="lazy" />
+              <figcaption style="padding:12px 14px;font-size:13px;color:#524B47;">Soft enamel luminosity mood study &middot; Model photo, not a patient.</figcaption>
+            </figure>
           </div>
-
         </div>
       </div>
     </section>
+    <script>
+      document.addEventListener('input', function(e) {
+        if (!e.target.classList || !e.target.classList.contains('js-ba-range')) return;
+        var card = e.target.closest('.ba-card');
+        if (!card) return;
+        var v = Number(e.target.value);
+        var after = card.querySelector('.ba-after');
+        var div = card.querySelector('.ba-divider');
+        if (after) after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+        if (div) div.style.left = v + '%';
+      });
+    </script>
 
     <!-- ═══ PROCESS TIMELINE ═══ -->
     <section class="section" style="background:var(--warm-cream);" aria-labelledby="process-heading">
@@ -250,7 +215,7 @@
               </div>
               <div style="padding-top:6px;">
                 <h3 class="display-sm" style="margin-bottom:var(--space-2);">Private Atelier Consultation</h3>
-                <p class="body-base">A 90-minute, white-glove session with Dr. Marchand and the lead ceramicist. We photograph, scan, and analyse. No pressure. No upselling.</p>
+                <p class="body-base">A 90-minute, white-glove session with Dr. Marchand and the lead ceramicist. We photograph, scan, and analyze. No pressure. No upselling.</p>
               </div>
             </div>
 
@@ -260,7 +225,7 @@
               </div>
               <div style="padding-top:6px;">
                 <h3 class="display-sm" style="margin-bottom:var(--space-2);">Digital Smile Design Session</h3>
-                <p class="body-base">Facial mapping, digital rendering, and wax mock-up fitting. You approve every millimetre before we proceed.</p>
+                <p class="body-base">Facial mapping, digital rendering, and wax mock-up fitting. You approve every millimeter before we proceed.</p>
               </div>
             </div>
 

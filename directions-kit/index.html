@@ -1,374 +1,1333 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="editorial">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>One Content File, Three Homepage Directions — Editorial / SaaS / Warm</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3.5' fill='%23F6F3EC'/%3E%3Crect x='3.5' y='3.5' width='9' height='9' rx='2.5' fill='none' stroke='%237A5E3B' stroke-width='2'/%3E%3C/svg%3E">
-  <meta name="description" content="Modular 8-section rapid preview landing page starter driven by content.json with 3 switchable themes and bespoke architectural SVG diagrams." />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Fernhill Heating &amp; Air — Three Homepage Directions (Calm, Bold, Friendly)</title>
+  <meta name="description" content="One fictional heating and cooling company, one content set, three distinct homepage directions: Calm, Bold, and Friendly. Compare side by side with a live divider or switch between phone and desktop." />
+  <meta property="og:title" content="Fernhill Heating &amp; Air — Three Homepage Directions" />
+  <meta property="og:description" content="Compare Calm, Bold, and Friendly homepage directions side by side for a fictional US heating and air service business." />
+  <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/directions-kit.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  <link rel="stylesheet" href="/assets/fonts/libre-baskerville.css" />
+  <link rel="stylesheet" href="/assets/fonts/archivo.css" />
+  <link rel="stylesheet" href="/assets/fonts/bricolage-grotesque.css" />
+  <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono.css" />
+  <style>
+    :root {
+      --bar-bg: #18201C;
+      --bar-ink: #EEF2F0;
+      --bar-border: rgba(255,255,255,0.14);
+      --ui-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --ui-mono: 'IBM Plex Mono', ui-monospace, monospace;
+      --font-calm: 'Libre Baskerville', Georgia, serif;
+      --font-bold: 'Archivo', 'Inter', sans-serif;
+      --font-friendly: 'Bricolage Grotesque', 'Inter', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--ui-sans);
+      font-variant-numeric: lining-nums tabular-nums;
+      background: #ECEFE9;
+      color: #18201C;
+      line-height: 1.5;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; }
+
+    /* Top Concept & Control Bar */
+    .concept-strip {
+      background: #101614;
+      color: #DCE5E0;
+      font-size: 13px;
+      padding: 9px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .concept-strip a {
+      color: #9EE2BF;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    .control-bar {
+      background: var(--bar-bg);
+      color: var(--bar-ink);
+      border-bottom: 1px solid var(--bar-border);
+      padding: 12px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 600;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    body[data-active-dir="calm"] .control-bar {
+      --bar-bg: #EAE4D8;
+      --bar-ink: #23302B;
+      --bar-border: #D2C9B8;
+    }
+
+    body[data-active-dir="bold"] .control-bar {
+      --bar-bg: #0B1118;
+      --bar-ink: #F4F7FA;
+      --bar-border: #253344;
+    }
+
+    body[data-active-dir="friendly"] .control-bar {
+      --bar-bg: #F6E9D6;
+      --bar-ink: #1F4E5F;
+      --bar-border: #DECBB0;
+    }
+
+    .control-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-right: 4px;
+    }
+
+    .ctrl-btn {
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--bar-border);
+      background: transparent;
+      color: var(--bar-ink);
+      font-family: var(--ui-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ctrl-btn[aria-pressed="true"] {
+      background: var(--bar-ink);
+      color: var(--bar-bg);
+      border-color: var(--bar-ink);
+    }
+
+    body[data-active-dir="bold"] .ctrl-btn[aria-pressed="true"] {
+      background: #FFC02E;
+      color: #0F1720;
+      border-color: #FFC02E;
+    }
+
+    /* Stage Container (Desktop vs Phone Frame) */
+    .stage-outer {
+      padding: 20px 16px 32px;
+      transition: background 0.2s ease;
+    }
+
+    body[data-active-dir="calm"] .stage-outer { background: #E3DDD0; }
+    body[data-active-dir="bold"] .stage-outer { background: #090E14; }
+    body[data-active-dir="friendly"] .stage-outer { background: #F1E3CE; }
+
+    .stage-frame {
+      max-width: 1220px;
+      margin: 0 auto;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(10, 16, 20, 0.14);
+      transition: max-width 0.25s ease;
+    }
+
+    .stage-frame.is-phone {
+      max-width: 396px;
+      border: 3px solid rgba(15, 23, 32, 0.35);
+      border-radius: 26px;
+    }
+
+    /* Shared helpers inside directions */
+    .d-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .stage-frame.is-phone .d-wrap { padding: 0 16px; }
+
+    .mono { font-family: var(--ui-mono); font-variant-numeric: lining-nums tabular-nums; }
+
+    .d-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .price-pill {
+      display: inline-block;
+      font-family: var(--ui-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* =====================================================================
+       DIRECTION 1: CALM — Editorial, quiet craftsmanship, asymmetrical split
+       #F4F1EA bg, #23302B ink, #3F5F4C accent, Libre Baskerville + Inter
+       ===================================================================== */
+    .dir-calm {
+      background: #F4F1EA;
+      color: #23302B;
+      font-family: var(--ui-sans);
+    }
+
+    .dir-calm .c-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 20px 0;
+      border-bottom: 1px solid #D8D1C4;
+    }
+
+    .dir-calm .c-brand {
+      font-family: var(--font-calm);
+      font-size: 19px;
+      letter-spacing: -0.01em;
+    }
+
+    .dir-calm .c-nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13.5px;
+      color: #465750;
+    }
+
+    .dir-calm .c-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 40px;
+      padding: 44px 0 48px;
+      border-bottom: 1px solid #D8D1C4;
+      align-items: center;
+    }
+
+    .dir-calm h1, .dir-calm h2 {
+      font-family: var(--font-calm);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+    }
+
+    .dir-calm .c-hero h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+      line-height: 1.18;
+      margin: 12px 0 16px;
+    }
+
+    .dir-calm .c-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #3F5F4C;
+      font-weight: 700;
+    }
+
+    .dir-calm .c-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 10px 22px;
+      background: #23302B;
+      color: #F4F1EA;
+      border: 1px solid #23302B;
+      border-radius: 2px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .dir-calm .c-btn-sec {
+      background: transparent;
+      color: #23302B;
+      border-color: #9DA79F;
+    }
+
+    .dir-calm .c-tall-photo {
+      aspect-ratio: 4 / 3;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid #D8D1C4;
+    }
+
+    .dir-calm .c-sec {
+      padding: 42px 0;
+      border-bottom: 1px solid #D8D1C4;
+    }
+
+    .dir-calm .c-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 22px;
+    }
+
+    .dir-calm .c-row {
+      padding-top: 16px;
+      border-top: 1px solid #C8C0B2;
+    }
+
+    .dir-calm .c-row h3 {
+      font-family: var(--font-calm);
+      font-size: 18px;
+      font-weight: 400;
+      margin: 0 0 6px;
+    }
+
+    .dir-calm .c-photo-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .dir-calm .c-photo-box {
+      height: 230px;
+      border-radius: 2px;
+      overflow: hidden;
+      border: 1px solid #D8D1C4;
+    }
+
+    /* =====================================================================
+       DIRECTION 2: BOLD — Urgent dispatch command center, dark slate + gold
+       #0F1720 bg, #F4F7FA ink, #FFC02E gold accent, Archivo + Inter
+       ===================================================================== */
+    .dir-bold {
+      background: #0F1720;
+      color: #F4F7FA;
+      font-family: var(--ui-sans);
+    }
+
+    .dir-bold .b-urgent-strip {
+      background: #FFC02E;
+      color: #0F1720;
+      padding: 10px 24px;
+      font-family: var(--font-bold);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dir-bold .b-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+      border-bottom: 1px solid #243242;
+    }
+
+    .dir-bold .b-brand {
+      font-family: var(--font-bold);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+    }
+
+    .dir-bold .b-hero {
+      padding: 36px 0 32px;
+      border-bottom: 1px solid #243242;
+    }
+
+    .dir-bold h1, .dir-bold h2, .dir-bold h3 {
+      font-family: var(--font-bold);
+      letter-spacing: -0.02em;
+    }
+
+    .dir-bold .b-hero h1 {
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.02;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 10px 0 14px;
+      max-width: 18ch;
+    }
+
+    .dir-bold .b-hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+      align-items: end;
+    }
+
+    .dir-bold .b-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 10px 22px;
+      background: #FFC02E;
+      color: #0F1720;
+      border: 0;
+      border-radius: 4px;
+      font-family: var(--font-bold);
+      font-size: 14.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .dir-bold .b-btn-outline {
+      background: transparent;
+      color: #F4F7FA;
+      border: 1.5px solid #3C5068;
+    }
+
+    .dir-bold .b-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid #243242;
+      margin-top: 24px;
+    }
+
+    .dir-bold .b-metric {
+      padding: 16px;
+      border-right: 1px solid #243242;
+      background: #141F2B;
+    }
+
+    .dir-bold .b-metric:last-child { border-right: 0; }
+
+    .dir-bold .b-metric strong {
+      display: block;
+      font-family: var(--font-bold);
+      font-size: 22px;
+      color: #FFC02E;
+    }
+
+    .dir-bold .b-grid3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .dir-bold .b-card {
+      background: #162230;
+      border: 1px solid #293A4D;
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dir-bold .b-card-img { height: 155px; overflow: hidden; }
+    .dir-bold .b-card-body { padding: 16px; }
+    .dir-bold .b-sec { padding: 36px 0; border-bottom: 1px solid #243242; }
+
+    /* =====================================================================
+       DIRECTION 3: FRIENDLY — Neighborly rounded cards, centered hero + checklist
+       #FFF7EC bg, #1F4E5F deep teal, #B8421F rust accent, Bricolage Grotesque
+       ===================================================================== */
+    .dir-friendly {
+      background: #FFF7EC;
+      color: #1F4E5F;
+      font-family: var(--ui-sans);
+    }
+
+    .dir-friendly .f-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 0;
+    }
+
+    .dir-friendly .f-brand {
+      font-family: var(--font-friendly);
+      font-weight: 800;
+      font-size: 21px;
+      color: #1F4E5F;
+    }
+
+    .dir-friendly .f-hero {
+      text-align: center;
+      padding: 20px 0 34px;
+    }
+
+    .dir-friendly h1, .dir-friendly h2, .dir-friendly h3 {
+      font-family: var(--font-friendly);
+      letter-spacing: -0.02em;
+    }
+
+    .dir-friendly .f-hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.08;
+      margin: 10px auto 12px;
+      max-width: 19ch;
+      color: #163A47;
+    }
+
+    .dir-friendly .f-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 0;
+      background: #B8421F;
+      color: #FFF7EC;
+      font-family: var(--font-friendly);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .dir-friendly .f-btn-soft {
+      background: #FFFFFF;
+      color: #1F4E5F;
+      border: 1.5px solid #D7C6B0;
+    }
+
+    .dir-friendly .f-hero-frame {
+      margin: 24px auto 0;
+      max-width: 900px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid #EBDAC3;
+      height: 300px;
+    }
+
+    .dir-friendly .f-sec { padding: 34px 0; }
+
+    .dir-friendly .f-pill-cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .dir-friendly .f-card {
+      background: #FFFFFF;
+      border: 1.5px solid #EAD9C2;
+      border-radius: 22px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 112px minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .dir-friendly .f-card-thumb {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .dir-friendly .f-checklist {
+      background: #1F4E5F;
+      color: #FFF7EC;
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    /* =====================================================================
+       SPLIT DIVIDER COMPARISON MODE (Drag to compare two directions live!)
+       ===================================================================== */
+    .compare-panel {
+      background: #FFFFFF;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .compare-toolbar {
+      background: #141B19;
+      color: #EDF2EF;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+
+    .compare-toolbar select {
+      min-height: 38px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      border: 1px solid #41514B;
+      background: #1F2925;
+      color: #FFFFFF;
+      font-family: var(--ui-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .split-viewport {
+      position: relative;
+      height: 620px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .split-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .split-layer-right {
+      clip-path: inset(0 0 0 50%);
+    }
+
+    .split-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 4px;
+      margin-left: -2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.45), 0 0 16px rgba(0,0,0,0.4);
+      z-index: 20;
+      cursor: ew-resize;
+    }
+
+    .split-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      background: #141B19;
+      color: #FFFFFF;
+      border: 2px solid #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    }
+
+    .split-range-bar {
+      padding: 12px 18px;
+      background: #F4F6F5;
+      border-top: 1px solid #D6DEDA;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+    }
+
+    .split-range-bar input[type="range"] {
+      flex: 1;
+      min-height: 36px;
+      accent-color: #1F4E5F;
+    }
+
+    /* =====================================================================
+       COPY MY CHOICE BAR (No dead end)
+       ===================================================================== */
+    .choice-wrap {
+      max-width: 1220px;
+      margin: 0 auto 44px;
+      padding: 0 16px;
+    }
+
+    .choice-card {
+      background: #FFFFFF;
+      border: 1.5px solid #C8D2CC;
+      border-radius: 14px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+      gap: 20px;
+      align-items: center;
+    }
+
+    .choice-card h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+    }
+
+    .choice-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .choice-row select {
+      min-height: 42px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #BCC7C1;
+      background: #F7F9F8;
+      color: #18201C;
+      font-family: var(--ui-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .choice-preview {
+      background: #F3F6F4;
+      border: 1px solid #D3DDD7;
+      border-radius: 10px;
+      padding: 14px;
+      font-family: var(--ui-mono);
+      font-size: 13px;
+      color: #18201C;
+      margin-bottom: 10px;
+    }
+
+    .btn-copy-choice {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 9px;
+      border: 0;
+      background: #18201C;
+      color: #FFFFFF;
+      font-family: var(--ui-sans);
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy-choice:hover { background: #2A3831; }
+
+    /* Phone frame responsive adjustments inside container */
+    .stage-frame.is-phone .dir-calm .c-hero,
+    .stage-frame.is-phone .dir-calm .c-ledger,
+    .stage-frame.is-phone .dir-calm .c-photo-strip,
+    .stage-frame.is-phone .dir-bold .b-hero-grid,
+    .stage-frame.is-phone .dir-bold .b-metrics,
+    .stage-frame.is-phone .dir-bold .b-grid3,
+    .stage-frame.is-phone .dir-friendly .f-pill-cards,
+    .stage-frame.is-phone .dir-friendly .f-checklist {
+      grid-template-columns: 1fr;
+    }
+
+    .stage-frame.is-phone .dir-friendly .f-card {
+      grid-template-columns: 1fr;
+    }
+
+    .stage-frame.is-phone .dir-friendly .f-card-thumb {
+      width: 100%;
+      height: 140px;
+    }
+
+    @media (max-width: 860px) {
+      .dir-calm .c-hero,
+      .dir-calm .c-ledger,
+      .dir-calm .c-photo-strip,
+      .dir-bold .b-hero-grid,
+      .dir-bold .b-metrics,
+      .dir-bold .b-grid3,
+      .dir-friendly .f-pill-cards,
+      .dir-friendly .f-checklist,
+      .choice-card {
+        grid-template-columns: 1fr;
+      }
+      .dir-friendly .f-card { grid-template-columns: 1fr; }
+      .dir-friendly .f-card-thumb { width: 100%; height: 150px; }
+      .split-viewport { height: 500px; }
+    }
+
+    /* Demo Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 16, 14, 0.65);
+      z-index: 1300;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg[hidden] { display: none; }
+    .modal-panel {
+      background: #FFFFFF;
+      color: #18201C;
+      max-width: 460px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .modal-panel input, .modal-panel select {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 12px;
+      margin: 6px 0 12px;
+      border-radius: 8px;
+      border: 1.5px solid #BCC7C1;
+      font-family: var(--ui-sans);
+      font-size: 14px;
+    }
+  </style>
 </head>
-<body>
-  <div class="preview-ribbon" role="region" aria-label="Preview mode notice">
-    <span id="brand-badge">Preview Concept — Sample Data</span>
-    <div class="theme-switcher" role="group" aria-label="Preview theme selector">
-      <button type="button" class="th-btn active" data-set-theme="editorial">Editorial</button>
-      <button type="button" class="th-btn" data-set-theme="saas">SaaS</button>
-      <button type="button" class="th-btn" data-set-theme="warm">Warm</button>
+<body data-active-dir="calm">
+  <div class="concept-strip">
+    <span>Fictional heating &amp; air company (Fernhill Heating &amp; Air) &middot; Sample prices &amp; demo layouts</span>
+    <div style="display:flex;gap:16px;">
+      <a href="/">All 9 builds</a>
+      <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hayk S. on Upwork &rarr;</a>
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="wrap header-in">
-      <a class="brand-lockup" href="#top">
-        <span class="brand-mark" aria-hidden="true"></span>
-        <span id="brand-name" class="brand-title">Meridian Advisory</span>
-      </a>
-      <nav class="nav-menu" aria-label="Primary sections">
-        <a href="#standards">Standards</a>
-        <a href="#services">Services</a>
-        <a href="#estimator">Scope</a>
-        <a href="#faq">FAQ</a>
-        <button type="button" class="btn-solid js-open-modal">Preview Request</button>
-      </nav>
+  <!-- Direction / Compare / Viewport Control Bar -->
+  <div class="control-bar" role="region" aria-label="Homepage direction controls">
+    <div class="control-inner">
+      <div class="ctrl-group" role="group" aria-label="Select direction">
+        <span class="ctrl-lbl">Direction</span>
+        <button type="button" class="ctrl-btn" data-dir="calm" aria-pressed="true">Calm</button>
+        <button type="button" class="ctrl-btn" data-dir="bold" aria-pressed="false">Bold</button>
+        <button type="button" class="ctrl-btn" data-dir="friendly" aria-pressed="false">Friendly</button>
+        <button type="button" class="ctrl-btn" id="btn-compare" aria-pressed="false">Compare Split</button>
+      </div>
+
+      <div class="ctrl-group" role="group" aria-label="Viewport size">
+        <span class="ctrl-lbl">View</span>
+        <button type="button" class="ctrl-btn" id="btn-desktop" aria-pressed="true">Desktop</button>
+        <button type="button" class="ctrl-btn" id="btn-phone" aria-pressed="false">Phone (390px)</button>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main id="top">
-    <!-- 1. HERO -->
-    <section class="hero wrap">
-      <div class="eyebrow" id="brand-eyebrow">RAPID PREVIEW BLUEPRINT</div>
-      <h1 id="hero-title">Precision web craft that turns first visits into <em>qualified conversations.</em></h1>
-      <p class="hero-sub" id="hero-subtitle">Edit one JSON file, choose Editorial, SaaS, or Warm styling, and ship a custom, mobile-verified live preview link in 15 minutes.</p>
-      <div class="hero-actions">
-        <button type="button" class="btn-solid btn-lg js-open-modal" id="hero-cta-primary">Open Preview Request</button>
-        <a class="btn-outline btn-lg" href="#standards" id="hero-cta-secondary">Inspect Architecture</a>
-      </div>
-    </section>
+  <!-- MAIN PREVIEW STAGE -->
+  <main>
+    <div class="stage-outer">
+      <div class="stage-frame" id="stage-frame">
+        <!-- SINGLE DIRECTION VIEW -->
+        <div id="single-mount"></div>
 
-    <!-- 2. TRUST BAR -->
-    <section class="wrap">
-      <div class="trust-bar" id="trust-bar" style="min-height:92px;">
-        <div class="trust-item"><div class="trust-val">375px &ndash; 1440px</div><div class="trust-lbl">Zero-Overflow Responsive Grid</div></div>
-        <div class="trust-item"><div class="trust-val">0 deps</div><div class="trust-lbl">No Framework &middot; No Build Step</div></div>
-        <div class="trust-item"><div class="trust-val">3 Themes</div><div class="trust-lbl">Editorial &middot; SaaS &middot; Warm</div></div>
-        <div class="trust-item"><div class="trust-val">1 JSON</div><div class="trust-lbl">Single-File Copy Configuration</div></div>
-      </div>
-    </section>
+        <!-- SPLIT DIVIDER COMPARISON VIEW -->
+        <div id="compare-mount" class="compare-panel" hidden>
+          <div class="compare-toolbar">
+            <div>
+              <strong>Drag the divider to compare two layouts</strong>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+              <label>Left:
+                <select id="cmp-left" aria-label="Left direction">
+                  <option value="calm" selected>Calm</option>
+                  <option value="bold">Bold</option>
+                  <option value="friendly">Friendly</option>
+                </select>
+              </label>
+              <label>Right:
+                <select id="cmp-right" aria-label="Right direction">
+                  <option value="calm">Calm</option>
+                  <option value="bold" selected>Bold</option>
+                  <option value="friendly">Friendly</option>
+                </select>
+              </label>
+            </div>
+          </div>
 
-    <!-- 3. STANDARDS WITH 3 UNIQUE THEME-AWARE ARCHITECTURAL SVGS -->
-    <section id="standards" class="sec wrap">
-      <div class="eyebrow">ARCHITECTURAL STANDARDS</div>
-      <h2 class="sec-h">Built with <em>precision.</em></h2>
-      <div class="standards-grid" id="standards-grid"></div>
-    </section>
+          <div class="split-viewport" id="split-viewport">
+            <div class="split-layer" id="split-left"></div>
+            <div class="split-layer split-layer-right" id="split-right"></div>
+            <div class="split-handle" id="split-handle" role="separator" aria-label="Drag to compare directions" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0">
+              <div class="split-knob">&harr;</div>
+            </div>
+          </div>
 
-    <!-- 4. SERVICES -->
-    <section id="services" class="sec wrap">
-      <div class="eyebrow">DELIVERABLES</div>
-      <h2 class="sec-h">Focused <em>capabilities.</em></h2>
-      <div class="services-grid" id="services-grid"></div>
-    </section>
-
-    <!-- 5. PROCESS SCHEMATIC -->
-    <section id="process" class="sec wrap">
-      <div class="process-card">
-        <div class="process-copy">
-          <div class="eyebrow">WORKFLOW</div>
-          <h2 class="sec-h">Three calm steps to <em>launch.</em></h2>
-          <p class="muted">Every build follows an asynchronous, written workflow so stakeholders review real browser links rather than slide decks.</p>
-          <div class="process-list" id="process-list"></div>
-        </div>
-        <div class="process-visual">
-          <!-- Unique bespoke Process Dial & Step SVG (inherits theme CSS vars) -->
-          <svg viewBox="0 0 420 260" class="arch-svg" role="img" aria-label="Three-step delivery schematic">
-            <rect x="8" y="8" width="404" height="244" rx="12" fill="var(--surface-2)" stroke="var(--border)" />
-            <path d="M24 42 V22 H44 M376 22 H396 V42 M24 218 V238 H44 M376 238 H396 V218" fill="none" stroke="var(--accent)" stroke-width="1.6" />
-            <text x="38" y="42" font-family="var(--mono)" font-size="9.5" fill="var(--accent)" letter-spacing="1.4">DELIVERY FLOW</text>
-            <text x="382" y="42" text-anchor="end" font-family="var(--mono)" font-size="9.5" fill="var(--subtle)">FIXED MILESTONES</text>
-            <circle cx="210" cy="108" r="42" fill="none" stroke="var(--border-strong)" stroke-dasharray="4 4" />
-            <circle cx="210" cy="108" r="24" fill="none" stroke="var(--accent)" stroke-dasharray="2 3" opacity="0.7" />
-            <line x1="210" y1="108" x2="210" y2="80" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" />
-            <line x1="210" y1="108" x2="232" y2="118" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" />
-            <circle cx="210" cy="108" r="4" fill="var(--accent)" />
-            <circle cx="176" cy="84" r="3.5" fill="var(--accent)" />
-            <circle cx="242" cy="88" r="4" fill="var(--accent)" />
-            <circle cx="240" cy="134" r="3" fill="var(--ink)" />
-            <rect x="34" y="168" width="102" height="54" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
-            <text x="85" y="186" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--accent)">01</text>
-            <text x="85" y="203" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--ink)">SCOPE</text>
-            <text x="85" y="214" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--subtle)">FIXED QUOTE</text>
-            <line x1="136" y1="195" x2="159" y2="195" stroke="var(--accent)" stroke-width="1.4" />
-            <circle cx="147.5" cy="195" r="2.6" fill="var(--accent)" />
-            <rect x="159" y="168" width="102" height="54" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5" />
-            <text x="210" y="186" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--accent)">02</text>
-            <text x="210" y="203" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--ink)">PREVIEW</text>
-            <text x="210" y="214" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--accent)">LIVE LINK</text>
-            <line x1="261" y1="195" x2="284" y2="195" stroke="var(--accent)" stroke-width="1.4" />
-            <circle cx="272.5" cy="195" r="2.6" fill="var(--accent)" />
-            <rect x="284" y="168" width="102" height="54" rx="8" fill="var(--surface)" stroke="var(--border-strong)" />
-            <text x="335" y="186" text-anchor="middle" font-family="var(--mono)" font-size="9" fill="var(--accent)">03</text>
-            <text x="335" y="203" text-anchor="middle" font-family="var(--sans)" font-size="10.5" font-weight="700" fill="var(--ink)">LAUNCH</text>
-            <text x="335" y="214" text-anchor="middle" font-family="var(--mono)" font-size="7.5" fill="var(--subtle)">QA VERIFIED</text>
-          </svg>
+          <div class="split-range-bar">
+            <span id="split-lbl-left" class="mono">Calm</span>
+            <input type="range" id="split-range" min="10" max="90" value="50" aria-label="Split divider position percentage" />
+            <span id="split-lbl-right" class="mono">Bold</span>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
 
-    <!-- 6. INTERACTIVE SCOPE ESTIMATOR -->
-    <section id="estimator" class="sec wrap">
-      <div class="eyebrow" id="est-eyebrow">INTERACTIVE SCOPE PLANNER</div>
-      <h2 class="sec-h" id="est-title">Estimate your <em>project footprint.</em></h2>
-      <p class="muted" id="est-sub" style="max-width:640px;margin-bottom:20px;"></p>
-      <div class="est-layout">
-        <div class="est-options" id="est-options"></div>
-        <aside class="est-summary">
-          <div class="eyebrow">SELECTED SCOPE</div>
-          <div class="est-days"><span id="est-days-val">6</span> <small>business days est.</small></div>
-          <ul class="est-selected-list" id="est-selected-list"></ul>
-          <button type="button" class="btn-solid btn-full js-open-modal">Carry Scope to Request &rarr;</button>
-          <p class="est-note">Written fixed-price quote confirmed after brief review. Zero hourly surprises.</p>
-        </aside>
-      </div>
-    </section>
-
-    <!-- 7. SAMPLE REVIEWS & FAQ -->
-    <section class="sec wrap">
-      <div class="two-col">
+    <!-- COPY MY CHOICE SECTION -->
+    <section class="choice-wrap" aria-label="Copy direction preference">
+      <div class="choice-card">
         <div>
-          <div class="eyebrow">CLIENT NOTES (SAMPLE)</div>
-          <h2 class="sec-h">Measured <em>outcomes.</em></h2>
-          <div class="quotes-stack" id="quotes-stack"></div>
+          <div class="mono" style="font-size:11.5px;color:#3F5F4C;font-weight:600;text-transform:uppercase;">MILESTONE 1 DECISION</div>
+          <h2>Pick your direction and copy a note for chat</h2>
+          <p style="margin:4px 0 0;font-size:14px;color:#4B5A53;">
+            One content set, three finished homepage layouts. Mix the structure of one with a detail from another.
+          </p>
+          <div class="choice-row">
+            <select id="pick-dir" aria-label="Preferred direction">
+              <option value="Calm">Prefer Calm</option>
+              <option value="Bold">Prefer Bold</option>
+              <option value="Friendly" selected>Prefer Friendly</option>
+            </select>
+            <select id="pick-device" aria-label="Primary visitor device">
+              <option value="phone first" selected>phone first</option>
+              <option value="desktop first">desktop first</option>
+            </select>
+            <select id="pick-mix" aria-label="Optional element to keep">
+              <option value="with the emergency button from Bold" selected>with the emergency button from Bold</option>
+              <option value="with the calm maintenance table from Calm">with the maintenance table from Calm</option>
+              <option value="with the neighbor checklist from Friendly">with the seasonal checklist from Friendly</option>
+              <option value="as shown with no mix">as shown</option>
+            </select>
+          </div>
         </div>
-        <div id="faq">
-          <div class="eyebrow">COMMON QUESTIONS</div>
-          <h2 class="sec-h">Clear <em>answers.</em></h2>
-          <div class="faq-list" id="faq-list"></div>
+
+        <div>
+          <div class="choice-preview" id="choice-preview-text">I like Friendly, phone first, with the emergency button from Bold.</div>
+          <button type="button" class="btn-copy-choice" id="btn-copy-choice">Copy my choice</button>
+          <div id="copy-feedback" class="mono" style="font-size:12px;color:#3F5F4C;margin-top:6px;min-height:18px;"></div>
         </div>
       </div>
     </section>
 
-    <!-- 8. FINAL CTA -->
-    <section class="sec wrap">
-      <div class="cta-banner">
-        <div>
-          <div class="eyebrow" id="cta-eyebrow">READY FOR PRODUCTION</div>
-          <h2 class="sec-h" id="cta-title" style="margin-bottom:0;">Review the live build before committing to launch.</h2>
-        </div>
-        <div class="cta-actions">
-          <button type="button" class="btn-solid btn-lg js-open-modal" id="cta-btn">Open Preview Modal</button>
-          <a class="btn-outline btn-lg" id="cta-upwork" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">View Upwork Profile &rarr;</a>
-        </div>
-      </div>
-    </section>
+    <footer style="max-width:1220px;margin:0 auto;padding:0 16px 36px;font-size:13px;color:#4B5A53;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+      <span>Hayk S. &middot; Web studio &mdash; Fernhill Heating &amp; Air is a fictional service business concept.</span>
+      <a href="/" style="text-decoration:underline;font-weight:600;">Back to all 9 builds</a>
+    </footer>
   </main>
 
-  <footer class="site-footer wrap">
-    <span id="footer-copy">Rapid Preview Starter Kit &mdash; noindex preview build (fictional sample data).</span>
-    <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" class="footer-upwork">View Upwork Profile &rarr;</a>
-  </footer>
-
-  <!-- Mobile Sticky Bottom Bar -->
-  <div class="mobile-bar" role="region" aria-label="Quick mobile scope bar">
-    <span><strong id="mobile-days">6d</strong> &middot; <span id="mobile-count">2 items</span></span>
-    <button type="button" class="btn-solid js-open-modal">Request Quote</button>
-  </div>
-
-  <!-- Preview-Only Modal with Escape & Focus Trap -->
-  <div id="preview-modal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="modal-heading" data-preview-only="true">
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-box">
-      <div class="modal-head">
-        <div>
-          <div class="eyebrow">PREVIEW-ONLY MODAL</div>
-          <h3 id="modal-heading">Request Fixed-Price Milestone Plan</h3>
-        </div>
-        <button type="button" class="modal-close" data-close-modal aria-label="Close modal">Esc</button>
+  <!-- Demo Booking Modal -->
+  <div class="modal-bg" id="demo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="demo-modal-title" style="margin:0;">Request a Heating or Cooling Visit</h3>
+        <button type="button" id="close-demo-modal" class="ctrl-btn" style="color:#18201C;border-color:#BCC7C1;">Esc</button>
       </div>
-      <div id="modal-scope-summary" class="modal-scope-chip"></div>
-      <form id="modal-form" novalidate>
-        <label class="field">
-          <span>Your Name</span>
-          <input type="text" id="m-name" placeholder="Alex Rivera" required />
-        </label>
-        <label class="field">
-          <span>Project Notes</span>
-          <textarea id="m-notes" rows="3" placeholder="Share current URL, timeline, or goals..."></textarea>
-        </label>
-        <button type="submit" class="btn-solid btn-full">Preview Confirmation (No Data Sent)</button>
-        <p class="modal-disclaimer">Preview mode only &mdash; nothing entered here is transmitted or stored.</p>
+      <form id="demo-form">
+        <label for="dm-svc" style="font-size:13px;font-weight:600;">Service needed</label>
+        <select id="dm-svc">
+          <option>Emergency No-Heat / No-Cool Call</option>
+          <option>Seasonal Tune-Up (from $129 sample price)</option>
+          <option>Furnace or Heat Pump Replacement Estimate</option>
+        </select>
+        <label for="dm-name" style="font-size:13px;font-weight:600;">Your name</label>
+        <input id="dm-name" type="text" placeholder="Morgan Hayes" required />
+        <button type="submit" class="btn-copy-choice">Request Visit (Demo)</button>
       </form>
-      <div id="modal-success" class="modal-success" hidden>
-        <strong>Preview confirmation rendered.</strong> In production, this submits to the client&apos;s verified endpoint or Upwork workflow.
-      </div>
+      <p id="demo-form-msg" style="font-size:13px;color:#3F5F4C;margin:10px 0 0;">Demo form. Nothing is sent.</p>
     </div>
   </div>
 
-  <script>window.__INITIAL_CONTENT__ = {
-  "theme": "editorial",
-  "brand": {
-    "name": "Meridian Advisory",
-    "eyebrow": "RAPID PREVIEW BLUEPRINT · SAMPLE CLIENT",
-    "tagline": "Modern web architecture built for high-trust B2B teams.",
-    "badge": "Preview Concept — Sample Data"
-  },
-  "hero": {
-    "titleBefore": "Precision web craft that turns first visits into ",
-    "titleEmphasis": "qualified conversations.",
-    "subtitle": "Edit one JSON file, choose Editorial, SaaS, or Warm styling, and ship a custom, mobile-verified live preview link in 15 minutes.",
-    "primaryCta": "Open Preview Request",
-    "secondaryCta": "Inspect Architecture"
-  },
-  "trustMetrics": [
-    {
-      "value": "375px – 1440px",
-      "label": "Zero-Overflow Responsive Grid"
-    },
-    {
-      "value": "0 deps",
-      "label": "No Framework · No Build Step"
-    },
-    {
-      "value": "3 Themes",
-      "label": "Editorial · SaaS · Warm"
-    },
-    {
-      "value": "1 JSON",
-      "label": "Single-File Copy Configuration"
-    }
-  ],
-  "standards": [
-    {
-      "roman": "Standard I",
-      "tag": "MOBILE-FIRST STRUCTURE",
-      "title": "Built for 390px Phones First",
-      "body": "Typography, touch targets, and interactive drawers are proportioned for thumb ergonomics before scaling to desktop grids."
-    },
-    {
-      "roman": "Standard II",
-      "tag": "ARCHITECTURAL CLARITY",
-      "title": "Bespoke SVGs, Zero Bloat",
-      "body": "Theme-aware SVG diagrams explain process, scope, and deliverables visually without bloated third-party libraries."
-    },
-    {
-      "roman": "Standard III",
-      "tag": "FIXED-SCOPE HANDOFF",
-      "title": "Clean Source & Automated QA",
-      "body": "Every preview passes headless Playwright verification with zero console errors, zero horizontal overflow, and clean metadata."
-    }
-  ],
-  "services": [
-    {
-      "code": "01",
-      "title": "Flagship Redesign",
-      "summary": "Full visual overhaul of dated multi-page websites with preserved URLs and 301 redirect continuity.",
-      "timeline": "5–10 days"
-    },
-    {
-      "code": "02",
-      "title": "Interactive Landing Page",
-      "summary": "Conversion-focused single-page flagship with live scope estimator, custom SVG diagrams, and modal intake.",
-      "timeline": "3–5 days"
-    },
-    {
-      "code": "03",
-      "title": "Next.js Web Application",
-      "summary": "Typed React/Next.js dashboards, portals, and interactive calculators backed by clean APIs.",
-      "timeline": "1–2 weeks"
-    },
-    {
-      "code": "04",
-      "title": "Performance & CWV Rescue",
-      "summary": "Eliminate layout shifts, fix mobile regressions, and optimize images and fonts for 95+ speed scores.",
-      "timeline": "2–3 days"
-    }
-  ],
-  "processSteps": [
-    {
-      "num": "01",
-      "label": "SCOPE",
-      "detail": "Written brief & fixed milestones"
-    },
-    {
-      "num": "02",
-      "label": "LIVE PREVIEW",
-      "detail": "Clickable staging URL in 24–48h"
-    },
-    {
-      "num": "03",
-      "label": "QA & LAUNCH",
-      "detail": "Playwright check + clean repo handoff"
-    }
-  ],
-  "estimator": {
-    "eyebrow": "INTERACTIVE SCOPE PLANNER",
-    "title": "Estimate your ",
-    "titleEmphasis": "project footprint.",
-    "subtitle": "Toggle deliverables below to preview timeline and carry the selected scope straight into the consultation dialog.",
-    "options": [
-      {
-        "id": "hero",
-        "name": "Flagship Landing Page (6–8 Sections)",
-        "days": 3,
-        "tier": "Core"
-      },
-      {
-        "id": "subpages",
-        "name": "Additional Inner Pages (Up to 4)",
-        "days": 3,
-        "tier": "Expansion"
-      },
-      {
-        "id": "interactive",
-        "name": "Interactive Calculator / Custom SVG Tool",
-        "days": 2,
-        "tier": "Interactive"
-      },
-      {
-        "id": "migration",
-        "name": "SEO-Safe 301 Redirect & Metadata Map",
-        "days": 1,
-        "tier": "Migration"
-      },
-      {
-        "id": "qa",
-        "name": "Automated Playwright 1440px/390px/375px QA Suite",
-        "days": 1,
-        "tier": "Verification"
+  <script>
+    (function () {
+      function renderCalm() {
+        return (
+          '<div class="dir-calm">' +
+            '<div class="d-wrap">' +
+              '<nav class="c-nav" aria-label="Fernhill navigation">' +
+                '<div class="c-brand">Fernhill Heating &amp; Air</div>' +
+                '<div class="c-nav-links">' +
+                  '<span>Seasonal Care</span><span>Replacements</span><span>Cedar Valley &amp; Eastside</span>' +
+                '</div>' +
+                '<button type="button" class="c-btn js-open-demo">Schedule Visit</button>' +
+              '</nav>' +
+
+              '<section class="c-hero">' +
+                '<div>' +
+                  '<div class="c-kicker">CALM DIRECTION &middot; CEDAR VALLEY HOME COMFORT</div>' +
+                  '<h1>Quiet heating and clean air, kept right through winter.</h1>' +
+                  '<p style="color:#465750;margin:0 0 22px;font-size:15.5px;">Licensed technicians serving Cedar Valley homes since 2011. Written quotes before any wrench turns, tidy work in every utility room.</p>' +
+                  '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+                    '<button type="button" class="c-btn js-open-demo">Book Seasonal Tune-Up</button>' +
+                    '<button type="button" class="c-btn c-btn-sec js-open-demo">No-Heat Dispatch</button>' +
+                  '</div>' +
+                  '<div style="margin-top:16px;"><span class="price-pill" style="background:#E6DFD2;color:#23302B;">Tune-up from $129 (sample price)</span></div>' +
+                '</div>' +
+                '<div class="c-tall-photo">' +
+                  '<img class="d-img" src="images/living_warm.webp" alt="Sunlit living room kept warm and comfortable" width="1080" height="608" />' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="c-sec">' +
+                '<div class="c-kicker">01 &middot; SEASONAL CARE FIRST</div>' +
+                '<h2 style="font-size:26px;margin:8px 0 4px;">Plain-English service, priced before work begins.</h2>' +
+                '<div class="c-ledger">' +
+                  '<div class="c-row">' +
+                    '<h3>Seasonal Furnace &amp; AC Tune-Up</h3>' +
+                    '<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">21-point burner safety check, coil rinse, filter fit, and static pressure reading. <strong>Tune-up from $129 (sample price).</strong></p>' +
+                  '</div>' +
+                  '<div class="c-row">' +
+                    '<h3>Same-Day Emergency Repair</h3>' +
+                    '<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">Marked vans stocked with igniters, capacitors, and blower motors for Cedar Valley winters. <strong>Diagnostic $89 (sample price).</strong></p>' +
+                  '</div>' +
+                  '<div class="c-row">' +
+                    '<h3>Boiler &amp; Heat Pump Replacement</h3>' +
+                    '<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">Manual J room-by-room heat load calculation so your new unit runs quietly without short cycling. <strong>Installed from $6,400 (sample price).</strong></p>' +
+                  '</div>' +
+                  '<div class="c-row">' +
+                    '<h3>Service Areas</h3>' +
+                    '<p style="color:#465750;font-size:14.5px;margin:0;">Cedar Valley · Northridge · Alder Creek · Eastside · Oak Park (fictional territory).</p>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="c-photo-strip">' +
+                  '<div class="c-photo-box"><img class="d-img" src="images/hvac_hands.webp" alt="Hand adjusting a digital wall thermostat" width="1080" height="720" /></div>' +
+                  '<div class="c-photo-box"><img class="d-img" src="images/air_vent.webp" alt="Clean modern living room and fireplace" width="1080" height="720" /></div>' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="c-sec" style="border-bottom:0;">' +
+                '<div class="c-kicker">SAMPLE HOMEOWNER NOTES (FICTIONAL)</div>' +
+                '<div class="c-ledger">' +
+                  '<blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Showed us the cracked igniter on the spot, quoted the part upfront, and left the basement cleaner than they found it."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— R. Gallagher, Cedar Valley (sample note)</footer></blockquote>' +
+                  '<blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Zero pressure to replace a 9-year-old furnace. One clean tune-up brought the airflow right back."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— T. Nguyen, Eastside (sample note)</footer></blockquote>' +
+                '</div>' +
+              '</section>' +
+            '</div>' +
+          '</div>'
+        );
       }
-    ]
-  },
-  "testimonials": [
-    {
-      "quote": "Having a working mobile preview in our hands within 48 hours made the entire decision effortless. Zero guesswork.",
-      "author": "Sample Review · Product Director"
-    },
-    {
-      "quote": "Clean code, clear written updates, and every single legacy link redirected cleanly on launch day.",
-      "author": "Sample Review · Operations Lead"
-    }
-  ],
-  "faqs": [
-    {
-      "q": "How fast can this starter kit be tailored to a real prospect?",
-      "a": "Update content.json with the client's brand, copy, and services, pick one of the 3 themes, and verify with ship_check.py in under 15 minutes."
-    },
-    {
-      "q": "Does the preview form transmit any data?",
-      "a": "No. The modal runs strictly in client-side preview mode so prospects can test interactions safely with zero backend dependencies."
-    },
-    {
-      "q": "Is the preview hidden from search engines?",
-      "a": "Yes. Every page ships with noindex, nofollow meta directives so private client previews never pollute search results."
-    }
-  ],
-  "cta": {
-    "eyebrow": "READY FOR PRODUCTION",
-    "title": "Review the live build before committing to launch.",
-    "button": "Open Preview Modal",
-    "upworkUrl": "https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5"
-  }
-};</script>
-  <script src="app.js?v=2"></script>
+
+      function renderBold() {
+        return (
+          '<div class="dir-bold">' +
+            '<div class="b-urgent-strip">' +
+              '<span>24/7 EMERGENCY NO-HEAT DISPATCH &middot; CEDAR VALLEY</span>' +
+              '<span>TUNE-UP FROM $129 (SAMPLE PRICE)</span>' +
+            '</div>' +
+            '<div class="d-wrap">' +
+              '<nav class="b-nav" aria-label="Fernhill bold navigation">' +
+                '<div class="b-brand">FERNHILL <span style="color:#FFC02E;">HVAC</span></div>' +
+                '<button type="button" class="b-btn js-open-demo">Dispatch Tech Now</button>' +
+              '</nav>' +
+
+              '<section class="b-hero">' +
+                '<div class="b-hero-grid">' +
+                  '<div>' +
+                    '<div class="mono" style="font-size:12px;color:#FFC02E;">BOLD DIRECTION &middot; EMERGENCY-FIRST GRID</div>' +
+                    '<h1>Heat out tonight? Truck rolling in 60 minutes.</h1>' +
+                    '<p style="color:#B7C4D3;max-width:54ch;margin:0 0 20px;font-size:15px;">Direct licensed dispatch across Cedar Valley &amp; Eastside. Flat upfront repair book, zero overtime surprise fees.</p>' +
+                    '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
+                      '<button type="button" class="b-btn js-open-demo">Book Emergency Call</button>' +
+                      '<button type="button" class="b-btn b-btn-outline js-open-demo">Compare Furnace Quotes</button>' +
+                    '</div>' +
+                  '</div>' +
+                  '<div style="height:220px;border-radius:4px;overflow:hidden;border:1px solid #2A3C4F;">' +
+                    '<img class="d-img" src="images/copper_pipe.webp" alt="Heating pipes in a mechanical room" width="1080" height="810" />' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="b-metrics">' +
+                  '<div class="b-metric"><strong>$89</strong><span style="font-size:12.5px;color:#B7C4D3;">Emergency diagnostic (sample)</span></div>' +
+                  '<div class="b-metric"><strong>$129</strong><span style="font-size:12.5px;color:#B7C4D3;">Seasonal tune-up from (sample)</span></div>' +
+                  '<div class="b-metric"><strong>5 Zones</strong><span style="font-size:12.5px;color:#B7C4D3;">Cedar Valley &amp; Eastside fleet</span></div>' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="b-sec">' +
+                '<h2 style="margin:0;font-size:22px;text-transform:uppercase;">Three core jobs, one clear price book</h2>' +
+                '<div class="b-grid3">' +
+                  '<article class="b-card">' +
+                    '<div class="b-card-img"><img class="d-img" src="images/tools_neat.webp" alt="Organized technician hand tools on a workshop wall" width="1080" height="720" /></div>' +
+                    '<div class="b-card-body">' +
+                      '<div class="mono" style="font-size:11px;color:#FFC02E;">01 · URGENT REPAIR</div>' +
+                      '<h3 style="margin:4px 0 6px;font-size:17px;">No-Heat &amp; AC Breakdown</h3>' +
+                      '<p style="margin:0;font-size:13.5px;color:#B7C4D3;">Furnaces, heat pumps, boilers, and smart thermostats repaired on the first truck roll.</p>' +
+                    '</div>' +
+                  '</article>' +
+                  '<article class="b-card">' +
+                    '<div class="b-card-img"><img class="d-img" src="images/work_van.webp" alt="Service vans parked on a residential tree-lined street" width="1080" height="720" /></div>' +
+                    '<div class="b-card-body">' +
+                      '<div class="mono" style="font-size:11px;color:#FFC02E;">02 · SEASONAL SERVICE</div>' +
+                      '<h3 style="margin:4px 0 6px;font-size:17px;">Tune-Up from $129</h3>' +
+                      '<p style="margin:0;font-size:13.5px;color:#B7C4D3;">Carbon monoxide test, airflow check, and capacitor test before peak freeze (sample price).</p>' +
+                    '</div>' +
+                  '</article>' +
+                  '<article class="b-card">' +
+                    '<div class="b-card-img"><img class="d-img" src="images/thermostat_wall.webp" alt="Modern black wall thermostat installed cleanly" width="1080" height="720" /></div>' +
+                    '<div class="b-card-body">' +
+                      '<div class="mono" style="font-size:11px;color:#FFC02E;">03 · REPLACEMENT</div>' +
+                      '<h3 style="margin:4px 0 6px;font-size:17px;">Boiler &amp; Furnace Swap</h3>' +
+                      '<p style="margin:0;font-size:13.5px;color:#B7C4D3;">Next-day high-efficiency installs with clean copper manifolds and 10-year parts coverage (sample).</p>' +
+                    '</div>' +
+                  '</article>' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="b-sec" style="border-bottom:0;">' +
+                '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">' +
+                  '<div>' +
+                    '<div class="mono" style="font-size:11.5px;color:#FFC02E;">DISPATCH TERRITORY (FICTIONAL)</div>' +
+                    '<p style="margin:4px 0 0;color:#DCE5EE;font-size:14.5px;">Cedar Valley &bull; Northridge &bull; Alder Creek &bull; Eastside &bull; Oak Park</p>' +
+                  '</div>' +
+                  '<button type="button" class="b-btn js-open-demo">Request Same-Day Slot</button>' +
+                '</div>' +
+              '</section>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      function renderFriendly() {
+        return (
+          '<div class="dir-friendly">' +
+            '<div class="d-wrap">' +
+              '<nav class="f-nav" aria-label="Fernhill friendly navigation">' +
+                '<div class="f-brand">Fernhill Heating &amp; Air</div>' +
+                '<div style="display:flex;gap:10px;align-items:center;">' +
+                  '<span class="price-pill" style="background:#F3E3CD;color:#1F4E5F;">Tune-up from $129 (sample)</span>' +
+                  '<button type="button" class="f-btn js-open-demo">Book Online</button>' +
+                '</div>' +
+              '</nav>' +
+
+              '<section class="f-hero">' +
+                '<span class="price-pill" style="background:#FFFFFF;border:1px solid #E5D4BE;color:#B8421F;">FRIENDLY DIRECTION &middot; NEIGHBORHOOD CARDS</span>' +
+                '<h1>Warm homes, honest prices, neighbors you recognize.</h1>' +
+                '<p style="max-width:56ch;margin:0 auto 20px;color:#38616F;font-size:15.5px;">Whether your furnace stops on a Sunday morning or you just want a spring AC check, we explain every option clearly before we start.</p>' +
+                '<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">' +
+                  '<button type="button" class="f-btn js-open-demo">Pick a Visit Window</button>' +
+                  '<button type="button" class="f-btn f-btn-soft js-open-demo">Emergency Heat Help</button>' +
+                '</div>' +
+                '<div class="f-hero-frame">' +
+                  '<img class="d-img" src="images/winter_house.webp" alt="Suburban American home front porch in autumn" width="1080" height="810" />' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="f-sec">' +
+                '<h2 style="margin:0;font-size:25px;text-align:center;">How we help around Cedar Valley</h2>' +
+                '<div class="f-pill-cards">' +
+                  '<article class="f-card">' +
+                    '<div class="f-card-thumb"><img class="d-img" src="images/autumn_porch.webp" alt="Wooden front porch in a quiet neighborhood" width="1080" height="719" /></div>' +
+                    '<div>' +
+                      '<h3 style="margin:0 0 4px;font-size:18px;">Urgent Repair Visits</h3>' +
+                      '<p style="margin:0;font-size:14px;color:#38616F;">Fast arrival when the house drops below 60°. Clear repair price before work begins.</p>' +
+                    '</div>' +
+                  '</article>' +
+                  '<article class="f-card">' +
+                    '<div class="f-card-thumb"><img class="d-img" src="images/hvac_hands.webp" alt="Adjusting home wall thermostat" width="1080" height="720" /></div>' +
+                    '<div>' +
+                      '<h3 style="margin:0 0 4px;font-size:18px;">Seasonal Tune-Up</h3>' +
+                      '<p style="margin:0;font-size:14px;color:#38616F;">Keep bills lower and catch worn parts early. <strong>Tune-up from $129 (sample price).</strong></p>' +
+                    '</div>' +
+                  '</article>' +
+                  '<article class="f-card">' +
+                    '<div class="f-card-thumb"><img class="d-img" src="images/copper_pipe.webp" alt="Clean heating system piping" width="1080" height="810" /></div>' +
+                    '<div>' +
+                      '<h3 style="margin:0 0 4px;font-size:18px;">Boiler &amp; Furnace Upgrades</h3>' +
+                      '<p style="margin:0;font-size:14px;color:#38616F;">Quiet high-efficiency swaps sized properly for older two-story homes.</p>' +
+                    '</div>' +
+                  '</article>' +
+                  '<article class="f-card">' +
+                    '<div class="f-card-thumb"><img class="d-img" src="images/work_van.webp" alt="Local service vans in neighborhood" width="1080" height="720" /></div>' +
+                    '<div>' +
+                      '<h3 style="margin:0 0 4px;font-size:18px;">Five Local Neighborhoods</h3>' +
+                      '<p style="margin:0;font-size:14px;color:#38616F;">Cedar Valley, Northridge, Alder Creek, Eastside, and Oak Park (fictional).</p>' +
+                    '</div>' +
+                  '</article>' +
+                '</div>' +
+              '</section>' +
+
+              '<section class="f-sec" style="padding-top:8px;">' +
+                '<div class="f-checklist">' +
+                  '<div>' +
+                    '<div class="mono" style="font-size:11.5px;color:#FFD3A6;">WINTER CHECKLIST &middot; SAMPLE HOMEOWNER NOTE</div>' +
+                    '<h2 style="margin:6px 0 10px;font-size:23px;color:#FFF7EC;">"They walked me through the thermostat settings and never pushed an upsell."</h2>' +
+                    '<p style="margin:0;font-size:13.5px;color:#CBE1E8;">— M. Patel, Oak Park (fictional sample note)</p>' +
+                  '</div>' +
+                  '<div style="background:rgba(255,255,255,0.1);border-radius:16px;padding:18px;">' +
+                    '<strong style="display:block;margin-bottom:8px;">Included in every $129 tune-up (sample):</strong>' +
+                    '<ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.7;">' +
+                      '<li>Carbon monoxide &amp; heat exchanger check</li>' +
+                      '<li>Filter inspection &amp; thermostat calibration</li>' +
+                      '<li>Written photo checklist sent after visit</li>' +
+                    '</ul>' +
+                  '</div>' +
+                '</div>' +
+              '</section>' +
+            '</div>' +
+          '</div>'
+        );
+      }
+
+      const RENDERERS = { calm: renderCalm, bold: renderBold, friendly: renderFriendly };
+      let activeDir = 'calm';
+      let compareMode = false;
+      let splitPct = 50;
+
+      const singleMount = document.getElementById('single-mount');
+      const compareMount = document.getElementById('compare-mount');
+      const stageFrame = document.getElementById('stage-frame');
+
+      function bindDemoButtons(root) {
+        root.querySelectorAll('.js-open-demo').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.getElementById('demo-modal').hidden = false;
+            document.getElementById('close-demo-modal').focus();
+          });
+        });
+      }
+
+      function renderView() {
+        document.body.setAttribute('data-active-dir', activeDir);
+        if (!compareMode) {
+          singleMount.hidden = false;
+          compareMount.hidden = true;
+          singleMount.innerHTML = RENDERERS[activeDir]();
+          bindDemoButtons(singleMount);
+        } else {
+          singleMount.hidden = true;
+          compareMount.hidden = false;
+          const leftKey = document.getElementById('cmp-left').value;
+          const rightKey = document.getElementById('cmp-right').value;
+          document.getElementById('split-left').innerHTML = RENDERERS[leftKey]();
+          document.getElementById('split-right').innerHTML = RENDERERS[rightKey]();
+          document.getElementById('split-lbl-left').textContent = leftKey.charAt(0).toUpperCase() + leftKey.slice(1);
+          document.getElementById('split-lbl-right').textContent = rightKey.charAt(0).toUpperCase() + rightKey.slice(1);
+          applySplit(splitPct);
+          bindDemoButtons(compareMount);
+        }
+      }
+
+      function applySplit(pct) {
+        splitPct = Math.max(10, Math.min(90, pct));
+        document.getElementById('split-right').style.clipPath = 'inset(0 0 0 ' + splitPct + '%)';
+        const handle = document.getElementById('split-handle');
+        handle.style.left = splitPct + '%';
+        handle.setAttribute('aria-valuenow', String(Math.round(splitPct)));
+        document.getElementById('split-range').value = String(Math.round(splitPct));
+      }
+
+      // Direction buttons
+      document.querySelectorAll('.ctrl-btn[data-dir]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeDir = btn.getAttribute('data-dir');
+          compareMode = false;
+          document.querySelectorAll('.ctrl-btn[data-dir]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          document.getElementById('btn-compare').setAttribute('aria-pressed', 'false');
+          renderView();
+        });
+      });
+
+      document.getElementById('btn-compare').addEventListener('click', () => {
+        compareMode = !compareMode;
+        document.getElementById('btn-compare').setAttribute('aria-pressed', compareMode ? 'true' : 'false');
+        if (compareMode) {
+          document.querySelectorAll('.ctrl-btn[data-dir]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        } else {
+          document.querySelector('.ctrl-btn[data-dir="' + activeDir + '"]').setAttribute('aria-pressed', 'true');
+        }
+        renderView();
+      });
+
+      // Desktop / Phone toggle
+      document.getElementById('btn-desktop').addEventListener('click', () => {
+        stageFrame.classList.remove('is-phone');
+        document.getElementById('btn-desktop').setAttribute('aria-pressed', 'true');
+        document.getElementById('btn-phone').setAttribute('aria-pressed', 'false');
+      });
+
+      document.getElementById('btn-phone').addEventListener('click', () => {
+        stageFrame.classList.add('is-phone');
+        document.getElementById('btn-phone').setAttribute('aria-pressed', 'true');
+        document.getElementById('btn-desktop').setAttribute('aria-pressed', 'false');
+      });
+
+      // Split controls
+      document.getElementById('cmp-left').addEventListener('change', renderView);
+      document.getElementById('cmp-right').addEventListener('change', renderView);
+      document.getElementById('split-range').addEventListener('input', (e) => applySplit(Number(e.target.value)));
+      document.getElementById('split-range').addEventListener('change', (e) => applySplit(Number(e.target.value)));
+
+      const splitViewport = document.getElementById('split-viewport');
+      const splitHandle = document.getElementById('split-handle');
+      let dragging = false;
+
+      function updateFromClientX(clientX) {
+        const rect = splitViewport.getBoundingClientRect();
+        if (!rect.width) return;
+        applySplit(((clientX - rect.left) / rect.width) * 100);
+      }
+
+      splitHandle.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        splitHandle.setPointerCapture(e.pointerId);
+        updateFromClientX(e.clientX);
+      });
+      splitHandle.addEventListener('pointermove', (e) => {
+        if (dragging) updateFromClientX(e.clientX);
+      });
+      splitHandle.addEventListener('pointerup', () => { dragging = false; });
+      splitHandle.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); applySplit(splitPct - 5); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); applySplit(splitPct + 5); }
+      });
+
+      // Copy my choice
+      function buildChoiceNote() {
+        const d = document.getElementById('pick-dir').value;
+        const dev = document.getElementById('pick-device').value;
+        const mix = document.getElementById('pick-mix').value;
+        return 'I like ' + d + ', ' + dev + (mix === 'as shown with no mix' ? '.' : ', ' + mix + '.');
+      }
+
+      function syncChoiceText() {
+        document.getElementById('choice-preview-text').textContent = buildChoiceNote();
+      }
+      ['pick-dir', 'pick-device', 'pick-mix'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', syncChoiceText);
+      });
+
+      document.getElementById('btn-copy-choice').addEventListener('click', () => {
+        const txt = buildChoiceNote();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).catch(() => {});
+        }
+        document.getElementById('copy-feedback').textContent = 'Copied to clipboard — paste straight into Upwork chat.';
+      });
+
+      // Modal close + form
+      const modal = document.getElementById('demo-modal');
+      function closeModal() { modal.hidden = true; }
+      document.getElementById('close-demo-modal').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+      document.getElementById('demo-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('demo-form-msg').textContent = 'Demo form. Nothing is sent.';
+      });
+
+      renderView();
+      syncChoiceText();
+    })();
+  </script>
 </body>
 </html>

@@ -3,682 +3,750 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hayk S. · Engineering Portfolio: Next.js Apps, Brand Websites &amp; Python QA</title>
-  <meta name="description" content="Seven live builds you can open and test: a Next.js 15 dashboard, a 75-page dual-hub site, a dark-luxury regenerative brand, an offline spatial canvas, an editorial calculator site, a Python Playwright QA engine, and a 3-theme homepage starter." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%23F6F3EC' stroke='%238E6F47' stroke-width='1.5'/%3E%3Cpath d='M8 20V8h5M20 8v12h-5M8 14h12' fill='none' stroke='%231C1B19' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Hayk S. · Web studio — Nine Live Builds You Can Try Right Now</title>
+  <meta name="description" content="Websites and web apps you can try right now. Nine live builds. Two people. Fixed price. Next.js rescues, multi-page redesigns, custom quote calculators, and automated Playwright QA." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hayk S. · Web studio — Nine Live Builds" />
+  <meta property="og:description" content="Websites and web apps you can try right now. Nine live builds. Two people. Fixed price." />
+  <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/hub.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%23F6F3EC' stroke='%23735632' stroke-width='1.5'/%3E%3Cpath d='M8 20V8h5M20 8v12h-5M8 14h12' fill='none' stroke='%231C1B19' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/fonts/source-serif-4.css" />
+  <link rel="stylesheet" href="/assets/fonts/inter.css" />
+  <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono.css" />
   <style>
-    :root{
-      --bg:#F6F3EC; --surface:#FFFFFF; --surface-2:#FAF8F3; --ink:#1C1B19; --muted:#4E483F;
-      --subtle:#5C554B; --border:#E1D9C9; --border-strong:#C4B499; --accent:#735632;
-      --accent-soft:rgba(142,111,71,0.12); --sage:#2D5A52;
-      --dark:#161411; --dark-2:#201D18; --dark-border:rgba(216,180,114,0.24); --gold:#D8B472;
-      --serif:Georgia,"Times New Roman",serif;
-      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;
-      --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+    :root {
+      --bg: #F6F3EC;
+      --surface: #FFFFFF;
+      --surface-soft: #EFEAE0;
+      --ink: #1C1B19;
+      --muted: #4E483F;
+      --subtle: #5C554B;
+      --accent: #735632;
+      --accent-soft: rgba(115, 86, 50, 0.11);
+      --good: #0F6F4F;
+      --border: #DDD4C4;
+      --border-strong: #C2B39B;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
-    html{scroll-padding-top:84px}
-    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,38px)}
 
-    /* Sticky Glass Header */
-    header.nav{position:sticky;top:0;z-index:40;background:rgba(246,243,236,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
-    .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:13px;padding-bottom:13px}
-    .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
-    .brand-name{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap}
-    .brand-sub{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
-    .nav-links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-    .nav-links a.txt{font-size:13px;color:var(--muted);text-decoration:none;font-weight:500}
-    .nav-links a.txt:hover{color:var(--ink)}
-    .cta-pill{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;padding:9px 17px;border-radius:999px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-family:var(--mono);font-size:11.5px;font-weight:700;transition:background 180ms ease,transform 180ms ease}
-    .cta-pill:hover{background:#2F2C27;transform:translateY(-1px)}
+    *, *::before, *::after { box-sizing: border-box; }
 
-    /* 2-Column Editorial Hero + Obsidian Telemetry Console */
-    .hero{padding:clamp(34px,5.5vw,66px) 0 clamp(28px,4vw,46px)}
-    .hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,0.78fr);gap:clamp(24px,4vw,44px);align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
-    .eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
-    h1{font-family:var(--serif);font-size:clamp(32px,4.5vw,52px);font-weight:400;line-height:1.08;margin:14px 0 16px;letter-spacing:-0.02em}
-    h1 em{font-style:italic;color:var(--accent)}
-    .hero-sub{max-width:600px;font-size:15.5px;color:var(--muted);margin:0 0 22px}
-    .hero-badges{display:flex;flex-wrap:wrap;gap:8px}
-    .badge{font-family:var(--mono);font-size:10.5px;padding:5px 11px;border-radius:999px;border:1px solid var(--border-strong);background:var(--surface);color:var(--ink)}
-    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
-    .ghost-link{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--border-strong);padding-bottom:2px}
-    .ghost-link:hover{color:var(--accent);border-color:var(--accent)}
-
-    /* Obsidian Engineering Telemetry Panel */
-    .telemetry-card{background:linear-gradient(160deg,var(--dark) 0%,var(--dark-2) 100%);color:#F4EFE6;border:1px solid var(--dark-border);border-radius:18px;padding:22px;box-shadow:0 22px 48px rgba(22,20,17,0.16)}
-    .tel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.1);font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-    .tel-live{display:inline-flex;align-items:center;gap:6px;color:#6EE7B7}
-    .tel-dot{width:7px;height:7px;border-radius:50%;background:#6EE7B7;box-shadow:0 0 10px #6EE7B7}
-    .tel-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
-    .tel-stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px}
-    .tel-stat b{display:block;font-family:var(--serif);font-size:24px;font-weight:400;line-height:1.1;color:#FFFFFF}
-    .tel-stat span{display:block;margin-top:4px;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#C8BFB0}
-    .tel-jump-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B8AE9E;margin:14px 0 8px}
-    .tel-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-    .tel-jump{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);color:#F6F2EA;text-decoration:none;font-family:var(--mono);font-size:11px;transition:border-color 160ms ease,background 160ms ease}
-    .tel-jump:hover{border-color:var(--gold);background:rgba(216,180,114,0.12);color:#FFFFFF}
-
-    /* Portfolio Filter + Visual Preview Cards */
-    .sec{padding:32px 0}
-    .sec-title{font-family:var(--serif);font-size:clamp(26px,3.2vw,36px);font-weight:400;margin:8px 0 22px}
-    .sec-title em{font-style:italic;color:var(--accent)}
-    .filter-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
-    .filter-group{display:inline-flex;gap:6px;flex-wrap:wrap}
-    .filter-btn{border:1px solid var(--border-strong);background:var(--surface);color:var(--muted);font-family:var(--mono);font-size:11px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer;transition:all 160ms ease}
-    .filter-btn:hover{border-color:var(--ink);color:var(--ink)}
-    .filter-btn.active{background:var(--ink);color:#FFFFFF;border-color:var(--ink)}
-
-    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-    .proj-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:border-color 200ms ease,transform 200ms ease,box-shadow 200ms ease}
-    .proj-card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 16px 38px rgba(28,27,25,0.08)}
-    .proj-card.featured{grid-column:span 2;display:grid;grid-template-columns:1.08fr 0.92fr;align-items:stretch}
-    .proj-card.featured .proj-visual{border-bottom:none;border-right:1px solid var(--border)}
-
-    .proj-visual{display:block;position:relative;text-decoration:none;background:#151311;border-bottom:1px solid var(--border);overflow:hidden}
-    .proj-chrome{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;background:#1A1815;border-bottom:1px solid rgba(255,255,255,0.08)}
-    .proj-dots{display:inline-flex;gap:5px}
-    .proj-dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.26)}
-    .proj-dots i:first-child{background:rgba(216,180,114,0.75)}
-    .proj-url{font-family:var(--mono);font-size:10px;color:#C9C0B1;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .proj-shot-wrap{aspect-ratio:16 / 10;width:100%;overflow:hidden;background:#12100E}
-    .proj-shot-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;transition:transform 360ms ease}
-    .proj-card:hover .proj-shot-wrap img{transform:scale(1.03)}
-    .proj-card.featured .proj-shot-wrap{height:calc(100% - 31px);aspect-ratio:auto;min-height:290px}
-
-    .proj-body{padding:22px 24px 20px;display:flex;flex-direction:column;flex:1 1 auto;gap:10px}
-    .proj-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-    .proj-card h3{font-family:var(--serif);font-size:23px;font-weight:400;margin:2px 0 4px;line-height:1.2}
-    .proj-card p{margin:0;color:var(--muted);font-size:14px}
-    .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-    .chip{font-family:var(--mono);font-size:10.5px;padding:4px 9px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border);color:var(--ink)}
-    .proj-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
-    .proj-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--ink);text-decoration:none}
-    .proj-link:hover{color:var(--accent)}
-    .proj-note{font-family:var(--mono);font-size:10px;color:var(--subtle)}
-
-    /* Standards 3-column architectural grid */
-    .standards-frame{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--border-strong);border-radius:18px;background:var(--surface);overflow:hidden}
-    .std-col{padding:24px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:16px}
-    .std-col:last-child{border-right:none}
-    .std-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border)}
-    .std-num{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--ink)}
-    .std-tag{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-    .std-svg-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px}
-    .std-col h3{font-family:var(--serif);font-size:21px;font-weight:400;margin:2px 0 0;line-height:1.25}
-    .std-col p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
-
-    footer{margin-top:46px;padding:28px 0 42px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--subtle)}
-
-    /* Warm-Style Custom Circle Cursor & Middle-Click Autoscroll Disc */
-    .cursor{position:fixed;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--accent);opacity:0;pointer-events:none;z-index:9999;will-change:transform;transform:translate(-100px,-100px);transition:opacity 0.24s ease,width 0.28s cubic-bezier(0.22,1,0.36,1),height 0.28s cubic-bezier(0.22,1,0.36,1),background-color 0.22s ease,box-shadow 0.22s ease;display:flex;align-items:center;justify-content:center}
-    html.cursor-on .cursor{opacity:0.72}
-    .cursor.is-over{width:64px;height:64px;opacity:0.96;background:var(--ink);box-shadow:0 10px 28px rgba(28,27,25,0.28),0 0 0 1.5px rgba(216,180,114,0.65)}
-    .cursor.is-over.is-dark-target{background:var(--gold);box-shadow:0 10px 28px rgba(0,0,0,0.42),0 0 0 1.5px rgba(255,255,255,0.35)}
-    .cursor.is-over.is-dark-target .cursor__label{color:var(--dark)}
-    .cursor.is-text{width:2px;height:24px;border-radius:0;opacity:0.85}
-    .cursor__label{color:#FFFFFF;font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;opacity:0;transition:opacity 0.16s ease;white-space:nowrap;user-select:none}
-    .cursor.is-over.has-label .cursor__label{opacity:1}
-    .cursor.is-text .cursor__label{opacity:0}
-
-    .autoscroll-disc{position:fixed;top:0;left:0;width:44px;height:44px;border-radius:50%;background:rgba(28,27,25,0.94);border:1.5px solid var(--gold);box-shadow:0 8px 24px rgba(28,27,25,0.38),0 0 0 4px rgba(142,111,71,0.16);pointer-events:none;z-index:10005;opacity:0;transform:translate(-100px,-100px) translate(-50%,-50%) scale(0.6);transition:opacity 0.15s ease,transform 0.18s cubic-bezier(0.22,1,0.36,1);display:flex;align-items:center;justify-content:center}
-    .autoscroll-disc.is-active{opacity:1}
-    .autoscroll-disc svg{width:24px;height:24px;overflow:visible}
-    .autoscroll-disc__up,.autoscroll-disc__dn{fill:none;stroke:#F6F3EC;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:0.45;transition:opacity 0.15s ease,transform 0.15s ease,stroke 0.15s ease}
-    .autoscroll-disc.is-up .autoscroll-disc__up{opacity:1;stroke:var(--gold);transform:translateY(-1.5px)}
-    .autoscroll-disc.is-dn .autoscroll-disc__dn{opacity:1;stroke:var(--gold);transform:translateY(1.5px)}
-    .autoscroll-disc__dot{fill:var(--gold)}
-    @media(pointer:coarse),(prefers-reduced-motion:reduce){.cursor,.autoscroll-disc{display:none!important}}
-
-    @media(max-width:960px){
-      .hero-grid{grid-template-columns:1fr}
-      .standards-frame{grid-template-columns:1fr}
-      .std-col{border-right:none;border-bottom:1px solid var(--border)}
-      .std-col:last-child{border-bottom:none}
-      .projects-grid{grid-template-columns:1fr}
-      .proj-card.featured{grid-column:span 1;grid-template-columns:1fr}
-      .proj-card.featured .proj-visual{border-right:none;border-bottom:1px solid var(--border)}
-      .proj-card.featured .proj-shot-wrap{min-height:0;height:auto;aspect-ratio:16 / 10}
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.55;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
     }
-    @media(max-width:420px){.brand-x{display:none}}
-    @media(max-width:640px){
-      .brand-sub,.nav-links a.txt{display:none}
-      .brand-name{font-size:17px}
-      .cta-pill{padding:7px 13px;font-size:11px}
-      .hero-actions .cta-pill{padding:9px 16px;font-size:11.5px}
-      .proj-body{padding:18px}
-      .proj-meta{flex-direction:column;align-items:flex-start}
-      .proj-card h3{font-size:21px}
-      .tel-jumps{grid-template-columns:1fr}
+
+    a { color: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 3.6vw, 34px);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Header */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 243, 236, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .nav-link:hover { color: var(--ink); }
+
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .cta-pill:hover { background: #312E29; }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px 24px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4.4vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 0 0 10px;
+      max-width: 19ch;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: var(--muted);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    .gate-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .gate-pill strong { color: var(--good); }
+
+    /* 4 Client-Goal Buttons */
+    .goal-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .goal-lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--subtle);
+      margin-right: 4px;
+    }
+
+    .goal-btn {
+      min-height: 42px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .goal-btn:hover { border-color: var(--ink); }
+
+    .goal-btn[aria-pressed="true"] {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* 9 Live Builds Grid */
+    .builds-sec {
+      padding: 26px 0 36px;
+    }
+
+    .builds-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .build-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.18s ease, opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .build-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .build-card.is-match {
+      border-color: var(--accent);
+      box-shadow: 0 10px 28px rgba(115, 86, 50, 0.13);
+    }
+
+    .build-card.is-dimmed {
+      opacity: 0.42;
+    }
+
+    .build-media {
+      display: block;
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #171512;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+    }
+
+    .build-media picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .build-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .build-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(28, 27, 25, 0.86);
+      color: #F6F3EC;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .build-body {
+      padding: 18px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .build-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .build-card h2 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .build-line {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .try-this {
+      font-size: 13.5px;
+      color: var(--ink);
+      background: var(--surface-soft);
+      border-radius: 8px;
+      padding: 8px 11px;
+      margin: 2px 0 4px;
+    }
+
+    .try-this strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .build-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .build-open {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 38px;
+    }
+
+    .build-open:hover { color: var(--accent); text-decoration: underline; }
+
+    .build-lh {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--subtle);
+    }
+
+    /* Two-Person Studio Workflow Block */
+    .studio-sec {
+      padding: 32px 0 44px;
+      border-top: 1px solid var(--border);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px;
+    }
+
+    .studio-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .studio-card h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      margin: 4px 0 6px;
+    }
+
+    .studio-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 34px;
+      font-size: 13px;
+      color: var(--subtle);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .builds-grid, .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-in { gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+      .brand { gap: 7px; min-width: 0; }
+      .brand-name { font-size: 16px; white-space: nowrap; }
+      .cta-pill { min-height: 36px; padding: 6px 12px; font-size: 12px; }
+      .nav-link { display: none; }
+      .hero { padding: 14px 0 12px; }
+      h1 { font-size: 25px; margin-bottom: 5px; }
+      .hero-sub { font-size: 13.5px; }
+      .gate-pill { font-size: 10.5px; padding: 5px 8px; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .goal-bar { margin-top: 10px; gap: 5px; }
+      .goal-lbl { display: none; }
+      .goal-btn { min-height: 36px; padding: 5px 10px; font-size: 12px; }
+      .builds-sec { padding: 12px 0 18px; }
+      .builds-grid { gap: 12px; }
+      .build-media { aspect-ratio: 16 / 7.5; }
+      .build-body { padding: 11px 13px; gap: 5px; }
+      .build-card h2 { font-size: 17.5px; }
+      .build-line { font-size: 13px; line-height: 1.4; }
+      .try-this { font-size: 12px; padding: 6px 9px; margin: 0; }
+      .build-foot { padding-top: 7px; }
+      .build-open { min-height: 32px; font-size: 13px; }
+      .studio-sec { padding: 18px 0 24px; }
+      .studio-grid { gap: 10px; }
+      .studio-card { padding: 13px 14px; }
+      .studio-card h3 { font-size: 16.5px; }
+      .studio-card p { font-size: 12.5px; line-height: 1.45; }
+      footer { padding: 14px 0 22px; font-size: 12px; }
     }
   </style>
 </head>
 <body>
-  <div class="cursor" aria-hidden="true"><span class="cursor__label" data-cursor-label></span></div>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top" data-cursor="Home">
-        <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
-          <rect x="2" y="2" width="24" height="24" rx="6" fill="none" stroke="#8E6F47" stroke-width="1.5"/>
-          <path d="M8 20 V8 H13 M20 8 V20 H15 M8 14 H20" fill="none" stroke="#1C1B19" stroke-width="1.6" stroke-linecap="round"/>
-          <circle cx="14" cy="14" r="2.2" fill="#8E6F47"/>
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="6" fill="none" stroke="#735632" stroke-width="1.6" />
+          <path d="M8 20V8h5M20 8v12h-5M8 14h12" fill="none" stroke="#1C1B19" stroke-width="1.7" stroke-linecap="round" />
         </svg>
-        <div>
-          <div class="brand-name">Hayk S.<span class="brand-x"> &middot; Engineering</span></div>
-          <div class="brand-sub">Next.js &middot; Brand Websites &middot; Python QA</div>
-        </div>
+        <span class="brand-name">Hayk S. &middot; Web studio</span>
       </a>
-      <nav class="nav-links" aria-label="Portfolio navigation">
-        <a class="txt" href="#work" data-cursor="Work">Live Work</a>
-        <a class="txt" href="#standards" data-cursor="Rules">How We Work</a>
-        <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" data-cursor="Upwork">Upwork Profile &rarr;</a>
+      <nav class="nav-right" aria-label="Primary navigation">
+        <a class="nav-link" href="#builds">Nine Builds</a>
+        <a class="nav-link" href="#how-we-work">Two People</a>
+        <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Upwork Profile &rarr;</a>
       </nav>
     </div>
   </header>
 
   <main id="top" class="wrap">
     <section class="hero">
-      <div class="hero-grid">
+      <div class="hero-top">
         <div>
-          <div class="eyebrow">LIVE PORTFOLIO &middot; FIXED-PRICE MILESTONES ON UPWORK</div>
-          <h1>Fast Web Apps, Multi-Page Sites &amp; <em>Python Automation</em></h1>
-          <p class="hero-sub">Every project below runs live in your browser so you can click, resize, and inspect real code instead of static mockups. Every release passes our automated Playwright gate across 1440px, 390px, and 375px viewports with zero errors.</p>
-          <div class="hero-badges">
-            <span class="badge">Next.js 15 &middot; React 19 &middot; TypeScript</span>
-            <span class="badge">Python &middot; Playwright &middot; QA Audits</span>
-            <span class="badge">Fixed-Price Milestones</span>
-          </div>
-          <div class="hero-actions">
-            <a class="cta-pill" href="#work" data-cursor="Explore">Explore 7 live builds &darr;</a>
-            <a class="ghost-link" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" data-cursor="Upwork">Hire us on Upwork &rarr;</a>
-          </div>
+          <h1>Websites and web apps you can try right now.</h1>
+          <p class="hero-sub">Nine live builds. Two people. Fixed price.</p>
         </div>
+        <div class="gate-pill" id="hub-gate-pill">
+          <strong data-fact="gate_pages">100</strong> pages &middot; <strong data-fact="gate_renders">300</strong> renders &middot; <strong data-fact="gate_errors">0</strong> issues &middot; <span data-fact="gate_date">Dec 25, 2026</span>
+        </div>
+      </div>
 
-        <aside class="telemetry-card" aria-label="Portfolio QA verification summary">
-          <div class="tel-head">
-            <span>RELEASE GATE TELEMETRY</span>
-            <span class="tel-live"><span class="tel-dot" aria-hidden="true"></span>ALL PASS</span>
-          </div>
-          <div class="tel-metrics">
-            <div class="tel-stat"><b>7 Live</b><span>Interactive Builds</span></div>
-            <div class="tel-stat"><b>93 Pages</b><span>Chromium QA Tested</span></div>
-            <div class="tel-stat"><b>0 Errors</b><span>1440 / 390 / 375 px</span></div>
-            <div class="tel-stat"><b>100 A11y</b><span>WCAG AA Verified</span></div>
-          </div>
-          <div class="tel-jump-label">QUICK LAUNCH LIVE DEMOS</div>
-          <div class="tel-jumps">
-            <a class="tel-jump" href="pulseboard/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Pulseboard</span><span>&rarr;</span></a>
-            <a class="tel-jump" href="aura-medspa/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Aura MedSpa</span><span>&rarr;</span></a>
-            <a class="tel-jump" href="nodeframe/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Nodeframe</span><span>&rarr;</span></a>
-            <a class="tel-jump" href="crestline-dental/index.html" data-cursor="Launch" data-cursor-dark="true"><span>Crestline 75p</span><span>&rarr;</span></a>
-          </div>
-        </aside>
+      <div class="goal-bar" role="group" aria-label="Filter builds by what you need">
+        <span class="goal-lbl">What do you need?</span>
+        <button type="button" class="goal-btn" data-goal="all" aria-pressed="true">All 9 builds</button>
+        <button type="button" class="goal-btn" data-goal="fix-next" aria-pressed="false">Fix a Next.js app</button>
+        <button type="button" class="goal-btn" data-goal="redesign" aria-pressed="false">Redesign a service site</button>
+        <button type="button" class="goal-btn" data-goal="calculator" aria-pressed="false">Add a quote calculator</button>
+        <button type="button" class="goal-btn" data-goal="check-site" aria-pressed="false">Check my site</button>
       </div>
     </section>
 
-    <!-- INTERACTIVE 7-CASE VISUAL PORTFOLIO SHOWCASE -->
-    <section id="work" class="sec">
-      <div class="filter-bar">
-        <div>
-          <div class="eyebrow">SELECTED LIVE BUILDS (7)</div>
-          <h2 class="sec-title" style="margin-bottom:0;">Open &amp; inspect <em>every build.</em></h2>
-        </div>
-        <div class="filter-group" role="group" aria-label="Filter projects by category">
-          <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true" data-cursor="Filter">All (7)</button>
-          <button class="filter-btn" type="button" data-filter="webapp" aria-pressed="false" data-cursor="Filter">Web Apps (2)</button>
-          <button class="filter-btn" type="button" data-filter="multipage" aria-pressed="false" data-cursor="Filter">Brand &amp; Redesigns (4)</button>
-          <button class="filter-btn" type="button" data-filter="python" aria-pressed="false" data-cursor="Filter">Python &amp; QA (1)</button>
-        </div>
-      </div>
+    <section class="builds-sec" id="builds" aria-label="Nine live portfolio builds">
+      <div class="builds-grid" id="builds-grid">
 
-      <div class="projects-grid">
-        <!-- Case 1 (Featured Flagship): Pulseboard Next.js 15 -->
-        <article class="proj-card featured" data-cat="webapp">
-          <a class="proj-visual" href="pulseboard/index.html" aria-label="Launch Pulseboard Next.js 15 SaaS Analytics Dashboard">
-            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/pulseboard/</span></div>
-            <div class="proj-shot-wrap">
-              <img src="proof/thumbs/pulseboard.webp" alt="Pulseboard Next.js 15 SaaS analytics dashboard preview" width="760" height="475" loading="eager" fetchpriority="high" />
-            </div>
+        <!-- 1. Rescue Lab (FIRST for Fix a Next.js app!) -->
+        <article class="build-card" data-id="rescue-lab" data-goals="fix-next check-site">
+          <a class="build-media" href="rescue-lab/index.html" aria-label="Open Rescue Lab before and after Next.js 15 app">
+            <picture>
+              <source srcset="proof/thumbs/rescue-lab.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/rescue-lab.webp" alt="Rescue Lab Next.js 15 before and after live comparison" width="760" height="475" fetchpriority="high" />
+            </picture>
+            <span class="build-badge">Next.js 15 · Rescue</span>
           </a>
-          <div class="proj-body">
-            <div class="proj-meta"><span>CASE 01 &middot; NEXT.JS 15 APP ROUTER</span><span>114&ndash;117 KB FIRST-LOAD JS</span></div>
-            <h3>Pulseboard: SaaS Analytics Dashboard</h3>
-            <p>Static-exported Next.js 15 App Router dashboard in strict TypeScript: hand-built interactive SVG charts, a focus-trapped customer drawer, a keyboard-navigable Ctrl+K command palette, and Ivory/Obsidian themes that persist cleanly.</p>
-            <div class="chips">
-              <span class="chip">Next.js 15</span><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind CSS 4</span>
-            </div>
-            <div class="proj-foot">
-              <a class="proj-link" href="pulseboard/index.html">Launch Pulseboard Live &rarr;</a>
-              <span class="proj-note">3 routes &middot; light + dark themes</span>
+          <div class="build-body">
+            <div class="build-head"><h2>Rescue Lab: AI-Built Next.js App</h2></div>
+            <p class="build-line">Same booking app side by side: five real faults kept on purpose next to five clean fixes.</p>
+            <p class="try-this"><strong>Try this:</strong> Filter by Facial, click Details, hit Back — compare Before vs After.</p>
+            <div class="build-foot">
+              <a class="build-open" href="rescue-lab/index.html">Open Rescue Lab &rarr;</a>
+              <span class="build-lh" data-lh="rescue_after">After: 99 Perf · 100 A11y · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
-        <!-- Case 2: Crestline Dental 75-Page Dual-Hub -->
-        <article class="proj-card" data-cat="multipage">
-          <a class="proj-visual" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page Dual-Hub Architecture">
-            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/crestline-dental/</span></div>
-            <div class="proj-shot-wrap">
-              <img src="proof/thumbs/crestline.webp" alt="Crestline Dental Group dual-hub editorial design preview" width="760" height="475" loading="lazy" decoding="async" />
-            </div>
+        <!-- 2. Directions Kit (Fernhill HVAC) -->
+        <article class="build-card" data-id="directions-kit" data-goals="redesign">
+          <a class="build-media" href="directions-kit/index.html" aria-label="Open Fernhill Heating and Air three homepage directions">
+            <picture>
+              <source srcset="proof/thumbs/directions-kit.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/directions-kit.webp" alt="Fernhill Heating and Air Calm Bold and Friendly directions preview" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">US Service Site · 3 Layouts</span>
           </a>
-          <div class="proj-body">
-            <div class="proj-meta"><span>CASE 02 &middot; MULTI-LOCATION REDESIGN</span><span>75 PAGES &middot; 44-RULE 301 MAP</span></div>
-            <h3>Crestline Dental Group: Dual-Hub Site Architecture</h3>
-            <p>Fictional two-location dental group comparing Editorial Style A and Warm Style B: 36 pages each, static architectural inline SVG clinician plates, 10 individual anatomical before/after smile sliders per style, live Google Map embed, and a 44-rule 301 redirect map.</p>
-            <div class="chips">
-              <span class="chip">75 HTML Pages</span><span class="chip">Inline SVG Art</span><span class="chip">301 Redirects</span><span class="chip">Reference Concept</span>
-            </div>
-            <div class="proj-foot">
-              <a class="proj-link" href="crestline-dental/index.html">Open Dual-Hub Architecture &rarr;</a>
-              <span class="proj-note">Fictional practice &middot; sample data</span>
+          <div class="build-body">
+            <div class="build-head"><h2>Fernhill Heating &amp; Air: Three Directions</h2></div>
+            <p class="build-line">One fictional US HVAC company built in three distinct layouts: Calm, Bold, and Friendly.</p>
+            <p class="try-this"><strong>Try this:</strong> Click Compare Split, drag the divider, switch to Phone (390px), then Copy my choice.</p>
+            <div class="build-foot">
+              <a class="build-open" href="directions-kit/index.html">Open 3 Directions &rarr;</a>
+              <span class="build-lh" data-lh="directions_kit">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
-        <!-- Case 3: Aura MedSpa Dark Luxury (NEW!) -->
-        <article class="proj-card" data-cat="multipage">
-          <a class="proj-visual" href="aura-medspa/index.html" aria-label="Open Aura MedSpa Dark-Luxury Regenerative Aesthetics Showcase">
-            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/aura-medspa/</span></div>
-            <div class="proj-shot-wrap">
-              <img src="proof/thumbs/aura-medspa.webp" alt="Aura MedSpa dark-luxury regenerative aesthetics website preview" width="760" height="475" loading="lazy" decoding="async" />
-            </div>
+        <!-- 3. Interactive Quote Calculators (/calculators/) -->
+        <article class="build-card" data-id="calculators" data-goals="calculator">
+          <a class="build-media" href="calculators/index.html" aria-label="Open Interactive Quote Calculators">
+            <picture>
+              <source srcset="proof/thumbs/calculators.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/calculators.webp" alt="Three interactive quote calculators with live inbox lead preview" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">3 Estimators · Live Lead</span>
           </a>
-          <div class="proj-body">
-            <div class="proj-meta"><span>CASE 03 &middot; DARK-LUXURY BRAND SITE</span><span>5 PAGES &middot; X-RAY PROTOCOL CARDS</span></div>
-            <h3>Aura MedSpa: Regenerative Aesthetics Showcase</h3>
-            <p>Obsidian-and-mint 5-page dark-luxury concept for a fictional longevity clinic: dual-layer X-ray hover protocol cards, filterable 40-protocol menu, custom ARIA booking calendar and listboxes, WebP imagery, and labeled luxury desktop cursor.</p>
-            <div class="chips">
-              <span class="chip">Dark-Mode UI</span><span class="chip">5 Pages</span><span class="chip">ARIA Booking Flow</span><span class="chip">Reference Concept</span>
-            </div>
-            <div class="proj-foot">
-              <a class="proj-link" href="aura-medspa/index.html">Open Aura MedSpa &rarr;</a>
-              <a class="proj-link" href="aura-medspa/rejuvenation.html">Explore Protocols &rarr;</a>
+          <div class="build-body">
+            <div class="build-head"><h2>Quote Calculators &amp; Owner Lead Preview</h2></div>
+            <p class="build-line">Flooring by room &amp; sq ft, software scope, and a tooth-by-tooth planner fed from one price table.</p>
+            <p class="try-this"><strong>Try this:</strong> Edit any price in the rate table and watch the owner inbox email update live.</p>
+            <div class="build-foot">
+              <a class="build-open" href="calculators/index.html">Open 3 Calculators &rarr;</a>
+              <span class="build-lh" data-lh="calculators">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
-        <!-- Case 4: Nodeframe Spatial Canvas -->
-        <article class="proj-card" data-cat="webapp">
-          <a class="proj-visual" href="nodeframe/index.html" aria-label="Launch Nodeframe Offline-First Canvas Workspace">
-            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/nodeframe/</span></div>
-            <div class="proj-shot-wrap">
-              <img src="proof/thumbs/nodeframe.webp" alt="Nodeframe spatial canvas workspace with wired blocks and flowchart" width="760" height="475" loading="lazy" decoding="async" />
-            </div>
+        <!-- 4. Pulseboard (Next.js 15 Founder SaaS) -->
+        <article class="build-card" data-id="pulseboard" data-goals="fix-next">
+          <a class="build-media" href="pulseboard/index.html" aria-label="Open Pulseboard Next.js 15 Founder Dashboard">
+            <picture>
+              <source srcset="proof/thumbs/pulseboard.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/pulseboard.webp" alt="Pulseboard Next.js 15 SaaS founder workspace preview" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">Next.js 15 · TypeScript</span>
           </a>
-          <div class="proj-body">
-            <div class="proj-meta"><span>CASE 04 &middot; SPATIAL WEB APPLICATION</span><span>5,890+ LINES &middot; 0 DEPENDENCIES</span></div>
-            <h3>Nodeframe: Offline-First Canvas Workspace</h3>
-            <p>Zero-dependency vanilla JS workspace with infinite pan and zoom, wired connections between 12 block types (including full-width SVG flowcharts), nested portals, drag-and-drop Kanban, Ctrl+K search, 3 themes (Core, Cobalt Crimson, Aurora Pulse), and IndexedDB auto-save.</p>
-            <div class="chips">
-              <span class="chip">Vanilla JS</span><span class="chip">HTML5 Canvas</span><span class="chip">IndexedDB</span><span class="chip">3 Live Themes</span>
-            </div>
-            <div class="proj-foot">
-              <a class="proj-link" href="nodeframe/index.html">Launch Nodeframe Live &rarr;</a>
-              <span class="proj-note">Pre-loaded workspace &middot; best on desktop</span>
+          <div class="build-body">
+            <div class="build-head"><h2>Pulseboard: Founder Revenue Workspace</h2></div>
+            <p class="build-line">Clean SaaS analytics in Geist &amp; Geist Mono with URL-persisted filters, CSV export, and UI state tools.</p>
+            <p class="try-this"><strong>Try this:</strong> Scrub across the MRR chart to update all 4 KPIs, or click a funnel step to filter accounts.</p>
+            <div class="build-foot">
+              <a class="build-open" href="pulseboard/index.html">Open Pulseboard &rarr;</a>
+              <span class="build-lh" data-lh="pulseboard">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
-        <!-- Case 5: Aurelia + Interactive Calculator -->
-        <article class="proj-card" data-cat="multipage">
-          <a class="proj-visual" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier Editorial Site and Calculator">
-            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/aurelia/</span></div>
-            <div class="proj-shot-wrap">
-              <img src="proof/thumbs/aurelia.webp" alt="Aurelia Smile Atelier champagne and espresso editorial website preview" width="760" height="475" loading="lazy" decoding="async" />
-            </div>
+        <!-- 5. Crestline Dental Group (75-Page Dual-Hub) -->
+        <article class="build-card" data-id="crestline" data-goals="redesign">
+          <a class="build-media" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page dual-hub concept">
+            <picture>
+              <source srcset="proof/thumbs/crestline.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/crestline.webp" alt="Crestline Dental Group Design A vs Design B live divider" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">75 Pages · 301 SEO Map</span>
           </a>
-          <div class="proj-body">
-            <div class="proj-meta"><span>CASE 05 &middot; EDITORIAL + CALCULATOR</span><span>5 PAGES &middot; ZERO DEPENDENCIES</span></div>
-            <h3>Aurelia Smile Atelier &amp; Interactive Scope Calculator</h3>
-            <p>Hand-coded 5-page editorial concept in champagne and espresso tones: sticky 5-station ceramics lab tour, interactive treatment scope calculator that carries selections straight into consultation booking, WebP media, and luxury desktop cursor.</p>
-            <div class="chips">
-              <span class="chip">HTML5 / CSS3</span><span class="chip">Scope Calculator</span><span class="chip">WebP Optimized</span><span class="chip">Reference Concept</span>
-            </div>
-            <div class="proj-foot">
-              <a class="proj-link" href="aurelia/index.html">Open Aurelia &rarr;</a>
-              <a class="proj-link" href="aurelia/treatments.html">Try Scope Calculator &rarr;</a>
+          <div class="build-body">
+            <div class="build-head"><h2>Crestline Dental: Two 36-Page Systems</h2></div>
+            <p class="build-line">One fictional two-location practice built in Editorial Stone (A) and Warm Neighborhood (B) with 16 unique guides.</p>
+            <p class="try-this"><strong>Try this:</strong> Drag the A vs B divider, then pick shade B1 in the arch planner to see teeth change color.</p>
+            <div class="build-foot">
+              <a class="build-open" href="crestline-dental/index.html">Open Dual-Hub &rarr;</a>
+              <span class="build-lh" data-lh="crestline_hub">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
-        <!-- Case 6: Automated Website QA Engine -->
-        <article class="proj-card" data-cat="python">
-          <a class="proj-visual" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine Showcase">
-            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/audit-showcase/</span></div>
-            <div class="proj-shot-wrap">
-              <img src="proof/thumbs/audit-showcase.webp" alt="Automated Website QA Engine Playwright gate and 5-page PDF report preview" width="760" height="475" loading="lazy" decoding="async" />
-            </div>
+        <!-- 6. Automated Website QA & Audit Engine -->
+        <article class="build-card" data-id="audit-showcase" data-goals="check-site">
+          <a class="build-media" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine">
+            <picture>
+              <source srcset="proof/thumbs/audit-showcase.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/audit-showcase.webp" alt="Automated Playwright QA engine catching five Rescue Lab faults" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">Python · Playwright QA</span>
           </a>
-          <div class="proj-body">
-            <div class="proj-meta"><span>CASE 06 &middot; PYTHON + PLAYWRIGHT QA</span><span>5-PAGE PDF AUDIT REPORT</span></div>
-            <h3>Automated Website QA &amp; Audit Engine</h3>
-            <p>Two Python + Playwright tools: a release gate that opens every page at 1440px, 390px, and 375px touch and blocks releases on console errors, overflow, broken assets, leaks, or EXIF; plus a live-site auditor generating a 5-page PDF report.</p>
-            <div class="chips">
-              <span class="chip">Python 3.14</span><span class="chip">Playwright</span><span class="chip">1440 / 390 / 375 QA</span><span class="chip">PDF Report</span>
-            </div>
-            <div class="proj-foot">
-              <a class="proj-link" href="audit-showcase/index.html">Open Audit Showcase &amp; PDF &rarr;</a>
-              <span class="proj-note">Real terminal logs &middot; sample PDF</span>
+          <div class="build-body">
+            <div class="build-head"><h2>Automated Website QA &amp; Audit Engine</h2></div>
+            <p class="build-line">Real release gate catching console errors, oversized hero files, dead buttons, and leaks before launch.</p>
+            <p class="try-this"><strong>Try this:</strong> Click any dark log finding to highlight it on the screenshot, then flip through the live PDF.</p>
+            <div class="build-foot">
+              <a class="build-open" href="audit-showcase/index.html">Open QA Engine &rarr;</a>
+              <span class="build-lh" data-lh="audit_showcase">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
-        <!-- Case 7: Directions Kit -->
-        <article class="proj-card" data-cat="multipage">
-          <a class="proj-visual" href="directions-kit/index.html" aria-label="Open One Content File Three Homepage Directions Starter">
-            <div class="proj-chrome"><span class="proj-dots"><i></i><i></i><i></i></span><span class="proj-url">/directions-kit/</span></div>
-            <div class="proj-shot-wrap">
-              <img src="proof/thumbs/directions-kit.webp" alt="Three live homepage design directions driven by one JSON file" width="760" height="475" loading="lazy" decoding="async" />
-            </div>
+        <!-- 7. Aurelia Smile Atelier -->
+        <article class="build-card" data-id="aurelia" data-goals="calculator">
+          <a class="build-media" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier porcelain editorial concept">
+            <picture>
+              <source srcset="proof/thumbs/aurelia.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/aurelia.webp" alt="Aurelia porcelain white editorial dental atelier" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">5 Pages · Unified Plan</span>
           </a>
-          <div class="proj-body">
-            <div class="proj-meta"><span>CASE 07 &middot; RAPID PREVIEW SYSTEM</span><span>1 JSON &middot; 3 LIVE THEMES</span></div>
-            <h3>One Content File, Three Homepage Directions</h3>
-            <p>One content.json file drives an 8-section homepage switching live between Editorial, SaaS, and Warm visual directions—with theme-aware inline SVGs, an interactive scope estimator, and a sticky mobile action bar for Milestone 1 reviews.</p>
-            <div class="chips">
-              <span class="chip">3 Switchable Themes</span><span class="chip">Custom SVGs</span><span class="chip">Scope Estimator</span><span class="chip">Zero Dependencies</span>
-            </div>
-            <div class="proj-foot">
-              <a class="proj-link" href="directions-kit/index.html">Switch All 3 Directions Live &rarr;</a>
-              <span class="proj-note">Built for fast Milestone 1 previews</span>
+          <div class="build-body">
+            <div class="build-head"><h2>Aurelia Smile Atelier</h2></div>
+            <p class="build-line">Porcelain-white editorial concept featuring ceramics atelier photography, 4 before/after sliders, and a portable plan.</p>
+            <p class="try-this"><strong>Try this:</strong> Pick two protocols on Treatments, hit Book with this plan, and watch totals &amp; weeks carry over.</p>
+            <div class="build-foot">
+              <a class="build-open" href="aurelia/index.html">Open Aurelia &rarr;</a>
+              <span class="build-lh" data-lh="aurelia_home">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
+
+        <!-- 8. Aura MedSpa -->
+        <article class="build-card" data-id="aura-medspa" data-goals="redesign">
+          <a class="build-media" href="aura-medspa/index.html" aria-label="Open Aura MedSpa dark luxury concept">
+            <picture>
+              <source srcset="proof/thumbs/aura-medspa.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/aura-medspa.webp" alt="Aura MedSpa dark evening brand concept with 3-tap matcher" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">5 Pages · 3-Tap Matcher</span>
+          </a>
+          <div class="build-body">
+            <div class="build-head"><h2>Aura MedSpa: Evening Aesthetics</h2></div>
+            <p class="build-line">Dark-luxury concept with live evening booking slots, a 3-tap protocol matcher, and a Day 0–90 skin-layer timeline.</p>
+            <p class="try-this"><strong>Try this:</strong> Tap three preferences in the matcher and carry your matched session + evening slot into booking.</p>
+            <div class="build-foot">
+              <a class="build-open" href="aura-medspa/index.html">Open Aura MedSpa &rarr;</a>
+              <span class="build-lh" data-lh="aura_medspa">Mobile LH · Dec 25, 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 9. Nodeframe -->
+        <article class="build-card" data-id="nodeframe" data-goals="fix-next">
+          <a class="build-media" href="nodeframe/index.html" aria-label="Open Nodeframe spatial canvas workspace">
+            <picture>
+              <source srcset="proof/thumbs/nodeframe.webp" media="(prefers-reduced-motion: reduce)" />
+              <img src="proof/clips/nodeframe.webp" alt="Nodeframe interactive node canvas with 500-node stress test" width="760" height="475" loading="lazy" />
+            </picture>
+            <span class="build-badge">Canvas · 500-Node Test</span>
+          </a>
+          <div class="build-body">
+            <div class="build-head"><h2>Nodeframe: Spatial Node Canvas</h2></div>
+            <p class="build-line">Zero-dependency canvas opening straight into a live wired plan with 5 workspaces, Kanban links, and phone reading view.</p>
+            <p class="try-this"><strong>Try this:</strong> Hit Load 500 nodes and drag the background while watching the live FPS counter.</p>
+            <div class="build-foot">
+              <a class="build-open" href="nodeframe/index.html">Open Nodeframe &rarr;</a>
+              <span class="build-lh" data-lh="nodeframe">Mobile LH · Dec 25, 2026</span>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- THREE UNIQUE ARCHITECTURAL ENGINEERING STANDARDS -->
-    <section id="standards" class="sec">
-      <div class="eyebrow">HOW WE WORK</div>
-      <h2 class="sec-title">Three rules behind <em>every build.</em></h2>
-      <div class="standards-frame">
-        <article class="std-col">
-          <div class="std-head">
-            <span class="std-num">Standard I</span>
-            <span class="std-tag">DUAL-VIEWPORT PRECISION</span>
-          </div>
-          <div class="std-svg-box">
-            <svg viewBox="0 0 300 140" style="width:100%;height:auto;display:block;" role="img" aria-label="1440px desktop and 390px mobile responsive blueprint">
-              <rect x="6" y="6" width="288" height="128" rx="8" fill="#FFFFFF" stroke="#E1D9C9"/>
-              <path d="M16 24 V14 H26 M274 14 H284 V24 M16 116 V126 H26 M274 126 H284 V116" fill="none" stroke="#8E6F47" stroke-width="1.2"/>
-              <rect x="34" y="30" width="146" height="82" rx="6" fill="#FAF8F3" stroke="#1C1B19" stroke-width="1.4"/>
-              <line x1="34" y1="46" x2="180" y2="46" stroke="#E1D9C9"/>
-              <rect x="44" y="54" width="58" height="46" rx="4" fill="rgba(142,111,71,0.14)" stroke="#8E6F47"/>
-              <rect x="110" y="54" width="60" height="20" rx="4" fill="#FFFFFF" stroke="#C4B499"/>
-              <rect x="110" y="80" width="60" height="20" rx="4" fill="#FFFFFF" stroke="#C4B499"/>
-              <line x1="184" y1="71" x2="212" y2="71" stroke="#8E6F47" stroke-dasharray="3 2"/>
-              <circle cx="198" cy="71" r="3" fill="#8E6F47"/>
-              <rect x="216" y="34" width="48" height="78" rx="8" fill="#FAF8F3" stroke="#8E6F47" stroke-width="1.5"/>
-              <rect x="224" y="48" width="32" height="22" rx="3" fill="rgba(142,111,71,0.16)" stroke="#8E6F47"/>
-              <rect x="224" y="76" width="32" height="12" rx="3" fill="#FFFFFF" stroke="#C4B499"/>
-              <rect x="224" y="92" width="32" height="10" rx="3" fill="#FFFFFF" stroke="#C4B499"/>
-              <text x="107" y="122" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#5E574D">1440px DESKTOP</text>
-              <text x="240" y="122" text-anchor="middle" font-family="monospace" font-size="8.5" fill="#735632">390px</text>
-            </svg>
-          </div>
-          <h3>Built for Phones First</h3>
-          <p>Every layout is checked at 1440px desktop and at 390px and 375px phone widths: no sideways scroll, no clipped text, visible keyboard focus, and clean semantic landmarks.</p>
-        </article>
+    <!-- TWO PEOPLE, FIXED PRICE -->
+    <section class="studio-sec" id="how-we-work" aria-labelledby="how-h">
+      <div class="mono" style="font-size:11.5px;color:var(--accent);font-weight:600;text-transform:uppercase;">HOW THIS TWO-PERSON STUDIO WORKS</div>
+      <h2 id="how-h" style="font-family:var(--font-serif);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;margin:6px 0 4px;">Clear ownership. Live links from Milestone 1.</h2>
 
-        <article class="std-col">
-          <div class="std-head">
-            <span class="std-num">Standard II</span>
-            <span class="std-tag">AUTOMATED PLAYWRIGHT QA</span>
-          </div>
-          <div class="std-svg-box">
-            <svg viewBox="0 0 300 140" style="width:100%;height:auto;display:block;" role="img" aria-label="Automated Playwright QA orbital verification dial">
-              <rect x="6" y="6" width="288" height="128" rx="8" fill="#FFFFFF" stroke="#E1D9C9"/>
-              <path d="M16 24 V14 H26 M274 14 H284 V24 M16 116 V126 H26 M274 126 H284 V116" fill="none" stroke="#8E6F47" stroke-width="1.2"/>
-              <line x1="150" y1="16" x2="150" y2="124" stroke="rgba(28,27,25,0.06)" stroke-dasharray="3 3"/>
-              <line x1="30" y1="70" x2="270" y2="70" stroke="rgba(28,27,25,0.06)" stroke-dasharray="3 3"/>
-              <circle cx="150" cy="70" r="46" fill="none" stroke="#C4B499" stroke-dasharray="4 4"/>
-              <circle cx="150" cy="70" r="30" fill="rgba(142,111,71,0.09)" stroke="#8E6F47" stroke-width="1.4"/>
-              <circle cx="150" cy="24" r="4" fill="#8E6F47"/>
-              <circle cx="196" cy="70" r="4" fill="#2D5A52"/>
-              <circle cx="150" cy="116" r="4" fill="#8E6F47"/>
-              <circle cx="104" cy="70" r="4" fill="#1C1B19"/>
-              <text x="150" y="68" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#1C1B19">0 ERR</text>
-              <text x="150" y="80" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#735632">VERIFIED</text>
-              <text x="54" y="34" font-family="monospace" font-size="8" fill="#5E574D">CONSOLE</text>
-              <text x="208" y="34" font-family="monospace" font-size="8" fill="#5E574D">IMAGES</text>
-              <text x="54" y="114" font-family="monospace" font-size="8" fill="#5E574D">LINKS</text>
-              <text x="208" y="114" font-family="monospace" font-size="8" fill="#5E574D">EXIF</text>
-            </svg>
-          </div>
-          <h3>Checked Before You Open It</h3>
-          <p>A headless Chromium script loads every page at desktop and phone widths and blocks handoff on console errors, broken images, broken internal links, sideways scroll, or leftover EXIF metadata.</p>
-        </article>
-
-        <article class="std-col">
-          <div class="std-head">
-            <span class="std-num">Standard III</span>
-            <span class="std-tag">FIXED-PRICE MILESTONES</span>
-          </div>
-          <div class="std-svg-box">
-            <svg viewBox="0 0 300 140" style="width:100%;height:auto;display:block;" role="img" aria-label="Three-step fixed price milestone flow">
-              <rect x="6" y="6" width="288" height="128" rx="8" fill="#FFFFFF" stroke="#E1D9C9"/>
-              <path d="M16 24 V14 H26 M274 14 H284 V24 M16 116 V126 H26 M274 126 H284 V116" fill="none" stroke="#8E6F47" stroke-width="1.2"/>
-              <rect x="24" y="42" width="72" height="56" rx="7" fill="#FAF8F3" stroke="#C4B499"/>
-              <text x="60" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#735632">01</text>
-              <text x="60" y="78" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#1C1B19">SCOPE</text>
-              <text x="60" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#5E574D">FIXED</text>
-              <line x1="96" y1="70" x2="114" y2="70" stroke="#8E6F47" stroke-width="1.4"/><circle cx="105" cy="70" r="2.6" fill="#8E6F47"/>
-              <rect x="114" y="42" width="72" height="56" rx="7" fill="rgba(142,111,71,0.14)" stroke="#8E6F47" stroke-width="1.5"/>
-              <text x="150" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#735632">02</text>
-              <text x="150" y="78" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#1C1B19">PREVIEW</text>
-              <text x="150" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#735632">LIVE URL</text>
-              <line x1="186" y1="70" x2="204" y2="70" stroke="#8E6F47" stroke-width="1.4"/><circle cx="195" cy="70" r="2.6" fill="#8E6F47"/>
-              <rect x="204" y="42" width="72" height="56" rx="7" fill="#FAF8F3" stroke="#2D5A52"/>
-              <text x="240" y="62" text-anchor="middle" font-family="monospace" font-size="9" fill="#2D5A52">03</text>
-              <text x="240" y="78" text-anchor="middle" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#1C1B19">HANDOFF</text>
-              <text x="240" y="90" text-anchor="middle" font-family="monospace" font-size="7.5" fill="#5E574D">CLEAN REPO</text>
-            </svg>
-          </div>
-          <h3>Fixed Price, Written Milestones</h3>
-          <p>A written scope, a live staging link early in Milestone 1, and a clean source handoff at the end. No hourly meter and no surprise invoices.</p>
-        </article>
+      <div class="studio-grid">
+        <div class="studio-card">
+          <span class="mono" style="font-size:11px;color:var(--accent);">ROLE 01 · HAYK S.</span>
+          <h3>Scope, Communication &amp; QA</h3>
+          <p>Your single point of contact on Upwork. Maps scope, sets fixed-price milestones, runs automated Playwright checks at 1440px and 375px, and approves every release.</p>
+        </div>
+        <div class="studio-card">
+          <span class="mono" style="font-size:11px;color:var(--accent);">ROLE 02 · DEDICATED DEVELOPER</span>
+          <h3>Clean Code &amp; Performance</h3>
+          <p>Writes the production Next.js, TypeScript, CSS, SVG, and 301 redirect builds directly to your specification with zero template bloat.</p>
+        </div>
+        <div class="studio-card">
+          <span class="mono" style="font-size:11px;color:var(--accent);">MILESTONE 1 DELIVERABLE</span>
+          <h3>Real Preview on Your Phone</h3>
+          <p>Instead of static mockups, Milestone 1 delivers a live clickable URL you test on your own phone alongside your URL/scope checklist before we build remaining pages.</p>
+        </div>
       </div>
     </section>
 
     <footer>
-      <span>All contracts, messages, and handoffs run through Upwork fixed-price milestones. Crestline, Aura MedSpa, Aurelia, and Pulseboard data are fictional concepts built to demonstrate our engineering.</span>
-      <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">View Upwork Profile &rarr;</a>
+      <span>Hayk S. &middot; Web studio &mdash; All sample businesses, names, and prices in these live demos are fictional.</span>
+      <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="font-weight:600;text-decoration:underline;">Message Hayk S. on Upwork &rarr;</a>
     </footer>
   </main>
 
   <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.proj-card');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-        btn.classList.add('active');
-        btn.setAttribute('aria-pressed', 'true');
-        const f = btn.dataset.filter;
-        cards.forEach(card => {
-          card.style.display = (f === 'all' || card.dataset.cat === f) ? '' : 'none';
+    (function () {
+      const GOAL_MAP = {
+        'fix-next': ['rescue-lab', 'pulseboard'],
+        'redesign': ['directions-kit', 'crestline'],
+        'calculator': ['calculators', 'aurelia'],
+        'check-site': ['audit-showcase', 'rescue-lab']
+      };
+      const grid = document.getElementById('builds-grid');
+      const cards = Array.from(grid.querySelectorAll('.build-card'));
+      const originalOrder = cards.slice();
+
+      document.querySelectorAll('.goal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const goal = btn.getAttribute('data-goal');
+          document.querySelectorAll('.goal-btn').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+
+          if (goal === 'all') {
+            originalOrder.forEach((c) => {
+              c.classList.remove('is-match', 'is-dimmed');
+              grid.appendChild(c);
+            });
+            return;
+          }
+          const picks = GOAL_MAP[goal] || [];
+          // Put the 2 highlighted builds FIRST in exact priority order (e.g. Rescue Lab #1 for Fix a Next.js app)
+          picks.forEach((pid) => {
+            const card = cards.find((c) => c.getAttribute('data-id') === pid);
+            if (card) {
+              card.classList.add('is-match');
+              card.classList.remove('is-dimmed');
+              grid.appendChild(card);
+            }
+          });
+          originalOrder.forEach((c) => {
+            if (!picks.includes(c.getAttribute('data-id'))) {
+              c.classList.remove('is-match');
+              c.classList.add('is-dimmed');
+              grid.appendChild(c);
+            }
+          });
         });
       });
-    });
 
-    /* Warm-Style Custom Circle Cursor + Middle-Click Autoscroll Disc */
-    (function initHubCursor() {
-      const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!finePointer || prefersReduced) return;
-
-      const cursor = document.querySelector('.cursor');
-      const label = cursor ? cursor.querySelector('[data-cursor-label]') : null;
-      if (!cursor) return;
-
-      const root = document.documentElement;
-      const hide = document.createElement('style');
-      hide.textContent = 'html, html *{cursor:none!important} ::-webkit-scrollbar, ::-webkit-scrollbar-track, ::-webkit-scrollbar-thumb{cursor:none!important} html.autoscroll-on .cursor{opacity:0!important;visibility:hidden!important}';
-      document.head.appendChild(hide);
-
-      const disc = document.createElement('div');
-      disc.className = 'autoscroll-disc';
-      disc.setAttribute('aria-hidden', 'true');
-      disc.innerHTML = '<svg viewBox="0 0 24 24"><path class="autoscroll-disc__up" d="M8 7l4-4 4 4"/><circle class="autoscroll-disc__dot" cx="12" cy="12" r="2.2"/><path class="autoscroll-disc__dn" d="M8 17l4 4 4-4"/></svg>';
-      document.body.appendChild(disc);
-
-      const lerp = (a, b, t) => a + (b - a) * t;
-      let autoScrollActive = false, autoOriginX = 0, autoOriginY = 0, autoCurX = 0, autoCurY = 0, autoDownTime = 0, autoRaf = null;
-      let live = false, off = false;
-      const m = { x: -100, y: -100 }, d = { x: -100, y: -100 };
-      let raf = null;
-
-      const show = (state) => {
-        const want = (off || autoScrollActive) ? false : state;
-        if (want === live) return;
-        live = want;
-        root.classList.toggle('cursor-on', want);
-      };
-
-      let edgeX = root.clientWidth, edgeY = root.clientHeight;
-      const measure = () => { edgeX = root.clientWidth; edgeY = root.clientHeight; };
-      window.addEventListener('resize', measure, { passive: true });
-      const inGutter = (x, y) => {
-        const hasVert = root.scrollHeight > window.innerHeight;
-        return (window.innerWidth > edgeX && x >= edgeX - 4) || (hasVert && x >= window.innerWidth - 15) || (window.innerHeight > edgeY && y >= edgeY - 4);
-      };
-
-      const tick = () => {
-        measure();
-        d.x = lerp(d.x, m.x, 0.85);
-        d.y = lerp(d.y, m.y, 0.85);
-        cursor.style.transform = `translate(${d.x.toFixed(2)}px, ${d.y.toFixed(2)}px) translate(-50%,-50%)`;
-        const settled = Math.abs(m.x - d.x) < 0.1 && Math.abs(m.y - d.y) < 0.1;
-        raf = settled ? null : requestAnimationFrame(tick);
-      };
-
-      const stopAutoScroll = (e) => {
-        if (!autoScrollActive) return;
-        autoScrollActive = false;
-        root.classList.remove('autoscroll-on');
-        root.style.scrollBehavior = '';
-        disc.classList.remove('is-active', 'is-up', 'is-dn');
-        disc.style.transform = `translate(${autoCurX.toFixed(1)}px, ${autoCurY.toFixed(1)}px) translate(-50%,-50%) scale(0.6)`;
-        if (autoRaf) { cancelAnimationFrame(autoRaf); autoRaf = null; }
-        const fx = (e && typeof e.clientX === 'number') ? e.clientX : autoCurX;
-        const fy = (e && typeof e.clientY === 'number') ? e.clientY : autoCurY;
-        m.x = d.x = fx; m.y = d.y = fy;
-        cursor.style.transform = `translate(${fx.toFixed(2)}px, ${fy.toFixed(2)}px) translate(-50%,-50%)`;
-        show(true);
-        if (!raf) raf = requestAnimationFrame(tick);
-      };
-
-      const tickAutoScroll = () => {
-        if (!autoScrollActive) return;
-        const dy = autoCurY - autoOriginY;
-        const absDy = Math.abs(dy);
-        if (absDy > 8) {
-          const sign = dy > 0 ? 1 : -1;
-          const speed = Math.min(48, Math.pow((absDy - 8) / 8.5, 1.35));
-          window.scrollBy({ top: sign * speed, left: 0, behavior: 'instant' });
-          disc.classList.toggle('is-dn', sign > 0);
-          disc.classList.toggle('is-up', sign < 0);
-        } else {
-          disc.classList.remove('is-up', 'is-dn');
+      // Hydrate exact verified gate & Lighthouse medians from /facts.json
+      fetch('facts.json').then(r => r.json()).then((f) => {
+        document.querySelectorAll('[data-fact]').forEach((el) => {
+          const k = el.getAttribute('data-fact');
+          if (f[k] !== undefined) el.textContent = String(f[k]);
+        });
+        if (f.lighthouse) {
+          document.querySelectorAll('[data-lh]').forEach((el) => {
+            const k = el.getAttribute('data-lh');
+            const m = f.lighthouse[k];
+            if (m) {
+              el.textContent = m.perf + ' Perf · ' + m.a11y + ' A11y · ' + m.date;
+            }
+          });
         }
-        autoRaf = requestAnimationFrame(tickAutoScroll);
-      };
-
-      window.addEventListener('mousedown', (e) => {
-        if (e.button === 1) {
-          e.preventDefault();
-          if (autoScrollActive) { stopAutoScroll(e); }
-          else {
-            autoScrollActive = true;
-            autoOriginX = autoCurX = m.x = d.x = e.clientX;
-            autoOriginY = autoCurY = m.y = d.y = e.clientY;
-            autoDownTime = performance.now();
-            root.classList.add('autoscroll-on');
-            root.style.scrollBehavior = 'auto';
-            show(false);
-            disc.style.transform = `translate(${autoCurX.toFixed(1)}px, ${autoCurY.toFixed(1)}px) translate(-50%,-50%) scale(1)`;
-            disc.classList.add('is-active');
-            disc.classList.remove('is-up', 'is-dn');
-            if (!autoRaf) autoRaf = requestAnimationFrame(tickAutoScroll);
-          }
-        } else if (autoScrollActive) {
-          e.preventDefault();
-          stopAutoScroll(e);
-        }
-      }, { passive: false });
-
-      window.addEventListener('mouseup', (e) => {
-        if (e.button === 1 && autoScrollActive) {
-          if (performance.now() - autoDownTime > 240 && Math.hypot(e.clientX - autoOriginX, e.clientY - autoOriginY) > 18) stopAutoScroll(e);
-        }
-      }, { passive: true });
-      window.addEventListener('auxclick', (e) => { if (e.button === 1) e.preventDefault(); }, { passive: false });
-      window.addEventListener('wheel', () => { if (autoScrollActive) stopAutoScroll(); }, { passive: true });
-      window.addEventListener('keydown', (e) => { if (autoScrollActive && (e.key === 'Escape' || e.key === 'ArrowUp' || e.key === 'ArrowDown')) stopAutoScroll(); });
-
-      const CLICKY = 'a, button, [data-cursor]';
-      const TEXTY = 'input:not([type="hidden"]), textarea';
-      const setState = (el) => {
-        const texty = el && el.closest ? el.closest(TEXTY) : null;
-        const clicky = !texty && el && el.closest ? el.closest(CLICKY) : null;
-        const darkZone = el && el.closest ? !!el.closest('.telemetry-card, .proj-visual') : false;
-        cursor.classList.toggle('is-text', !!texty);
-        cursor.classList.toggle('is-over', !!clicky);
-        cursor.classList.toggle('is-active', !!clicky);
-        cursor.classList.toggle('is-dark-target', darkZone || (clicky && clicky.hasAttribute('data-cursor-dark')));
-        let txt = '';
-        if (clicky) {
-          if (clicky.hasAttribute('data-cursor')) {
-            txt = clicky.getAttribute('data-cursor');
-          } else if (clicky.matches('[data-upwork-profile-link]')) {
-            txt = 'Upwork';
-          } else if (clicky.matches('.proj-visual')) {
-            txt = 'Open';
-          } else if (clicky.matches('.proj-link')) {
-            const href = clicky.getAttribute('href') || '';
-            if (href.includes('rejuvenation')) txt = 'Menu';
-            else if (href.includes('treatments')) txt = 'Calc';
-            else if (href.includes('audit')) txt = 'Audit';
-            else if (href.includes('directions')) txt = 'Themes';
-            else txt = 'Launch';
-          } else {
-            txt = 'Open';
-          }
-        }
-        cursor.classList.toggle('has-label', !!txt);
-        if (label) label.textContent = txt;
-      };
-
-      const resetCursorState = () => { setState(null); show(false); };
-
-      window.addEventListener('mousemove', (e) => {
-        if (autoScrollActive) {
-          autoCurX = m.x = d.x = e.clientX;
-          autoCurY = m.y = d.y = e.clientY;
-          disc.style.transform = `translate(${autoCurX.toFixed(1)}px, ${autoCurY.toFixed(1)}px) translate(-50%,-50%) scale(1)`;
-          return;
-        }
-        if (off) return;
-        if (inGutter(e.clientX, e.clientY)) { show(false); return; }
-        m.x = e.clientX; m.y = e.clientY;
-        show(true);
-        if (!raf) raf = requestAnimationFrame(tick);
-      }, { passive: true });
-
-      document.addEventListener('mouseover', (e) => {
-        if (inGutter(e.clientX, e.clientY)) { show(false); return; }
-        setState(e.target);
-        show(true);
-      }, { passive: true });
-      document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) resetCursorState(); });
-      document.addEventListener('mouseleave', resetCursorState);
-      document.addEventListener('pointerleave', resetCursorState);
-      window.addEventListener('blur', resetCursorState);
-      window.addEventListener('touchstart', () => { off = true; resetCursorState(); hide.remove(); }, { once: true, passive: true });
+      }).catch(() => {});
     })();
   </script>
 </body>

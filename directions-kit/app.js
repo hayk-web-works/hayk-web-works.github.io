@@ -117,9 +117,12 @@
     document.getElementById('est-sub').textContent = data.estimator.subtitle;
     renderEstimator();
 
-    document.getElementById('quotes-stack').innerHTML = data.testimonials
-      .map((t) => `<blockquote class="quote-card" style="margin:0"><p>&ldquo;${t.quote}&rdquo;</p><span>${t.author}</span></blockquote>`)
-      .join('');
+    const qStack = document.getElementById('quotes-stack');
+    if (qStack) {
+      qStack.innerHTML = (data.testimonials || [])
+        .map((t) => `<blockquote class="quote-card" style="margin:0"><p>&ldquo;${t.quote}&rdquo;</p><span>${t.author}</span></blockquote>`)
+        .join('');
+    }
 
     document.getElementById('faq-list').innerHTML = data.faqs
       .map((f, i) => `<details class="faq-item" ${i === 0 ? 'open' : ''}><summary>${f.q}</summary><p>${f.a}</p></details>`)

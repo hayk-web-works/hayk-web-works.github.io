@@ -1,7 +1,7 @@
 /* ============================================================================
    AURA MEDSPA & REGENERATIVE AESTHETICS — ZERO-LAG DARK EMERALD DESIGN SYSTEM
    5-Page Flagship Architecture · Compiled Layout Utilities (Zero CDN Runtime)
-   Luxury Cursor & Mobile Drawer ported from Engineering Portfolio Signature/Warm Engine
+   Luxury Cursor & Mobile Drawer ported from Hayk S., two-person web studio Signature/Warm Engine
    ============================================================================ */
 
 /* Fonts loaded non-blocking via <link> in HTML for instant mobile LCP */
@@ -15,7 +15,7 @@
 
   --text-primary:   #ece9e2;
   --text-secondary: #a3aca6;
-  --text-muted:     #66726b;
+  --text-muted:     #90A197;
 
   --accent-mint:    #34d399;
   --accent-emerald: #10b981;
@@ -29,7 +29,7 @@
   --glass-border:   rgba(255, 255, 255, 0.07);
 
   --font-heading:   'Cinzel', Georgia, serif;
-  --font-display:   'Syne', sans-serif;
+  --font-display:   'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body:      'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --ease-out:       cubic-bezier(0.22, 1, 0.36, 1);
@@ -258,17 +258,20 @@ html.cursor-on #cur-ring {
 }
 
 .site-nav {
-  position: fixed;
+  position: sticky;
   top: 0;
   left: 0;
   right: 0;
-  z-index: 90;
-  padding: 1.15rem var(--gutter);
+  z-index: 100;
+  padding: 1.05rem var(--gutter);
+  background: rgba(5, 8, 7, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.12);
   transition: transform 0.36s var(--ease-out), background-color 0.25s ease, border-color 0.25s ease, padding 0.25s ease;
 }
 
@@ -427,7 +430,7 @@ html.menu-open {
 .menu {
   position: fixed;
   inset: 0;
-  z-index: 120;
+  z-index: 1400;
   background: radial-gradient(circle at 85% 12%, rgba(16, 78, 56, 0.28), transparent 55%), #050807;
   height: 100dvh;
   max-height: 100dvh;
@@ -1649,15 +1652,12 @@ textarea.form-input {
 .cal__day--pad { pointer-events: none; }
 
 
-/* === 2026-12-19 UPWORK PORTFOLIO CONCEPT BAR, CONTRAST & MOBILE POLISH === */
-:root { --concept-h: 32px; }
-@media (max-width: 640px) { :root { --concept-h: 40px; } }
+/* === 2026-12-25 W1-02 CONCEPT BAR (FLOWS ABOVE NAV, NEVER BLOCKS MOBILE MENU CLOSE) === */
+:root { --concept-h: 0px; }
 .aura-concept-bar {
-  position: fixed;
-  top: 0; left: 0; right: 0;
-  z-index: 1200;
-  min-height: var(--concept-h);
-  padding: 6px 18px;
+  position: relative;
+  z-index: 95;
+  padding: 7px 18px;
   background: #0A0D0C;
   border-bottom: 1px solid rgba(110, 231, 183, 0.24);
   color: #D7E5DF;
@@ -1690,8 +1690,7 @@ textarea.form-input {
   font-size: 11px;
 }
 .aura-concept-bar__links a:hover { color: #6EE7B7; }
-.site-nav { top: var(--concept-h) !important; }
-html { scroll-padding-top: calc(var(--nav-h, 76px) + var(--concept-h, 32px) + 12px); }
+html { scroll-padding-top: calc(var(--nav-h, 76px) + 12px); }
 html, body { overflow-x: clip !important; }
 .aura-demo-note {
   margin-top: 12px;
@@ -1705,4 +1704,236 @@ html, body { overflow-x: clip !important; }
 }
 @media (max-width: 640px) {
   .aura-concept-bar__text { display: none; }
+}
+
+
+/* === WAVE 2 (5.3) AURA MEDSPA: CINZEL+INTER, 88/56 RHYTHM, >=4.5 CONTRAST, 3-TAP MATCHER, XRAY HOLD === */
+:root {
+  --font-heading: 'Cinzel', Georgia, serif;
+  --font-display: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --text-muted: #93A49A;
+  --text-secondary: #B4C0B9;
+}
+
+body { font-variant-numeric: lining-nums tabular-nums; }
+
+.sec { padding: 88px 0 !important; }
+@media (max-width: 768px) {
+  .sec { padding: 56px 0 !important; }
+  .aura-philo-media { grid-template-columns: 1fr !important; }
+}
+
+.price-from, .aura-concept-bar__text, .overline {
+  color: #A9BCB1 !important;
+}
+.overline { letter-spacing: 0.14em; }
+
+/* Evening Slots Hero Bar */
+.evening-bar {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+.evening-bar__lbl {
+  font-size: 13px;
+  color: #B4C0B9;
+  font-weight: 500;
+}
+.evening-slot-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.12);
+  color: #A7F3D0;
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.evening-slot-btn:hover {
+  background: #34d399;
+  color: #050505;
+}
+
+/* 3-Tap Treatment Matcher */
+.matcher-box {
+  background: #0D120F;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 16px;
+  padding: 28px;
+}
+.matcher-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+@media (max-width: 860px) {
+  .matcher-steps { grid-template-columns: 1fr; }
+  .matcher-box { padding: 20px; }
+}
+.matcher-step-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #A7F3D0;
+  margin-bottom: 10px;
+  display: block;
+}
+.matcher-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.m-chip {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: #131B16;
+  color: #ECE9E2;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.m-chip[aria-pressed="true"] {
+  background: #34d399;
+  border-color: #34d399;
+  color: #050505;
+  font-weight: 700;
+}
+.matcher-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+@media (max-width: 860px) { .matcher-results { grid-template-columns: 1fr; } }
+.matcher-card {
+  background: #121915;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.matcher-card h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 17px;
+  color: #ECE9E2;
+  margin: 0 0 4px;
+}
+.matcher-card p {
+  font-size: 13.5px;
+  color: #B4C0B9;
+  margin: 0;
+}
+
+/* Mobile Press-and-Hold X-ray hint */
+.xray-hint {
+  display: none;
+  font-size: 11.5px;
+  color: #A7F3D0;
+  margin-bottom: 8px;
+  letter-spacing: 0.04em;
+}
+@media (hover: none), (pointer: coarse), (max-width: 820px) {
+  .xray-hint { display: block; }
+}
+.xray-card.is-holding .xray-bg {
+  transform: scale(1.04);
+  filter: contrast(1.18) brightness(1.08);
+}
+
+/* Skin-Layer Timeline on results.html */
+.skin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.skin-tab {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.18);
+  background: #121915;
+  color: #ECE9E2;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skin-tab[aria-selected="true"] {
+  background: #34d399;
+  border-color: #34d399;
+  color: #050505;
+}
+.skin-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+  align-items: center;
+  background: #0D120F;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 24px;
+}
+@media (max-width: 820px) { .skin-stage-grid { grid-template-columns: 1fr; } }
+
+/* Disable custom cursor on touch/narrow viewports so MENU badge never sticks */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+  #cur-dot, #cur-ring, #cur-label, .autoscroll-disc {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+  html, html * { cursor: auto !important; }
+}
+
+/* Keep Next private evenings comfortably above the 812px mobile fold */
+@media (max-width: 600px) {
+  .hero-full {
+    min-height: auto !important;
+    padding-top: calc(var(--nav-h, 72px) + 22px) !important;
+    padding-bottom: 28px !important;
+    align-items: flex-start !important;
+  }
+  .hero-full .hero-inner > .reveal:first-child {
+    margin-bottom: 0.7rem !important;
+  }
+  .hero-full .heading-xl {
+    font-size: clamp(1.95rem, 8.6vw, 2.4rem) !important;
+    line-height: 1.1 !important;
+    margin-bottom: 0.75rem !important;
+  }
+  .hero-full .body-lg {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 1.05rem !important;
+  }
+  .hero-full .btn-row { gap: 8px !important; }
+  .hero-full .btn-mint, .hero-full .btn-luxury {
+    padding: 0.72rem 1.05rem !important;
+    font-size: 0.72rem !important;
+  }
+  .evening-bar {
+    margin-top: 14px !important;
+    padding-top: 12px !important;
+    gap: 8px 10px !important;
+  }
+  .evening-slot-btn {
+    min-height: 36px !important;
+    padding: 5px 12px !important;
+    font-size: 12.5px !important;
+  }
 }

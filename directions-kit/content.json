@@ -2,15 +2,15 @@
   "theme": "editorial",
   "brand": {
     "name": "Meridian Advisory",
-    "eyebrow": "RAPID PREVIEW BLUEPRINT · SAMPLE CLIENT",
+    "eyebrow": "THREE LIVE HOMEPAGE DIRECTIONS · FICTIONAL BUSINESS",
     "tagline": "Modern web architecture built for high-trust B2B teams.",
-    "badge": "Preview Concept — Sample Data"
+    "badge": "Concept Demo — Fictional Business"
   },
   "hero": {
     "titleBefore": "Precision web craft that turns first visits into ",
     "titleEmphasis": "qualified conversations.",
-    "subtitle": "Edit one JSON file, choose Editorial, SaaS, or Warm styling, and ship a custom, mobile-verified live preview link in 15 minutes.",
-    "primaryCta": "Open Preview Request",
+    "subtitle": "One content file, three finished directions. Switch between them at the top.",
+    "primaryCta": "Open Request Form",
     "secondaryCta": "Inspect Architecture"
   },
   "trustMetrics": [
@@ -23,32 +23,32 @@
       "label": "No Framework · No Build Step"
     },
     {
-      "value": "3 Themes",
+      "value": "3 Directions",
       "label": "Editorial · SaaS · Warm"
     },
     {
-      "value": "1 JSON",
-      "label": "Single-File Copy Configuration"
+      "value": "1 File",
+      "label": "Single Content Configuration"
     }
   ],
   "standards": [
     {
-      "roman": "Standard I",
+      "roman": "01",
       "tag": "MOBILE-FIRST STRUCTURE",
       "title": "Built for 390px Phones First",
       "body": "Typography, touch targets, and interactive drawers are proportioned for thumb ergonomics before scaling to desktop grids."
     },
     {
-      "roman": "Standard II",
+      "roman": "02",
       "tag": "ARCHITECTURAL CLARITY",
       "title": "Bespoke SVGs, Zero Bloat",
       "body": "Theme-aware SVG diagrams explain process, scope, and deliverables visually without bloated third-party libraries."
     },
     {
-      "roman": "Standard III",
+      "roman": "03",
       "tag": "FIXED-SCOPE HANDOFF",
       "title": "Clean Source & Automated QA",
-      "body": "Every preview passes headless Playwright verification with zero console errors, zero horizontal overflow, and clean metadata."
+      "body": "Every build passes headless Playwright verification with zero console errors, zero horizontal overflow, and clean metadata."
     }
   ],
   "services": [
@@ -73,7 +73,7 @@
     {
       "code": "04",
       "title": "Performance & CWV Rescue",
-      "summary": "Eliminate layout shifts, fix mobile regressions, and optimize images and fonts for 95+ speed scores.",
+      "summary": "Eliminate layout shifts, fix mobile regressions, and optimize images and fonts for fast phone loads.",
       "timeline": "2–3 days"
     }
   ],
@@ -85,20 +85,20 @@
     },
     {
       "num": "02",
-      "label": "LIVE PREVIEW",
-      "detail": "Clickable staging URL in 24–48h"
+      "label": "LIVE DIRECTION",
+      "detail": "Clickable staging link before full build"
     },
     {
       "num": "03",
       "label": "QA & LAUNCH",
-      "detail": "Playwright check + clean repo handoff"
+      "detail": "Phone and desktop checks + clean repo handoff"
     }
   ],
   "estimator": {
     "eyebrow": "INTERACTIVE SCOPE PLANNER",
     "title": "Estimate your ",
     "titleEmphasis": "project footprint.",
-    "subtitle": "Toggle deliverables below to preview timeline and carry the selected scope straight into the consultation dialog.",
+    "subtitle": "Toggle deliverables below to estimate timeline and carry the selected scope straight into the consultation dialog.",
     "options": [
       {
         "id": "hero",
@@ -132,34 +132,25 @@
       }
     ]
   },
-  "testimonials": [
-    {
-      "quote": "Having a working mobile preview in our hands within 48 hours made the entire decision effortless. Zero guesswork.",
-      "author": "Sample Review · Product Director"
-    },
-    {
-      "quote": "Clean code, clear written updates, and every single legacy link redirected cleanly on launch day.",
-      "author": "Sample Review · Operations Lead"
-    }
-  ],
+  "testimonials": [],
   "faqs": [
     {
-      "q": "How fast can this starter kit be tailored to a real prospect?",
-      "a": "Update content.json with the client's brand, copy, and services, pick one of the 3 themes, and verify with ship_check.py in under 15 minutes."
+      "q": "Can I mix two directions?",
+      "a": "Yes. Most people like the colors of one and the layout of another."
     },
     {
-      "q": "Does the preview form transmit any data?",
-      "a": "No. The modal runs strictly in client-side preview mode so prospects can test interactions safely with zero backend dependencies."
+      "q": "Is this a template?",
+      "a": "No. The structure is tested, the design is drawn around your content."
     },
     {
-      "q": "Is the preview hidden from search engines?",
-      "a": "Yes. Every page ships with noindex, nofollow meta directives so private client previews never pollute search results."
+      "q": "What happens after I choose?",
+      "a": "The chosen direction becomes your homepage, with your own text and photos."
     }
   ],
   "cta": {
     "eyebrow": "READY FOR PRODUCTION",
     "title": "Review the live build before committing to launch.",
-    "button": "Open Preview Modal",
+    "button": "Open Request Form",
     "upworkUrl": "https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5"
   }
 }

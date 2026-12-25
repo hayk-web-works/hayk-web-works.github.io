@@ -322,6 +322,7 @@ function buildThemePanel(){
     btn.type = 'button';
     btn.className = 'theme-btn';
     btn.dataset.theme = key;
+    btn.setAttribute('aria-label', theme.name + ' theme');
 
     var swatch = document.createElement('span');
     swatch.className = 'theme-swatch';
@@ -1184,7 +1185,8 @@ function buildTableBody(node){
     data.cells.forEach(function(rowArr, rIdx){
       var tr = document.createElement('tr');
       rowArr.forEach(function(cellText, cIdx){
-        var td = document.createElement('td');
+        var td = document.createElement(rIdx === 0 ? 'th' : 'td');
+        if (rIdx === 0) td.scope = 'col';
         td.contentEditable = 'true';
         td.textContent = cellText;
         function sync(){ data.cells[rIdx][cIdx] = td.textContent; persist(); }
@@ -1256,6 +1258,7 @@ function buildChecklistBody(node){
       cb.type = 'checkbox';
       cb.className = 'checklist-checkbox mutating-control';
       cb.checked = !!item.done;
+      cb.setAttribute('aria-label', item.text || 'Checklist item');
       cb.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
       cb.addEventListener('change', function(){
         if (app.readerMode) { cb.checked = item.done; return; }
@@ -3450,6 +3453,8 @@ function buildFolderCard(folder){
   delBtn.addEventListener('click', function(e){ e.stopPropagation(); deleteFolder(folder.id); });
 
   card.appendChild(icon);
+  card.appendChild(buildWorkspaceMiniMapSvg(ws));
+  card.appendChild(buildWorkspaceMiniMapSvg(ws));
   card.appendChild(nameInput);
   card.appendChild(meta);
   card.appendChild(delBtn);
@@ -3463,17 +3468,17 @@ function renderWorkspaceGrid(){
   renderDashboardBreadcrumb();
 
   if (!app.currentFolderId){
+    // W1-09: Show existing workspaces & folders FIRST before creation buttons
+    app.topLevelWorkspaceIds.forEach(function(id){
+      var ws = app.workspaceStore[id];
+      if (!ws || ws.folderId) return;
+      grid.appendChild(buildWorkspaceCard(ws, id));
+    });
+
     app.topLevelFolderIds.forEach(function(id){
       var folder = app.folderStore[id];
       if (folder) grid.appendChild(buildFolderCard(folder));
     });
-
-    var newFolderBtn = document.createElement('button');
-    newFolderBtn.type = 'button';
-    newFolderBtn.className = 'workspace-card new-folder-card';
-    newFolderBtn.innerHTML = '<span class="new-workspace-icon">\u25A2</span><span>Create New Folder</span>';
-    newFolderBtn.addEventListener('click', createNewFolder);
-    grid.appendChild(newFolderBtn);
 
     var newBtn = document.createElement('button');
     newBtn.type = 'button';
@@ -3482,25 +3487,78 @@ function renderWorkspaceGrid(){
     newBtn.addEventListener('click', function(){ createAndEnterNewWorkspace(null); });
     grid.appendChild(newBtn);
 
+    var newFolderBtn = document.createElement('button');
+    newFolderBtn.type = 'button';
+    newFolderBtn.className = 'workspace-card new-folder-card';
+    newFolderBtn.innerHTML = '<span class="new-workspace-icon">\u25A2</span><span>Create New Folder</span>';
+    newFolderBtn.addEventListener('click', createNewFolder);
+    grid.appendChild(newFolderBtn);
+  } else {
     app.topLevelWorkspaceIds.forEach(function(id){
       var ws = app.workspaceStore[id];
-      if (!ws || ws.folderId) return;
+      if (!ws || ws.folderId !== app.currentFolderId) return;
       grid.appendChild(buildWorkspaceCard(ws, id));
     });
-  } else {
+
     var createInFolderBtn = document.createElement('button');
     createInFolderBtn.type = 'button';
     createInFolderBtn.className = 'workspace-card new-workspace-card';
     createInFolderBtn.innerHTML = '<span class="new-workspace-icon">&#10010;</span><span>Create Workspace inside this Folder</span>';
     createInFolderBtn.addEventListener('click', function(){ createAndEnterNewWorkspace(app.currentFolderId); });
     grid.appendChild(createInFolderBtn);
-
-    app.topLevelWorkspaceIds.forEach(function(id){
-      var ws = app.workspaceStore[id];
-      if (!ws || ws.folderId !== app.currentFolderId) return;
-      grid.appendChild(buildWorkspaceCard(ws, id));
-    });
   }
+}
+
+
+function buildWorkspaceMiniMapSvg(ws){
+  var ns = 'http://www.w3.org/2000/svg';
+  var svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 240 84');
+  svg.setAttribute('class', 'ws-minimap-svg');
+  svg.setAttribute('aria-hidden', 'true');
+  var nodes = (ws && ws.nodes) ? ws.nodes : [];
+  if (!nodes.length) return svg;
+  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+  nodes.forEach(function(n){
+    var w = n.width || 280, h = n.height || 200;
+    if (n.x < minX) minX = n.x;
+    if (n.y < minY) minY = n.y;
+    if (n.x + w > maxX) maxX = n.x + w;
+    if (n.y + h > maxY) maxY = n.y + h;
+  });
+  var spanX = Math.max(120, maxX - minX);
+  var spanY = Math.max(120, maxY - minY);
+  var s = Math.min(216 / spanX, 64 / spanY);
+  var ox = (240 - spanX * s) / 2 - minX * s;
+  var oy = (84 - spanY * s) / 2 - minY * s;
+  var byId = {};
+  nodes.forEach(function(n){ byId[n.id] = n; });
+  (ws.edges || []).forEach(function(e){
+    var a = byId[e.fromNode], b = byId[e.toNode];
+    if (!a || !b) return;
+    var line = document.createElementNS(ns, 'line');
+    line.setAttribute('x1', String((a.x + (a.width||280)/2) * s + ox));
+    line.setAttribute('y1', String((a.y + (a.height||200)/2) * s + oy));
+    line.setAttribute('x2', String((b.x + (b.width||280)/2) * s + ox));
+    line.setAttribute('y2', String((b.y + (b.height||200)/2) * s + oy));
+    line.setAttribute('stroke', '#35E8E0');
+    line.setAttribute('stroke-width', '1.4');
+    line.setAttribute('opacity', '0.7');
+    svg.appendChild(line);
+  });
+  nodes.forEach(function(n){
+    var r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', String(n.x * s + ox));
+    r.setAttribute('y', String(n.y * s + oy));
+    r.setAttribute('width', String(Math.max(12, (n.width||280) * s)));
+    r.setAttribute('height', String(Math.max(8, (n.height||200) * s)));
+    r.setAttribute('rx', '3');
+    r.setAttribute('fill', '#231F36');
+    r.setAttribute('stroke', '#A78BFA');
+    r.setAttribute('stroke-width', '1.2');
+    svg.appendChild(r);
+  });
+  return svg;
 }
 
 function buildWorkspaceCard(ws, id){
@@ -3528,6 +3586,7 @@ function buildWorkspaceCard(ws, id){
   delBtn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
   delBtn.addEventListener('click', function(e){ e.stopPropagation(); deleteWorkspace(id); });
 
+  card.appendChild(buildWorkspaceMiniMapSvg(ws));
   card.appendChild(nameInput);
   card.appendChild(meta);
   card.appendChild(delBtn);
@@ -3690,9 +3749,43 @@ function buildTaskCard(task){
   if (task.content){
     var desc = document.createElement('div');
     desc.className = 'kanban-card-desc';
-    desc.textContent = task.content.slice(0, 80) + (task.content.length > 80 ? '\u2026' : '');
+    // W1-09: Truncate cleanly on word boundary (never mid-word)
+    var trimmed = task.content.trim();
+    if (trimmed.length > 84){
+      var cut = trimmed.slice(0, 84);
+      var sp = cut.lastIndexOf(' ');
+      trimmed = (sp > 40 ? cut.slice(0, sp) : cut) + '\u2026';
+    }
+    desc.textContent = trimmed;
     card.appendChild(desc);
   }
+
+  var kMeta = document.createElement('div');
+  kMeta.className = 'kanban-meta-row';
+  var pr = (task.priority || 'Med');
+  var prCls = pr === 'High' ? 'high' : pr === 'Low' ? 'low' : 'med';
+  kMeta.innerHTML = '<div style="display:flex;gap:6px;align-items:center;"><span class="kanban-prio kanban-prio--' + prCls + '">' + pr + '</span><span style="opacity:0.75;">Due ' + (task.due || 'Soon') + '</span></div>' +
+    '<div style="display:flex;gap:6px;align-items:center;"><span style="color:#35E8E0;font-size:10.5px;">Jump &rarr;</span><span class="kanban-owner">' + (task.initials || 'HS') + '</span></div>';
+  card.appendChild(kMeta);
+  card.style.cursor = 'pointer';
+  card.addEventListener('click', function(){
+    if (task.sourceWorkspaceId && app.workspaceStore[task.sourceWorkspaceId]){
+      openWorkspace(task.sourceWorkspaceId);
+      setTimeout(function(){
+        if (task.sourceNodeId && typeof nodeById === 'function'){
+          var n = nodeById(task.sourceNodeId);
+          if (n){
+            state.camera.scale = 0.95;
+            state.camera.x = Math.round(window.innerWidth/2 - (n.x + (n.width||300)/2) * state.camera.scale);
+            state.camera.y = Math.round(window.innerHeight/2 - (n.y + (n.height||220)/2) * state.camera.scale);
+            applyCameraTransform();
+            var el = document.querySelector('.node[data-id="' + n.id + '"]');
+            if (el){ el.classList.add('nf-kbd-focus'); setTimeout(function(){ el.classList.remove('nf-kbd-focus'); }, 2200); }
+          }
+        }
+      }, 120);
+    }
+  });
   return card;
 }
 
@@ -4013,7 +4106,7 @@ function buildToolDock(){
     btn.type = 'button';
     btn.className = 'dock-btn';
     btn.title = item.group + ': Add ' + item.label;
-    btn.setAttribute('aria-label', 'Add ' + item.label + ' block (' + item.group + ')');
+    btn.setAttribute('aria-label', item.label + ' — ' + item.group);
     var icon = document.createElement('span');
     icon.className = 'dock-icon';
     icon.innerHTML = item.icon;
@@ -4379,12 +4472,31 @@ document.addEventListener('visibilitychange', function(){
 /* =====================================================================
    Fit View helper — centers the active canvas around its nodes
    ===================================================================== */
-function fitActiveWorkspaceToViewport(){
+function fitActiveWorkspaceToViewport(forceFitAll){
   if (!state.nodes || state.nodes.length === 0){
     state.camera.x = window.innerWidth / 2;
     state.camera.y = window.innerHeight / 2;
     state.camera.scale = 1;
     applyCameraTransform();
+    return;
+  }
+  // W1-09: On mobile (<=768px) initial entry, focus on the FIRST node at readable width (>=14px font)
+  // rather than zooming out to 32%; clicking "Fit all" still zooms out to show every node.
+  if (window.innerWidth <= 768 && !forceFitAll){
+    var first = state.nodes[0];
+    var fw = first.minimized ? MINIMIZED_WIDTH : (first.width || 300);
+    var availW = Math.max(260, window.innerWidth - 28);
+    var s = Math.min(1.05, Math.max(0.92, availW / fw));
+    state.camera.scale = s;
+    state.camera.x = Math.round((window.innerWidth - fw * s) / 2 - first.x * s);
+    state.camera.y = Math.round(92 - first.y * s);
+    applyCameraTransform();
+    if (!window.__nfMobileHintShown){
+      window.__nfMobileHintShown = true;
+      if (typeof showToast === 'function'){
+        showToast('Drag to move. Pinch to zoom. Tap Fit all to see every block.');
+      }
+    }
     return;
   }
   var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -4396,9 +4508,9 @@ function fitActiveWorkspaceToViewport(){
     if (n.x + w > maxX) maxX = n.x + w;
     if (n.y + h > maxY) maxY = n.y + h;
   });
-  var leftPad = window.innerWidth < 768 ? 24 : 56;
-  var rightPad = window.innerWidth < 768 ? 24 : 230;
-  var topPad = window.innerWidth < 768 ? 112 : 122;
+  var leftPad = window.innerWidth < 768 ? 20 : 56;
+  var rightPad = window.innerWidth < 768 ? 20 : 230;
+  var topPad = window.innerWidth < 768 ? 104 : 122;
   var bottomPad = window.innerWidth < 768 ? 82 : 96;
   var availW = Math.max(220, window.innerWidth - leftPad - rightPad);
   var availH = Math.max(220, window.innerHeight - topPad - bottomPad);
@@ -4419,7 +4531,16 @@ function fitActiveWorkspaceToViewport(){
 var resetBtnEl = document.getElementById('btn-reset-view');
 if (resetBtnEl){
   resetBtnEl.addEventListener('click', function(){
-    fitActiveWorkspaceToViewport();
+    fitActiveWorkspaceToViewport(true);
+  });
+}
+var moreBtnEl = document.getElementById('btn-more-tools');
+if (moreBtnEl){
+  moreBtnEl.addEventListener('click', function(){
+    var tb = document.getElementById('toolbar');
+    if (!tb) return;
+    var open = tb.classList.toggle('is-more-open');
+    moreBtnEl.setAttribute('aria-expanded', String(open));
   });
 }
 
@@ -4572,42 +4693,100 @@ function seedStarterWorkspace(){
   app.workspaceStore[qaWsId] = qaWs;
   app.topLevelWorkspaceIds.push(mainWsId, qaWsId);
 
+  /* Workspace 3: User Interview Map */
+  var wsIntId = genId('workspace');
+  var i1 = genId('node'), i2 = genId('node'), i3 = genId('node');
+  app.workspaceStore[wsIntId] = {
+    id: wsIntId, name: 'User Interview Map', isTopLevel: true, entryPortal: null, folderId: null,
+    camera: { x: 0, y: 0, scale: 0.9 }, themeKey: 'core', nextZ: 4,
+    nodes: [
+      { id: i1, type: 'markdown', x: -380, y: -120, width: 290, height: 210, minimized: false, title: '12 Founder Interviews', z: 1, taskId: null, content: 'Top pain point: manual CSV cleanup every Monday before standup.' },
+      { id: i2, type: 'markdown', x: -30, y: -120, width: 290, height: 210, minimized: false, title: 'Activation Drop-Off', z: 2, taskId: null, content: '16% drop before connecting Stripe/Postgres — needs 1-click sample dataset.' },
+      { id: i3, type: 'checklist', x: 320, y: -120, width: 290, height: 210, minimized: false, title: 'Sprint 15 Fixes', z: 3, taskId: null, content: JSON.stringify({ items: [{ text: 'Add one-click CSV export', done: true }, { text: 'Sync filters to URL query', done: true }, { text: 'Ship interactive onboarding', done: false }] }) }
+    ],
+    edges: [
+      { id: genId('edge'), fromNode: i1, fromSide: 'right', toNode: i2, toSide: 'left' },
+      { id: genId('edge'), fromNode: i2, fromSide: 'right', toNode: i3, toSide: 'left' }
+    ]
+  };
+
+  /* Workspace 4: Weekly Sprint Plan */
+  var wsWkId = genId('workspace');
+  var w1 = genId('node'), w2 = genId('node'), w3 = genId('node');
+  app.workspaceStore[wsWkId] = {
+    id: wsWkId, name: 'Weekly Sprint Plan', isTopLevel: true, entryPortal: null, folderId: null,
+    camera: { x: 0, y: 0, scale: 0.9 }, themeKey: 'core', nextZ: 4,
+    nodes: [
+      { id: w1, type: 'markdown', x: -360, y: -140, width: 280, height: 195, minimized: false, title: 'Mon-Tue · Core Scope', z: 1, taskId: null, content: 'Freeze mobile layout at 390px and ship clickable Milestone 1 homepage.' },
+      { id: w2, type: 'markdown', x: -10, y: -140, width: 280, height: 195, minimized: false, title: 'Wed-Thu · QA Pass', z: 2, taskId: null, content: 'Run automated Playwright check across 1440px, 390px, and 375px touch.' },
+      { id: w3, type: 'markdown', x: 340, y: -140, width: 280, height: 195, minimized: false, title: 'Fri · Release & Handoff', z: 3, taskId: null, content: 'Verify 301 redirect map, Lighthouse 95+ median, and push repo.' }
+    ],
+    edges: [
+      { id: genId('edge'), fromNode: w1, fromSide: 'right', toNode: w2, toSide: 'left' },
+      { id: genId('edge'), fromNode: w2, fromSide: 'right', toNode: w3, toSide: 'left' }
+    ]
+  };
+
+  /* Workspace 5: Architecture Decision Tree */
+  var wsDecId = genId('workspace');
+  var d1 = genId('node'), d2 = genId('node'), d3 = genId('node');
+  app.workspaceStore[wsDecId] = {
+    id: wsDecId, name: 'Architecture Decision Tree', isTopLevel: true, entryPortal: null, folderId: null,
+    camera: { x: 0, y: 0, scale: 0.9 }, themeKey: 'core', nextZ: 4,
+    nodes: [
+      { id: d1, type: 'flowchart', x: -360, y: -120, width: 310, height: 215, minimized: false, title: 'Hosting Selection', z: 1, taskId: null, content: 'Static Site -> Cloudflare Pages\nSSR API -> Next.js Server\n301 Rules -> 1-Hop _redirects' },
+      { id: d2, type: 'markdown', x: 10, y: -200, width: 290, height: 170, minimized: false, title: 'Path A · Static Export', z: 2, taskId: null, content: 'Sub-2s mobile LCP, zero cold starts, 100 Lighthouse Accessibility.' },
+      { id: d3, type: 'markdown', x: 10, y: 10, width: 290, height: 170, minimized: false, title: 'Path B · Hybrid App', z: 3, taskId: null, content: 'Server Components for shell + thin client islands for filters and forms.' }
+    ],
+    edges: [
+      { id: genId('edge'), fromNode: d1, fromSide: 'right', toNode: d2, toSide: 'left' },
+      { id: genId('edge'), fromNode: d1, fromSide: 'right', toNode: d3, toSide: 'left' }
+    ]
+  };
+
+  app.topLevelWorkspaceIds.push(wsIntId, wsWkId, wsDecId);
+
+
   /* Global Kanban board tasks */
   app.tasks = [
     {
       id: genId('task'),
       title: 'Write release notes',
+      priority: 'Med', due: 'Dec 29', initials: 'HS',
       content: 'Summarize Q1 analytics widgets, keyboard shortcuts, and API latency improvements for customer changelog.',
       column: 'todo',
       tag: 'Launch',
-      sourceNodeId: null,
+      sourceNodeId: nFlow,
       sourceWorkspaceId: mainWsId
     },
     {
       id: genId('task'),
       title: 'Audit mobile drawer focus trap',
+      priority: 'High', due: 'Dec 27', initials: 'GK',
       content: 'Confirm Escape closes panels cleanly and Tab focus cycles inside dialogs at 390px width.',
       column: 'todo',
       tag: 'QA',
-      sourceNodeId: null,
+      sourceNodeId: nQa1,
       sourceWorkspaceId: qaWsId
     },
     {
       id: genId('task'),
       title: 'Fix auth token refresh',
+      priority: 'High', due: 'Dec 28', initials: 'GK',
       content: 'Prevent race condition when concurrent dashboard requests refresh an expired OAuth session token.',
       column: 'inprogress',
       tag: 'Backend',
-      sourceNodeId: null,
+      sourceNodeId: nCode,
       sourceWorkspaceId: mainWsId
     },
     {
       id: genId('task'),
       title: 'Ship onboarding flow',
+      priority: 'Low', due: 'Done', initials: 'HS',
       content: 'Interactive 3-step SaaS workspace setup with sample dataset import and zero-state checklists.',
       column: 'done',
       tag: 'Frontend',
-      sourceNodeId: null,
+      sourceNodeId: nCheck,
       sourceWorkspaceId: mainWsId
     }
   ];
@@ -4696,6 +4875,7 @@ function init(){
       try {
         loadAppFromData(saved);
         setSyncStatus('Saved');
+        if (app.topLevelWorkspaceIds.length && (!app.navigationStack || !app.navigationStack.length)) { openWorkspace(app.topLevelWorkspaceIds[0]); }
       } catch(e){
         seedStarterWorkspace();
         persistAppNow();
@@ -4704,11 +4884,26 @@ function init(){
     } else {
       seedStarterWorkspace();
       persistAppNow();
-      showView('dashboard');
+      if (app.topLevelWorkspaceIds.length) { openWorkspace(app.topLevelWorkspaceIds[0]); } else { showView('dashboard'); }
     }
     requestAnimationFrame(frame);
   });
 }
+
+
+window.__NF__ = {
+  app: app,
+  state: state,
+  openWorkspace: openWorkspace,
+  showView: showView,
+  fitView: fitActiveWorkspaceToViewport,
+  loadWorkspace: loadWorkspaceIntoLiveState,
+  applyCamera: applyCameraTransform,
+  renderMiniMap: buildWorkspaceMiniMapSvg,
+  restoreFreshDemo: restoreFreshDemo,
+  genId: genId,
+  showToast: typeof showToast === 'function' ? showToast : function(){}
+};
 
 init();
 

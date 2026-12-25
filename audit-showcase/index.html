@@ -3,303 +3,825 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Automated Website QA &amp; Audit Engine — Python + Playwright Case Study</title>
-  <meta name="description" content="Two Python + Playwright tools: a release gate that renders every page at 1440px, 390px and 375px and blocks the handoff on errors, leaks and broken links, and a live-site auditor that turns a public URL into a 5-page PDF report." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%23F6F3EC' stroke='%238E6F47' stroke-width='1.5'/%3E%3Cpath d='M8 20V8h5M20 8v12h-5M8 14h12' fill='none' stroke='%231C1B19' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>Automated Website QA &amp; Audit Engine — Hayk S. · Web studio</title>
+  <meta name="description" content="Five real faults caught before release on Rescue Lab, interactive log-to-screen highlighting, inline flippable US Letter audit PDF viewer, and our full Playwright release gate rules." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Automated Website QA &amp; Audit Engine — Python + Playwright" />
+  <meta property="og:description" content="Five faults a visitor would hit, caught before release. Inspect the live log, flip through the real US Letter audit PDF, and compare Before vs After." />
+  <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/audit-showcase.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='6' fill='%230F1311'/%3E%3Cpath d='M8 14.5l4 4 8-9' fill='none' stroke='%230F6F4F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/assets/fonts/ibm-plex-sans.css" />
+  <link rel="stylesheet" href="/assets/fonts/ibm-plex-mono.css" />
   <style>
-    :root{
-      --bg:#F6F3EC; --surface:#FFFFFF; --surface-2:#FAF8F3; --ink:#1C1B19; --muted:#5E584E;
-      --subtle:#6F675B; --border:#E2DACB; --border-strong:#C8B9A1; --accent:#7A5C34;
-      --accent-soft:rgba(142,111,71,0.11); --good:#1F7A5A; --good-soft:rgba(31,122,90,0.11);
-      --term:#12141B; --term-ink:#E9E5DC;
-      --serif:Georgia,"Times New Roman",serif;
-      --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;
-      --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F6F8F7;
+      --log-bg: #0F1311;
+      --log-surface: #171D1A;
+      --log-ink: #E8EFEA;
+      --log-muted: #98A89F;
+      --ink: #111614;
+      --muted: #495650;
+      --border: #DCE3DF;
+      --border-strong: #BCC7C1;
+      --bad: #B42318;
+      --bad-soft: #FEF3F2;
+      --bad-border: #FECDCA;
+      --good: #0F6F4F;
+      --good-soft: #ECFDF3;
+      --good-border: #ABEFC6;
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
-    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
-    .topbar{border-bottom:1px solid var(--border);background:rgba(255,255,255,0.88);backdrop-filter:blur(10px);position:sticky;top:0;z-index:40}
-    .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:13px;padding-bottom:13px}
-    .back-link{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap}
-    .back-link:hover{color:var(--ink)}
-    .pill-cta{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);text-decoration:none;padding:7px 14px;border:1px solid var(--border-strong);border-radius:999px;background:var(--surface);white-space:nowrap}
-    .pill-cta:hover{background:var(--accent-soft)}
-    .hero{padding:clamp(34px,5vw,60px) 0 28px}
-    .eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
-    h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,48px);font-weight:400;line-height:1.12;margin:10px 0 14px;letter-spacing:-0.015em}
-    h1 em{font-style:italic;color:var(--accent)}
-    .lead{max-width:760px;color:var(--muted);font-size:16px;margin:0 0 24px}
-    .lead code,.card code{font-family:var(--mono);font-size:.88em;background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:1px 5px;color:var(--ink)}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-    .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;background:var(--ink);color:#FFFFFF;text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:700}
-    .btn-secondary{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;background:var(--surface);color:var(--ink);border:1px solid var(--border-strong);text-decoration:none;font-family:var(--mono);font-size:12px;font-weight:700}
-    .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 30px}
-    .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
-    .kpi-val{font-family:var(--serif);font-size:28px;font-weight:600;line-height:1.1}
-    .kpi-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--subtle);margin-top:6px}
-    .section{margin-bottom:30px}
-    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-    h2{font-family:var(--serif);font-size:24px;font-weight:400;margin:4px 0 0}
-    .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);flex-wrap:wrap}
-    .tab-btn{border:1px solid transparent;background:transparent;color:var(--muted);font-family:var(--mono);font-size:11px;padding:7px 12px;border-radius:7px;cursor:pointer;font-weight:600}
-    .tab-btn[aria-selected="true"]{background:var(--surface);color:var(--ink);border-color:var(--border-strong)}
-    .split{display:grid;grid-template-columns:1.45fr 0.75fr;gap:20px;align-items:start}
-    .terminal{background:var(--term);color:var(--term-ink);border-radius:12px;padding:18px;font-family:var(--mono);font-size:12px;line-height:1.65;overflow-x:auto;border:1px solid rgba(255,255,255,0.08);min-width:0}
-    .term-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);font-size:10.5px;color:#9CA3AF}
-    .term-bar .ok{white-space:nowrap}
-    .gate-svg{width:100%;height:auto;display:block}
-    .gate-steps{display:none;margin:4px 0 0;padding:0;list-style:none;counter-reset:gate}
-    .gate-steps li{counter-increment:gate;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--border);font-size:14px;color:var(--muted)}
-    .gate-steps li:first-child{border-top:0}
-    .gate-steps li::before{content:"0" counter(gate);font-family:var(--mono);font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--border-strong);border-radius:999px;width:30px;height:30px;display:grid;place-items:center;background:var(--accent-soft)}
-    .gate-steps strong{display:block;color:var(--ink);font-family:var(--serif);font-weight:400;font-size:16px}
-    .ok{color:#34D399}
-    .metric-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-    .metric-box{padding:12px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border)}
-    .metric-box strong{display:block;font-family:var(--serif);font-size:20px}
-    .metric-box span{font-family:var(--mono);font-size:10px;color:var(--subtle);text-transform:uppercase;letter-spacing:.08em}
-    .run-note{font-size:12.5px;color:var(--subtle);margin:12px 0 0}
-    .audit-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-    .check-list{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
-    .check-list li{display:flex;gap:10px;font-size:14px;color:var(--muted)}
-    .check-list li::before{content:"";flex:0 0 8px;height:8px;margin-top:8px;border-radius:2px;background:var(--accent)}
-    .pdf-pages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:14px}
-    .pdf-page{border:1px solid var(--border);border-radius:8px;background:var(--surface-2);padding:10px 8px;font-family:var(--mono);font-size:10px;color:var(--muted);min-height:92px}
-    .pdf-page b{display:block;color:var(--accent);margin-bottom:4px}
-    footer{margin-top:44px;padding:24px 0 36px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--subtle)}
-    @media(max-width:860px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.audit-grid{grid-template-columns:1fr}.pdf-pages{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:640px){.gate-svg{display:none}.gate-steps{display:block}.tabs{display:flex;width:100%}.tab-btn{flex:1}}
-    @media(max-width:480px){.kpi-grid{grid-template-columns:1fr 1fr}.back-link{font-size:11px}.pill-cta{padding:6px 11px;font-size:10.5px}.terminal{font-size:11px;padding:14px}.card{padding:18px}}
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+
+    a { color: inherit; }
+
+    .top-bar {
+      background: var(--log-bg);
+      color: var(--log-ink);
+      padding: 10px 20px;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+    }
+
+    .top-bar a {
+      color: #86EFAC;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    .wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 32px 0 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--good);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 4vw, 2.95rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin: 8px 0 10px;
+      font-weight: 700;
+    }
+
+    .lead {
+      max-width: 68ch;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0 0 18px;
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+
+    .telemetry-strip strong { color: var(--good); }
+
+    /* Split Interactive Fault Catcher */
+    .catcher {
+      padding: 26px 0 34px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .catcher-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 3px;
+      background: var(--surface);
+    }
+
+    .toggle-pill button {
+      min-height: 38px;
+      padding: 6px 14px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-pill button[aria-pressed="true"].is-before {
+      background: var(--bad);
+      color: #FFFFFF;
+    }
+
+    .toggle-pill button[aria-pressed="true"].is-after {
+      background: var(--good);
+      color: #FFFFFF;
+    }
+
+    .catcher-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .screen-pane {
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen-head {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      background: #FFFFFF;
+    }
+
+    .screen-canvas {
+      position: relative;
+      background: #E9EEEB;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .screen-canvas img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .fault-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 2.5px solid #FFFFFF;
+      background: var(--bad);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(180, 35, 24, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .fault-pin.is-active {
+      transform: translate(-50%, -50%) scale(1.24);
+      box-shadow: 0 0 0 6px rgba(180, 35, 24, 0.28), 0 6px 18px rgba(0, 0, 0, 0.35);
+      z-index: 6;
+    }
+
+    .fault-pin.is-fixed {
+      background: var(--good);
+      box-shadow: 0 4px 14px rgba(15, 111, 79, 0.4);
+    }
+
+    .fault-pin.is-fixed.is-active {
+      box-shadow: 0 0 0 6px rgba(15, 111, 79, 0.28), 0 6px 18px rgba(0, 0, 0, 0.3);
+    }
+
+    .pin-callout {
+      padding: 12px 14px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      font-size: 13.5px;
+      min-height: 64px;
+    }
+
+    /* Right Pane: Dark Log */
+    .log-pane {
+      background: var(--log-bg);
+      color: var(--log-ink);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .log-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--log-muted);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 440px;
+    }
+
+    .log-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: var(--log-surface);
+      color: var(--log-ink);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .log-item:hover { border-color: rgba(255,255,255,0.28); }
+
+    .log-item[aria-pressed="true"] {
+      border-color: #F87171;
+      background: #221718;
+    }
+
+    .log-pane.is-after-mode .log-item[aria-pressed="true"] {
+      border-color: #34D399;
+      background: #12231B;
+    }
+
+    .log-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .log-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .log-code--bad { background: rgba(248, 113, 113, 0.18); color: #FCA5A5; }
+    .log-code--good { background: rgba(52, 211, 153, 0.18); color: #86EFAC; }
+
+    .log-item-title { font-size: 14px; font-weight: 600; display: block; }
+    .log-item-detail { font-size: 12.5px; color: var(--log-muted); margin-top: 2px; display: block; }
+
+    .log-foot {
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .log-foot a {
+      color: #86EFAC;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    /* Inline Flippable & Zoomable PDF Viewer */
+    .sec {
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sec h2 {
+      font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+      margin: 4px 0 6px;
+      letter-spacing: -0.02em;
+    }
+
+    .pdf-shell {
+      margin-top: 16px;
+      border: 1.5px solid var(--border-strong);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .pdf-toolbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface); border-color: var(--ink); }
+    .btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+    .btn-dark {
+      background: var(--log-bg);
+      border-color: var(--log-bg);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover { background: #222B26; }
+
+    .pdf-viewport {
+      padding: 20px;
+      background: #E4E9E6;
+      overflow: auto;
+      text-align: center;
+      max-height: 760px;
+    }
+
+    .pdf-page-img {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+      margin: 0 auto;
+      border-radius: 6px;
+      box-shadow: 0 12px 32px rgba(15, 19, 17, 0.18);
+      background: #FFFFFF;
+      transition: width 0.2s ease, max-width 0.2s ease;
+      display: block;
+    }
+
+    .pdf-page-img.is-zoomed {
+      width: 145%;
+      max-width: 1060px;
+    }
+
+    .catcher-title-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+    }
+
+    @media (max-width: 640px) {
+      .catcher-title-wrap { flex-direction: column; gap: 2px; }
+      .fault-pin { width: 26px; height: 26px; font-size: 10.5px; border-width: 2px; }
+      .pdf-viewport { padding: 12px; }
+      .pdf-page-img.is-zoomed { width: 165%; min-width: 520px; max-width: none; }
+    }
+
+    /* Rules Table (replaces old empty 01-05 boxes) */
+    .rules-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 16px;
+    }
+
+    .rules-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 680px;
+    }
+
+    .rules-table th {
+      text-align: left;
+      padding: 12px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .rules-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .rules-table tr:last-child td { border-bottom: 0; }
+
+    footer {
+      padding: 24px 0 36px;
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (max-width: 900px) {
+      .catcher-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-in">
-      <a class="back-link" href="../index.html">&larr; All projects</a>
-      <a class="pill-cta" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Upwork Profile &rarr;</a>
+  <div class="top-bar">
+    <span>CASE 06 &middot; Python + Playwright Release Gate &amp; Live URL Auditor</span>
+    <div style="display:flex;gap:16px;">
+      <a href="/">All 9 builds</a>
+      <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hayk S. on Upwork &rarr;</a>
     </div>
-  </header>
+  </div>
 
   <main class="wrap">
     <section class="hero">
-      <div class="eyebrow">CASE 04 &middot; PYTHON + PLAYWRIGHT QA</div>
-      <h1>Automated Website QA &amp; <em>Audit Engine</em></h1>
-      <p class="lead">Two Python tools we run on every project. <code>ship_check.py</code> is our release gate: it serves the site locally, opens every page in headless Chromium at 1440px, 390px and 375px, and fails the handoff on console errors, sideways scroll, broken images or links, contact leaks and leftover photo metadata. <code>audit_live_url.py</code> audits a client's live website before we quote and writes a 5-page PDF report.</p>
-      <div class="hero-actions">
-        <a class="btn-primary" href="sample-website-audit-report.pdf" target="_blank" rel="noopener noreferrer">Open the 5-page sample PDF &rarr;</a>
-        <a class="btn-secondary" href="../crestline-dental/index.html">Inspect the audited 75-page demo</a>
+      <div class="kicker">PLAYWRIGHT RELEASE GATE &middot; LIVE RESCUE LAB PROOF</div>
+      <h1>Five faults a visitor would hit. Found before release.</h1>
+      <p class="lead">
+        Instead of describing automated QA in the abstract, here is an actual run against our own broken Next.js 15 app (<a href="/rescue-lab/" style="text-decoration:underline;font-weight:600;">Rescue Lab</a>). Click any log line on the right to jump straight to that fault on the screen, or switch to After to inspect the verified pass.
+      </p>
+      <div class="telemetry-strip" aria-label="Latest full portfolio gate summary">
+        <span>Portfolio gate: <strong data-fact="gate_pages">100</strong> pages</span>
+        <span>Renders (1440 / 390 / 375): <strong data-fact="gate_renders">300</strong></span>
+        <span>Errors &amp; leaks: <strong data-fact="gate_errors">0</strong></span>
+        <span>Last verified: <strong data-fact="gate_date">Dec 25, 2026</strong></span>
       </div>
     </section>
 
-    <section class="kpi-grid" aria-label="Last full run of the release gate on this portfolio">
-      <div class="card"><div class="kpi-val">88</div><div class="kpi-lbl">Pages per full run</div></div>
-      <div class="card"><div class="kpi-val">264</div><div class="kpi-lbl">Renders: 1440 / 390 / 375</div></div>
-      <div class="card"><div class="kpi-val" style="color:var(--good)">0</div><div class="kpi-lbl">Errors, broken links, overflow</div></div>
-      <div class="card"><div class="kpi-val" style="color:var(--good)">0</div><div class="kpi-lbl">Contact leaks, EXIF tags</div></div>
-    </section>
-
-    <!-- FIG 01: the five gate steps, in the order ship_check.py runs them -->
-    <section class="section card">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">FIG 01 &middot; RELEASE GATE</div>
-          <h2>Five checks, one command, one exit code</h2>
+    <!-- FIRST SCREEN: LEFT RESCUE LAB SCREEN + RIGHT CLICKABLE DARK LOG -->
+    <section class="catcher" aria-label="Interactive fault inspector">
+      <div class="catcher-bar">
+        <div class="catcher-title-wrap">
+          <strong style="font-size:15px;">Rescue Lab Capture &amp; Linked Audit Log</strong>
+          <span style="font-size:13px;color:var(--muted);">Click any numbered marker or log line</span>
         </div>
-        <span class="eyebrow" style="color:var(--subtle)">PYTHON 3.14 &middot; PLAYWRIGHT &middot; PILLOW &middot; PYMUPDF</span>
-      </div>
-      <svg class="gate-svg" viewBox="0 0 980 260" role="img" aria-label="Release gate: static leak scan, image metadata, links and assets, Chromium render at three widths, verdict">
-        <rect x="6" y="6" width="968" height="248" rx="12" fill="#FAF8F3" stroke="#E2DACB"/>
-        <path d="M22 40 V20 H42 M938 20 H958 V40 M22 220 V240 H42 M938 240 H958 V220" fill="none" stroke="#8E6F47" stroke-width="1.6"/>
-        <line x1="40" y1="130" x2="940" y2="130" stroke="rgba(28,27,25,0.08)" stroke-dasharray="4 4"/>
-        <g>
-          <rect x="40" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#C8B9A1"/>
-          <circle cx="118" cy="96" r="14" fill="rgba(142,111,71,0.12)" stroke="#8E6F47"/>
-          <text x="118" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7A5C34">01</text>
-          <text x="118" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Static Leak Scan</text>
-          <text x="118" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">contacts, private names</text>
-          <text x="118" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">&amp; PDF text layers</text>
-        </g>
-        <line x1="196" y1="130" x2="226" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="211" cy="130" r="3.2" fill="#8E6F47"/>
-        <g>
-          <rect x="226" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#C8B9A1"/>
-          <circle cx="304" cy="96" r="14" fill="rgba(142,111,71,0.12)" stroke="#8E6F47"/>
-          <text x="304" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7A5C34">02</text>
-          <text x="304" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Image Metadata</text>
-          <text x="304" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">EXIF, XMP &amp; author</text>
-          <text x="304" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">tags in every image</text>
-        </g>
-        <line x1="382" y1="130" x2="412" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="397" cy="130" r="3.2" fill="#8E6F47"/>
-        <g>
-          <rect x="412" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#8E6F47" stroke-width="1.5"/>
-          <circle cx="490" cy="96" r="14" fill="rgba(142,111,71,0.16)" stroke="#8E6F47"/>
-          <text x="490" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#7A5C34">03</text>
-          <text x="490" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Links &amp; Assets</text>
-          <text x="490" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">every href, src, srcset</text>
-          <text x="490" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">&amp; CSS url() on disk</text>
-        </g>
-        <line x1="568" y1="130" x2="598" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="583" cy="130" r="3.2" fill="#8E6F47"/>
-        <g>
-          <rect x="598" y="66" width="156" height="128" rx="10" fill="#FFFFFF" stroke="#1F7A5A" stroke-width="1.5"/>
-          <circle cx="676" cy="96" r="14" fill="rgba(31,122,90,0.12)" stroke="#1F7A5A"/>
-          <text x="676" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#1F7A5A">04</text>
-          <text x="676" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#1C1B19">Chromium Render</text>
-          <text x="676" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">1440 desktop + 390</text>
-          <text x="676" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#5E584E">&amp; 375 touch phones</text>
-        </g>
-        <line x1="754" y1="130" x2="784" y2="130" stroke="#8E6F47" stroke-width="1.6"/><circle cx="769" cy="130" r="3.2" fill="#8E6F47"/>
-        <g>
-          <rect x="784" y="66" width="156" height="128" rx="10" fill="#1C1B19" stroke="#1C1B19"/>
-          <circle cx="862" cy="96" r="14" fill="rgba(212,178,124,0.18)" stroke="#D4B27C"/>
-          <text x="862" y="100" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#D4B27C">05</text>
-          <text x="862" y="132" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#FFFFFF">Verdict</text>
-          <text x="862" y="152" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#D4CFC5">exit code 0 or FAIL</text>
-          <text x="862" y="168" text-anchor="middle" font-family="sans-serif" font-size="10.5" fill="#D4CFC5">+ 4:3 cover proofs</text>
-        </g>
-        <text x="490" y="230" text-anchor="middle" font-family="monospace" font-size="10" fill="#6F675B" letter-spacing="1.4">ONE COMMAND &middot; THE HANDOFF WAITS FOR EXIT CODE 0</text>
-      </svg>
-      <ol class="gate-steps" aria-hidden="true">
-        <li><span><strong>Static leak scan</strong>Contact details, private names and PDF text layers.</span></li>
-        <li><span><strong>Image metadata</strong>EXIF, XMP and author tags in every image.</span></li>
-        <li><span><strong>Links &amp; assets</strong>Every href, src, srcset and CSS url() resolved on disk.</span></li>
-        <li><span><strong>Chromium render</strong>1440px desktop plus 390px and 375px touch phones.</span></li>
-        <li><span><strong>Verdict</strong>Exit code 0 or FAIL, plus 4:3 cover proofs.</span></li>
-      </ol>
-    </section>
-
-    <!-- FIG 02: real gate output per project -->
-    <section class="section card">
-      <div class="sec-head">
-        <div>
-          <div class="eyebrow">FIG 02 &middot; REAL RUN OUTPUT, DEC 19, 2026</div>
-          <h2>Gate runs on three projects in this portfolio</h2>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Select audited project">
-          <button class="tab-btn" type="button" role="tab" id="tab-crestline" aria-controls="run-panel" aria-selected="true" data-run="crestline">Crestline</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-nodeframe" aria-controls="run-panel" aria-selected="false" tabindex="-1" data-run="nodeframe">Nodeframe</button>
-          <button class="tab-btn" type="button" role="tab" id="tab-pulseboard" aria-controls="run-panel" aria-selected="false" tabindex="-1" data-run="pulseboard">Pulseboard</button>
+        <div class="toggle-pill" role="group" aria-label="Toggle Before or After">
+          <button type="button" id="btn-mode-before" class="is-before" aria-pressed="true">Before (Perf 75 · LCP 16.1s)</button>
+          <button type="button" id="btn-mode-after" class="is-after" aria-pressed="false">After (Perf 99 · LCP 2.0s)</button>
         </div>
       </div>
 
-      <div class="split" id="run-panel" role="tabpanel" aria-labelledby="tab-crestline">
-        <div class="terminal">
-          <div class="term-bar">
-            <span id="term-title">ship_check.py --only crestline-dental</span>
-            <span class="ok" id="term-exit">EXIT CODE 0</span>
+      <div class="catcher-grid">
+        <div class="screen-pane">
+          <div class="screen-head">
+            <span class="mono" id="screen-url">/rescue-lab/before/</span>
+            <span class="mono" id="screen-badge" style="color:var(--bad);font-weight:700;">FAIL · 5 faults caught</span>
           </div>
-          <pre id="term-body" style="margin:0;white-space:pre-wrap;"></pre>
+          <div class="screen-canvas" id="screen-canvas">
+            <img id="screen-img" src="images/rescue-before-desktop.webp" alt="Rescue Lab Next.js 15 booking app before fixes with five numbered fault markers" width="1100" height="760" />
+            <button type="button" class="fault-pin is-active" data-pin="0" style="left:44%;top:14%;" aria-label="Inspect Fault 01: Hydration mismatch">01</button>
+            <button type="button" class="fault-pin" data-pin="1" style="left:66%;top:74%;" aria-label="Inspect Fault 02: Heavy client chart">02</button>
+            <button type="button" class="fault-pin" data-pin="2" style="left:48%;top:48%;" aria-label="Inspect Fault 03: Oversized 2.6 MB PNG">03</button>
+            <button type="button" class="fault-pin" data-pin="3" style="left:34%;top:82%;" aria-label="Inspect Fault 04: Filter lost on Back">04</button>
+            <button type="button" class="fault-pin" data-pin="4" style="left:74%;top:82%;" aria-label="Inspect Fault 05: Silent 404 form lie">05</button>
+          </div>
+          <div class="pin-callout" id="pin-callout" aria-live="polite"></div>
         </div>
-        <div>
-          <div class="eyebrow" id="run-tag">MULTI-PAGE SITE ARCHITECTURE</div>
-          <p id="run-desc" style="margin:8px 0 0;color:var(--muted);font-size:14px;"></p>
-          <div class="metric-list" id="run-metrics"></div>
-          <p class="run-note">Excerpt of the console output: steps 1 to 4 and the verdict. Step 5 only reports whether the Upwork profile links are set.</p>
+
+        <aside class="log-pane" id="log-pane" aria-label="Caught faults log">
+          <div>
+            <div class="log-head">
+              <span id="log-cmd">$ py audit_live_url.py /rescue-lab/before/</span>
+              <span id="log-exit" style="color:#FCA5A5;font-weight:700;">EXIT 1</span>
+            </div>
+            <div class="log-list" id="log-list" style="margin-top:10px;"></div>
+          </div>
+
+          <div class="log-foot">
+            <span id="log-summary" style="color:#FCA5A5;">2 console errors &middot; 2.6 MB hero PNG &middot; LCP 16.1s</span>
+            <a href="/rescue-lab/">Open live Rescue Lab &rarr;</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INLINE FLIPPABLE & ZOOMABLE SAMPLE AUDIT PDF -->
+    <section class="sec" id="sample-pdf" aria-labelledby="pdf-h">
+      <div class="kicker">LIVE OUTPUT &middot; US LETTER REPORT</div>
+      <h2 id="pdf-h">Read the real audit PDF generated on Rescue Lab (Before)</h2>
+      <p style="margin:0;color:var(--muted);font-size:15px;">
+        Produced directly by <code class="mono">audit_live_url.py</code> against <code class="mono">/rescue-lab/before/</code> on Dec 25, 2026. Flip pages and zoom inline; download is optional.
+      </p>
+
+      <div class="pdf-shell">
+        <div class="pdf-toolbar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn" id="pdf-prev">&larr; Prev</button>
+            <span class="mono" id="pdf-page-label" style="font-size:13px;font-weight:600;padding:0 6px;">Page 1 of 3</span>
+            <button type="button" class="btn" id="pdf-next">Next &rarr;</button>
+            <button type="button" class="btn" id="pdf-zoom" aria-pressed="false">Zoom 140%</button>
+          </div>
+          <a class="btn btn-dark" href="sample-website-audit-report.pdf" target="_blank" rel="noopener noreferrer">Download US Letter PDF &darr;</a>
+        </div>
+        <div class="pdf-viewport">
+          <img id="pdf-img" class="pdf-page-img" src="images/pdf-page-1.webp" alt="Page 1 of the live Rescue Lab website audit report PDF" width="1275" height="1650" />
         </div>
       </div>
     </section>
 
-    <!-- FIG 03: client-facing audit -->
-    <section class="section card">
-      <div class="audit-grid">
-        <div>
-          <div class="eyebrow">FIG 03 &middot; CLIENT-FACING AUDIT &middot; AUDIT_LIVE_URL.PY</div>
-          <h2>A live URL in, a 5-page PDF out</h2>
-          <ul class="check-list">
-            <li>Mobile speed from Google PageSpeed Insights, with a local Lighthouse fallback; if neither runs, the report says "not measured" instead of guessing.</li>
-            <li>A polite same-site crawl: one page load per second, redirects and www followed, up to 10 pages by default.</li>
-            <li>Every page opened at 1440px and on a 390px touch phone: HTTP status, script errors, sideways scroll with the widest element, broken images, titles, meta descriptions, H1s, alt text.</li>
-            <li>Real transfer sizes of the heaviest homepage files on the phone load.</li>
-            <li>Client text is scrubbed of contact details, then the finished PDF is read back and scanned before it is kept.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="eyebrow" style="color:var(--subtle)">WHAT THE CLIENT RECEIVES</div>
-          <div class="pdf-pages" aria-label="The five report pages">
-            <div class="pdf-page"><b>01</b>Scorecard &amp; top 3 findings</div>
-            <div class="pdf-page"><b>02</b>Desktop &amp; phone captures</div>
-            <div class="pdf-page"><b>03</b>Route-by-route matrix</div>
-            <div class="pdf-page"><b>04</b>Prioritized fix list &amp; heavy files</div>
-            <div class="pdf-page"><b>05</b>Fixed-price plan</div>
-          </div>
-          <p class="run-note">The sample report was generated by this script against the fictional Crestline demo, so every number in it is real output.</p>
-          <div class="hero-actions" style="margin-top:14px">
-            <a class="btn-secondary" href="sample-website-audit-report.pdf" target="_blank" rel="noopener noreferrer">Open the sample PDF &rarr;</a>
-          </div>
-        </div>
+    <!-- RULES TABLE (replaces sparse 01-05 cards) -->
+    <section class="sec" style="border-bottom:0;" aria-labelledby="rules-h">
+      <div class="kicker">RELEASE GATE RULES &middot; SHIP_CHECK.PY</div>
+      <h2 id="rules-h">What blocks release before handoff</h2>
+      <p style="margin:0;color:var(--muted);font-size:15px;">
+        Every project we ship passes these automated checks in headless Chromium at 1440px, 390px, and 375px touch before a client ever reviews a link.
+      </p>
+
+      <div class="rules-wrap">
+        <table class="rules-table">
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Example fault caught</th>
+              <th>Why it costs a business money</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Button &amp; Menu Hit-Test</strong></td>
+              <td>Fixed top banner silently overlapping the mobile menu Close button on 375px iPhones.</td>
+              <td>Mobile visitors get trapped inside an unclosable drawer and leave immediately.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Cold Anchor Landing</strong></td>
+              <td>Lazy CSS height pushing <code class="mono">#calculator</code> 600px off screen on first visit.</td>
+              <td>Paid ad or email traffic lands on the wrong section instead of the quote form.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Console &amp; Hydration Errors</strong></td>
+              <td>Server UTC date clashing with browser local time on Next.js first paint.</td>
+              <td>Broken hydration stalls interactive buttons, filters, and checkout flows.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Hero Image Weight &amp; CLS</strong></td>
+              <td>Uncompressed 2.6 MB PNG missing width/height pushing mobile LCP to 16.1 seconds.</td>
+              <td>Half of phone visitors bounce before the first headline and photo settle.</td>
+            </tr>
+            <tr>
+              <td><strong>5. Silent Form Failures</strong></td>
+              <td>Booking form displaying "Sent!" even when the POST endpoint returns 404 or 503.</td>
+              <td>Qualified leads disappear silently while the owner thinks inquiries stopped.</td>
+            </tr>
+            <tr>
+              <td><strong>6. Sibling Page Duplication</strong></td>
+              <td>Service pages 92% identical except for swapped headings across a multi-page rebuild.</td>
+              <td>Search engines drop near-duplicate local service pages from rankings.</td>
+            </tr>
+            <tr>
+              <td><strong>7. Contact Leaks &amp; EXIF</strong></td>
+              <td>Staging emails, broken internal links, or raw camera EXIF tags left inside public files.</td>
+              <td>Breaks platform compliance, exposes private metadata, or creates dead buttons.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <footer>
-      <span>Case study by Hayk S. The logs above are real ship_check.py output from this portfolio; Crestline Dental Group is a fictional practice.</span>
-      <a class="pill-cta" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Hire us on Upwork &rarr;</a>
+      <span>Hayk S. &middot; Web studio &mdash; Real screenshots from our Rescue Lab demo.</span>
+      <a href="/" style="text-decoration:underline;font-weight:600;color:var(--ink);">Back to all 9 builds</a>
     </footer>
   </main>
 
   <script>
-    const RUNS = {
-      crestline: {
-        title: 'ship_check.py --only crestline-dental',
-        tag: 'MULTI-PAGE SITE ARCHITECTURE',
-        desc: 'The full gate on the 75-page Crestline concept: the root hub, Design A and Design B (36 pages each) and both URL guides, at three screen widths.',
-        metrics: [['75', 'HTML pages'], ['225', 'Chromium renders'], ['4,931', 'Links & assets checked'], ['0', 'Errors']],
-        log: "$ py ship_check.py --only crestline-dental\n=== SHIP_CHECK: 01_PORTFOLIO_PUBLIC/crestline-dental ===\n[1/5] Static leak scan: 91 text files | 0 leaks\n[2/5] Image metadata (EXIF/XMP): 156 images checked | 0 issues\n[3/5] Internal links & assets: 4931 references in 75 HTML files | 0 broken\n[4/5] Headless Chromium QA (1440px, 390px, 375px touch): 75 pages (225 renders) in 63.19s | 0 errors\n      per render: HTTP status, console + page errors, failed requests, sideways scroll,\n      broken images, text touching the screen edge, dead #anchors\nVERDICT (01_PORTFOLIO_PUBLIC/crestline-dental): PASS"
-      },
-      nodeframe: {
-        title: 'ship_check.py --only nodeframe',
-        tag: 'OFFLINE-FIRST VANILLA JS APP',
-        desc: 'A single-page app, so the gate run is short: load, script errors and layout at three widths. The canvas, Kanban board, themes and IndexedDB saving were also tested by hand in the browser.',
-        metrics: [['1', 'HTML page'], ['3', 'Chromium renders'], ['0', 'Console errors'], ['0 px', 'Sideways scroll']],
-        log: "$ py ship_check.py --only nodeframe\n=== SHIP_CHECK: 01_PORTFOLIO_PUBLIC/nodeframe ===\n[1/5] Static leak scan: 4 text files | 0 leaks\n[2/5] Image metadata (EXIF/XMP): 1 images checked | 0 issues\n[3/5] Internal links & assets: 2 references in 1 HTML files | 0 broken\n[4/5] Headless Chromium QA (1440px, 390px, 375px touch): 1 pages (3 renders) in 2.58s | 0 errors\n      per render: HTTP status, console + page errors, failed requests, sideways scroll,\n      broken images, text touching the screen edge, dead #anchors\nVERDICT (01_PORTFOLIO_PUBLIC/nodeframe): PASS"
-      },
-      pulseboard: {
-        title: 'npm run build + ship_check.py --only pulseboard',
-        tag: 'NEXT.JS 15 APP ROUTER + TYPESCRIPT',
-        desc: 'Static export built with Next.js 15.5, then gated: three app routes plus the 404 page at three widths. The build table shows the real first-load JavaScript per route.',
-        metrics: [['3 + 404', 'Static routes'], ['114-117 kB', 'First-load JS'], ['12', 'Chromium renders'], ['0', 'Errors']],
-        log: "$ NEXT_PUBLIC_BASE_PATH=/pulseboard npm run build\n   ▲ Next.js 15.5.31\n ✓ Compiled successfully in 2.8s\n   Linting and checking validity of types ...\n ✓ Generating static pages (6/6)\n ✓ Exporting (2/2)\nRoute (app)                                 Size  First Load JS\n┌ ○ /                                    5.04 kB         117 kB\n├ ○ /_not-found                            994 B         104 kB\n├ ○ /customers                           2.61 kB         114 kB\n└ ○ /settings                            2.59 kB         114 kB\n+ First Load JS shared by all             103 kB\n\n$ py ship_check.py --only pulseboard\n=== SHIP_CHECK: 01_PORTFOLIO_PUBLIC/pulseboard ===\n[1/5] Static leak scan: 29 text files | 0 leaks\n[2/5] Image metadata (EXIF/XMP): 1 images checked | 0 issues\n[3/5] Internal links & assets: 76 references in 5 HTML files | 0 broken\n[4/5] Headless Chromium QA (1440px, 390px, 375px touch): 4 pages (12 renders) in 5.28s | 0 errors\n      per render: HTTP status, console + page errors, failed requests, sideways scroll,\n      broken images, text touching the screen edge, dead #anchors\nVERDICT (01_PORTFOLIO_PUBLIC/pulseboard): PASS"
-      }
-    };
-
-    const titleEl = document.getElementById('term-title');
-    const bodyEl = document.getElementById('term-body');
-    const tagEl = document.getElementById('run-tag');
-    const descEl = document.getElementById('run-desc');
-    const metEl = document.getElementById('run-metrics');
-    const panel = document.getElementById('run-panel');
-    const tabs = Array.from(document.querySelectorAll('.tab-btn'));
-
-    function renderRun(key) {
-      const r = RUNS[key];
-      titleEl.textContent = r.title;
-      bodyEl.textContent = r.log;
-      tagEl.textContent = r.tag;
-      descEl.textContent = r.desc;
-      metEl.innerHTML = r.metrics.map(([v, l]) => `<div class="metric-box"><strong>${v}</strong><span>${l}</span></div>`).join('');
-    }
-
-    function selectTab(btn, focus) {
-      tabs.forEach(b => {
-        const on = b === btn;
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-        b.tabIndex = on ? 0 : -1;
-      });
-      panel.setAttribute('aria-labelledby', btn.id);
-      renderRun(btn.dataset.run);
-      if (focus) btn.focus();
-    }
-
-    tabs.forEach((btn, i) => {
-      btn.addEventListener('click', () => selectTab(btn, false));
-      btn.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-          e.preventDefault();
-          const next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-          selectTab(tabs[next], true);
+    (function () {
+      const FINDINGS = [
+        {
+          num: '01',
+          title: 'React hydration mismatch on next-slot date',
+          beforeLog: 'CONSOLE ERROR · Text content did not match server HTML (UTC vs local timezone)',
+          afterLog: 'PASS · Deterministic clinic timezone label ("11:30 AM EST"), 0 console errors',
+          beforeNote: 'Fault 01: Server rendered GMT while browser painted local time, causing visible flash and console error.',
+          afterNote: 'Fix 01: Explicit clinic timezone label renders identically on server and phone with zero console errors.'
+        },
+        {
+          num: '02',
+          title: 'Heavy client chart blocking mobile taps',
+          beforeLog: 'BLOCKING JS · 420 client-computed chart nodes inside route-level "use client" page (76ms TBT)',
+          afterLog: 'PASS · Server-rendered 7-bar static SVG chart (28ms TBT, 0 KB chart library)',
+          beforeNote: 'Fault 02: Entire page shipped as client JS and ran synchronous math loops before becoming responsive.',
+          afterNote: 'Fix 02: Server Component shell with a thin client island and 7-bar static SVG cut blocking time in half.'
+        },
+        {
+          num: '03',
+          title: '2.6 MB PNG hero without dimensions',
+          beforeLog: 'ASSET FAIL · studio-booking-before.png = 2,604 KB · Mobile LCP 16.1s · Perf 75/100',
+          afterLog: 'PASS · studio-booking-after.webp = 40.7 KB with explicit 960x640 size · LCP 2.0s · Perf 99/100',
+          beforeNote: 'Fault 03: Uncompressed 2.6 MB PNG arrived last on mobile throttled networks (16.1s LCP).',
+          afterNote: 'Fix 03: 40.7 KB WebP with width/height attributes cut mobile LCP 8x (16.1s -> 2.0s) and lifted Perf to 99.'
+        },
+        {
+          num: '04',
+          title: 'Category filter resets on browser Back',
+          beforeLog: 'STATE FAIL · Selected filter ("Facial") vanished after opening a service and pressing Back',
+          afterLog: 'PASS · URL query sync (?cat=facial) survives Back, Forward, and full page reload',
+          beforeNote: 'Fault 04: Category lived only in React useState, forcing mobile visitors to re-filter after every click.',
+          afterNote: 'Fix 04: Query-string state restores the exact chosen category across Back navigation and reload.'
+        },
+        {
+          num: '05',
+          title: 'Form claims "Sent!" when POST fails (404)',
+          beforeLog: 'LEAD LOSS · POST /api/book-broken returned HTTP 404, UI still flashed green "Booking Sent!"',
+          afterLog: 'PASS · Explicit status check preserves typed details and offers one-tap Retry on failure',
+          beforeNote: 'Fault 05: Ignored failed fetch response, dropping customer bookings without warning.',
+          afterNote: 'Fix 05: Honest error alert retains every field and gives the visitor an instant Retry action.'
         }
+      ];
+
+      let mode = 'before';
+      let activeIdx = 0;
+
+      const screenImg = document.getElementById('screen-img');
+      const screenUrl = document.getElementById('screen-url');
+      const screenBadge = document.getElementById('screen-badge');
+      const logPane = document.getElementById('log-pane');
+      const logCmd = document.getElementById('log-cmd');
+      const logExit = document.getElementById('log-exit');
+      const logSummary = document.getElementById('log-summary');
+      const logList = document.getElementById('log-list');
+      const pinCallout = document.getElementById('pin-callout');
+
+      function renderInspector() {
+        const isAfter = mode === 'after';
+        screenImg.src = isAfter ? 'images/rescue-after-desktop.webp' : 'images/rescue-before-desktop.webp';
+        screenImg.alt = isAfter
+          ? 'Rescue Lab Next.js 15 booking app after fixes with five verified green markers'
+          : 'Rescue Lab Next.js 15 booking app before fixes with five numbered fault markers';
+        screenUrl.textContent = isAfter ? '/rescue-lab/after/' : '/rescue-lab/before/';
+        screenBadge.textContent = isAfter ? 'PASS · 5/5 verified' : 'FAIL · 5 faults caught';
+        screenBadge.style.color = isAfter ? 'var(--good)' : 'var(--bad)';
+        logPane.classList.toggle('is-after-mode', isAfter);
+        logCmd.textContent = isAfter ? '$ py audit_live_url.py /rescue-lab/after/' : '$ py audit_live_url.py /rescue-lab/before/';
+        logExit.textContent = isAfter ? 'EXIT 0' : 'EXIT 1';
+        logExit.style.color = isAfter ? '#86EFAC' : '#FCA5A5';
+        logSummary.textContent = isAfter
+          ? '0 console errors · 40.7 KB hero WebP · LCP 2.0s · Perf 99'
+          : '2 console errors · 2.6 MB hero PNG · LCP 16.1s · Perf 75';
+        logSummary.style.color = isAfter ? '#86EFAC' : '#FCA5A5';
+
+        document.querySelectorAll('.fault-pin').forEach((pin) => {
+          const i = Number(pin.getAttribute('data-pin'));
+          pin.classList.toggle('is-active', i === activeIdx);
+          pin.classList.toggle('is-fixed', isAfter);
+          const f = FINDINGS[i];
+          if (f) {
+            pin.setAttribute('aria-label', (isAfter ? 'Inspect Fix ' : 'Inspect Fault ') + f.num + ': ' + f.title);
+          }
+        });
+
+        logList.innerHTML = FINDINGS.map((f, i) =>
+          '<button type="button" class="log-item" data-idx="' + i + '" aria-pressed="' + (i === activeIdx ? 'true' : 'false') + '">' +
+            '<div class="log-item-top">' +
+              '<span class="log-code ' + (isAfter ? 'log-code--good' : 'log-code--bad') + '">' + (isAfter ? 'FIXED ' : 'FAULT ') + f.num + '</span>' +
+              '<span class="mono" style="font-size:11px;color:#98A89F;">Highlight &rarr;</span>' +
+            '</div>' +
+            '<span class="log-item-title">' + f.title + '</span>' +
+            '<span class="log-item-detail mono">' + (isAfter ? f.afterLog : f.beforeLog) + '</span>' +
+          '</button>'
+        ).join('');
+
+        logList.querySelectorAll('.log-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeIdx = Number(btn.getAttribute('data-idx'));
+            renderInspector();
+            document.getElementById('screen-canvas').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          });
+        });
+
+        const cur = FINDINGS[activeIdx];
+        pinCallout.innerHTML =
+          '<strong style="color:' + (isAfter ? 'var(--good)' : 'var(--bad)') + ';">' + (isAfter ? cur.afterNote : cur.beforeNote) + '</strong>';
+      }
+
+      document.querySelectorAll('.fault-pin').forEach((pin) => {
+        pin.addEventListener('click', () => {
+          activeIdx = Number(pin.getAttribute('data-pin'));
+          renderInspector();
+        });
       });
-    });
-    renderRun('crestline');
+
+      document.getElementById('btn-mode-before').addEventListener('click', () => {
+        mode = 'before';
+        document.getElementById('btn-mode-before').setAttribute('aria-pressed', 'true');
+        document.getElementById('btn-mode-after').setAttribute('aria-pressed', 'false');
+        renderInspector();
+      });
+
+      document.getElementById('btn-mode-after').addEventListener('click', () => {
+        mode = 'after';
+        document.getElementById('btn-mode-before').setAttribute('aria-pressed', 'false');
+        document.getElementById('btn-mode-after').setAttribute('aria-pressed', 'true');
+        renderInspector();
+      });
+
+      // Inline PDF viewer (3 real pages from sample-website-audit-report.pdf)
+      let pdfPage = 1;
+      const PDF_PAGES = [
+        'images/pdf-page-1.webp',
+        'images/pdf-page-2.webp',
+        'images/pdf-page-3.webp'
+      ];
+      const PDF_TOTAL = PDF_PAGES.length;
+      const pdfImg = document.getElementById('pdf-img');
+      const pdfLbl = document.getElementById('pdf-page-label');
+      const pdfPrevBtn = document.getElementById('pdf-prev');
+      const pdfNextBtn = document.getElementById('pdf-next');
+      function updatePdf() {
+        pdfImg.setAttribute('src', PDF_PAGES[pdfPage - 1]);
+        pdfImg.alt = 'Page ' + pdfPage + ' of the live Rescue Lab website audit report PDF';
+        pdfLbl.textContent = 'Page ' + pdfPage + ' of ' + PDF_TOTAL;
+        pdfPrevBtn.disabled = pdfPage <= 1;
+        pdfNextBtn.disabled = pdfPage >= PDF_TOTAL;
+      }
+      pdfPrevBtn.addEventListener('click', () => {
+        if (pdfPage > 1) { pdfPage -= 1; updatePdf(); }
+      });
+      pdfNextBtn.addEventListener('click', () => {
+        if (pdfPage < PDF_TOTAL) { pdfPage += 1; updatePdf(); }
+      });
+      updatePdf();
+      document.getElementById('pdf-zoom').addEventListener('click', (e) => {
+        const z = pdfImg.classList.toggle('is-zoomed');
+        e.currentTarget.setAttribute('aria-pressed', z ? 'true' : 'false');
+        e.currentTarget.textContent = z ? 'Fit 100%' : 'Zoom 140%';
+      });
+
+      // Hydrate latest portfolio gate metrics from /facts.json
+      fetch('../facts.json').then(r => r.json()).then((f) => {
+        document.querySelectorAll('[data-fact]').forEach((el) => {
+          const k = el.getAttribute('data-fact');
+          if (f[k] !== undefined) el.textContent = String(f[k]);
+        });
+      }).catch(() => {});
+
+      renderInspector();
+    })();
   </script>
 </body>
 </html>

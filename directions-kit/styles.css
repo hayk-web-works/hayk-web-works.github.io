@@ -1,3 +1,4 @@
+html,body,.kpi-val,.trust-val{font-variant-numeric:lining-nums tabular-nums;}
 /* =====================================================================
    KIT-LANDING — 15-Minute Rapid Preview Starter Kit
    3 Switchable Themes: editorial | saas | warm (via CSS variables)
@@ -8,6 +9,7 @@ html[data-theme="editorial"]{
   --muted:#5E584E; --subtle:#736B5F; --border:#E1D9C9; --border-strong:#C4B499;
   --accent:#7A5E3B; --accent-soft:rgba(142,111,71,0.12);
   --btn-bg:#1C1B19; --btn-ink:#FFFFFF;
+  --ribbon-bg:#1C1B19; --ribbon-ink:#F6F3EC; --ribbon-btn-border:rgba(255,255,255,0.28);
   --serif:Georgia,"Times New Roman",serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
@@ -18,6 +20,7 @@ html[data-theme="saas"]{
   --muted:#94A3B8; --subtle:#8090A6; --border:rgba(148,163,184,0.18); --border-strong:rgba(56,189,248,0.42);
   --accent:#38BDF8; --accent-soft:rgba(56,189,248,0.14); --on-accent:#0B0E17;
   --btn-bg:#38BDF8; --btn-ink:#07101F;
+  --ribbon-bg:#121726; --ribbon-ink:#E2E8F0; --ribbon-btn-border:rgba(148,163,184,0.34);
   --serif:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   --radius:12px;
 }
@@ -26,6 +29,7 @@ html[data-theme="warm"]{
   --muted:#566057; --subtle:#5F6760; --border:#DFD6C7; --border-strong:#2D5A52;
   --accent:#2D5A52; --accent-soft:rgba(45,90,82,0.11);
   --btn-bg:#2D5A52; --btn-ink:#FFFFFF;
+  --ribbon-bg:#222823; --ribbon-ink:#FBF6EE; --ribbon-btn-border:rgba(255,255,255,0.28);
   --serif:Georgia,"Times New Roman",serif;
   --radius:18px;
 }
@@ -36,14 +40,14 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:v
 .wrap{max-width:1140px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
 
 .preview-ribbon{
-  background:var(--ink);color:var(--bg);padding:8px clamp(16px,4vw,36px);
+  background:var(--ribbon-bg,#1C1B19);color:var(--ribbon-ink,#F6F3EC);padding:8px clamp(16px,4vw,36px);
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  font-family:var(--mono);font-size:11px;
+  font-family:var(--mono);font-size:11px;border-bottom:1px solid var(--border);
 }
 .theme-switcher{display:inline-flex;gap:4px}
 .th-btn{
-  border:1px solid rgba(255,255,255,0.24);background:transparent;color:inherit;
-  font-family:var(--mono);font-size:10.5px;padding:4px 10px;border-radius:999px;cursor:pointer;opacity:.75;
+  border:1px solid var(--ribbon-btn-border,rgba(255,255,255,0.24));background:transparent;color:inherit;
+  font-family:var(--mono);font-size:10.5px;padding:4px 10px;border-radius:999px;cursor:pointer;opacity:.82;
 }
 .th-btn.active{background:var(--accent);color:var(--on-accent,#FFFFFF);border-color:var(--accent);opacity:1;font-weight:700}
 
