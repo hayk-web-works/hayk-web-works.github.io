@@ -4060,32 +4060,137 @@ body {
   margin: 0;
 }
 
-/* Atelier Craft Bench Row */
+/* Atelier Craft Bench Row (2x2 crisp 4:3 frames, never stretched!) */
 .craft-bench-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
   margin-top: 24px;
 }
-@media (max-width: 900px) { .craft-bench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .craft-bench-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .craft-bench-grid { grid-template-columns: 1fr; } }
 .craft-bench-item {
   background: #FFFFFF;
   border: 1px solid #DFDFD8;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 .craft-bench-item img {
   width: 100%;
+  height: auto !important;
   aspect-ratio: 4 / 3;
   object-fit: cover;
   display: block;
 }
 .craft-bench-item figcaption {
-  padding: 10px 12px;
-  font-size: 12.5px;
-  color: #524B47;
+  padding: 13px 16px;
+  font-size: 13.5px;
+  color: #4A433F;
+  font-weight: 500;
 }
+
+/* Editorial Porcelain Split Hero (clean white + studio image, refined buttons) */
+section.hero.hero--editorial {
+  background: #FAF9F6 !important;
+  min-height: auto !important;
+  max-height: none !important;
+  padding-top: 142px !important;
+  padding-bottom: 68px !important;
+  display: block !important;
+}
+.hero-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+.hero-split__copy {
+  text-align: left;
+}
+.hero-split__copy .hero__tagline {
+  margin-bottom: 14px;
+  color: #7A5C12;
+}
+.hero-split__copy .hero__hook {
+  margin: 0 0 28px;
+  font-style: italic;
+  color: #4A433F;
+}
+.hero-split__copy .hero__actions {
+  justify-content: flex-start;
+  gap: 14px;
+}
+.btn-outline-lux {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 14px 28px;
+  border-radius: 999px;
+  border: 1.5px solid #1A1514;
+  background: #FFFFFF;
+  color: #1A1514;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.btn-outline-lux:hover {
+  background: #1A1514;
+  color: #FFFFFF;
+  border-color: #1A1514;
+}
+.hero-split__media {
+  margin: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #DFDFD8;
+  box-shadow: 0 20px 48px rgba(26, 21, 20, 0.08);
+  aspect-ratio: 4 / 3;
+}
+.hero-split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+@media (max-width: 900px) {
+  section.hero.hero--editorial { padding-top: 118px !important; padding-bottom: 42px !important; }
+  .hero-split { grid-template-columns: 1fr; gap: 26px; }
+  .hero-split__copy { text-align: left; }
+  .hero-split__copy .hero__actions { justify-content: flex-start; }
+}
+
+/* Crisp Labeled Custom Cursor (only expands when label exists!) */
+#cur-ring.is-over {
+  width: 38px !important;
+  height: 38px !important;
+  mix-blend-mode: normal !important;
+  border-color: rgba(26, 21, 20, 0.55) !important;
+  background: transparent !important;
+}
+#cur-ring.is-over.has-label {
+  width: 64px !important;
+  height: 64px !important;
+  mix-blend-mode: normal !important;
+  background: rgba(26, 21, 20, 0.94) !important;
+  border-color: #7A5C12 !important;
+  box-shadow: 0 8px 24px rgba(26, 21, 20, 0.28);
+}
+#cur-ring.is-over.has-label #cur-label {
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+  display: block !important;
+}
+
+/* Make B/A stage and divider cleanly draggable anywhere on the image */
+.ba-stage { cursor: ew-resize; touch-action: none; user-select: none; }
+.ba-layer, .ba-badge { pointer-events: none; user-select: none; }
+.ba-divider { pointer-events: auto; cursor: ew-resize; }
 
 @media print {
   .site-nav, .concept-bar, .noise-overlay, #cur-ring, #cur-dot, .page-wipe, .page-wipe__accent, footer, .calculator-bar__cta, .plan-print-btn, .burger {

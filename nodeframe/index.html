@@ -73,6 +73,9 @@
       </span>
       <span>Reader Mode</span>
     </button>
+    <button id="btn-guide-canvas" class="tool-btn" type="button" title="Open Quick Guide">
+      <span class="tool-icon">?</span><span>Guide</span>
+    </button>
     <div id="sync-status" class="sync-status" title="Auto-saved locally in IndexedDB">Saved</div>
     <div id="zoom-indicator" class="zoom-indicator">100%</div>
   </div>
@@ -171,6 +174,7 @@
             <button class="dash-tab active" data-tab="workspaces" type="button" role="tab" aria-selected="true">Workspaces</button>
             <button class="dash-tab" data-tab="tasks" type="button" role="tab" aria-selected="false">Tasks</button>
           </div>
+          <button id="btn-guide-hub" class="dash-action-btn" type="button" title="Show or hide the quick guide">? Guide</button>
           <button id="btn-reset-demo" class="dash-action-btn" type="button" title="Restore the clean starter demo workspace">Reset Demo</button>
         </div>
       </header>
@@ -194,6 +198,23 @@
         </div>
       </section>
 
+      <!-- Dismissible & Re-openable Quick Guide -->
+      <section id="nf-guide-card" class="nf-guide-card" aria-label="Quick start guide">
+        <div class="nf-guide-head">
+          <div>
+            <span class="nf-guide-kicker">QUICK GUIDE &middot; HOW NODEFRAME WORKS</span>
+            <h2>Spatial workspace for specs, roadmaps, and connected notes</h2>
+          </div>
+          <button type="button" id="nf-guide-close" class="nf-guide-close" aria-label="Close guide">Hide &times;</button>
+        </div>
+        <div class="nf-guide-steps">
+          <div class="nf-guide-step"><strong>1. Open any workspace</strong><span>Click a card below (start with <em>Q1 SaaS Launch Plan</em>) to enter the infinite node canvas.</span></div>
+          <div class="nf-guide-step"><strong>2. Wire &amp; navigate</strong><span>Drag blocks, pull wires between side ports, zoom with scroll, or press <kbd>Ctrl+K</kbd> to jump to any node.</span></div>
+          <div class="nf-guide-step"><strong>3. Benchmark live FPS</strong><span>Inside the canvas, click <em>Load 500 nodes</em> in the top toolbar and pan around while watching the live FPS badge.</span></div>
+          <div class="nf-guide-step"><strong>4. Kanban ↔ Canvas sync</strong><span>Switch to the <em>Tasks</em> tab above and click any task's <em>Jump &rarr;</em> button to highlight its linked node on the canvas.</span></div>
+        </div>
+      </section>
+
       <div id="dash-workspaces" class="dash-panel">
         <div id="dashboard-breadcrumb" class="dashboard-breadcrumb"></div>
         <div class="workspace-grid" id="workspace-grid"></div>
@@ -208,6 +229,25 @@
       </footer>
     </div>
   </main>
+
+  <!-- Floating Guide Modal when opened from inside Canvas -->
+  <div id="nf-guide-modal" class="cp-overlay" hidden style="display:none;" role="dialog" aria-modal="true" aria-label="Nodeframe Quick Guide">
+    <div class="cp-box" style="max-width:560px;padding:22px;">
+      <div class="nf-guide-head" style="margin-bottom:14px;">
+        <div>
+          <span class="nf-guide-kicker">CANVAS GUIDE</span>
+          <h2 style="margin:4px 0 0;font-size:18px;">Controls &amp; Shortcuts</h2>
+        </div>
+        <button type="button" id="nf-guide-modal-close" class="nf-guide-close" aria-label="Close guide">&times;</button>
+      </div>
+      <div class="nf-guide-steps" style="grid-template-columns:1fr;">
+        <div class="nf-guide-step"><strong>Move &amp; Zoom</strong><span>Drag empty canvas to pan, scroll to zoom, or click <em>Fit all</em> in the toolbar.</span></div>
+        <div class="nf-guide-step"><strong>Connect Blocks</strong><span>Drag from any edge port to another block to pull a wire; click a wire to remove it.</span></div>
+        <div class="nf-guide-step"><strong>Keyboard &amp; Search</strong><span>Press <kbd>Ctrl+K</kbd> to search nodes, <kbd>Tab</kbd> to cycle blocks, arrows to nudge, <kbd>Enter</kbd> to edit.</span></div>
+        <div class="nf-guide-step"><strong>500-Node Stress Test</strong><span>Click <em>Load 500 nodes</em> to test live rendering FPS; click <em>Restore 6 nodes</em> to return.</span></div>
+      </div>
+    </div>
+  </div>
 
   <input type="file" id="file-input" accept="application/json,.json" />
 

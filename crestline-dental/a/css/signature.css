@@ -628,3 +628,55 @@ html.hs-modal-open .crestline-ref-pill {
   .crestline-hero-split { grid-template-columns: 1fr; }
   .crestline-hero-photo { aspect-ratio: 16 / 10; max-height: 280px; }
 }
+
+
+/* === CRESTLINE FINAL POLISH: CLICKABLE ALL-DESIGNS BAR, HERO CLEARANCE, LABELED CURSOR === */
+.crestline-top-note {
+  position: relative !important;
+  z-index: 90 !important;
+  min-height: 32px;
+}
+.nav, header.nav {
+  top: 32px !important;
+  transition: top 0.22s ease, transform 0.3s ease, background 0.2s ease !important;
+}
+.nav.is-scrolled, .nav.scrolled, header.nav.is-scrolled, header.nav.scrolled {
+  top: 0 !important;
+}
+section.hero {
+  padding-top: clamp(136px, 16vh, 176px) !important;
+}
+.crestline-hours-pill {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content !important;
+  max-width: 100%;
+  justify-self: start !important;
+  align-self: flex-start !important;
+  margin-top: 16px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(27,23,19,0.18);
+  font-size: 13px;
+  font-weight: 600;
+  color: #1B1713;
+}
+#cur-ring.is-over:not(.has-label), .cursor.is-over:not(.has-label) {
+  width: 38px !important;
+  height: 38px !important;
+  background: transparent !important;
+  border-color: rgba(27,23,19,0.45) !important;
+  box-shadow: none !important;
+}
+#cur-ring.is-over.has-label, .cursor.is-over.has-label {
+  width: 64px !important;
+  height: 64px !important;
+  mix-blend-mode: normal !important;
+  background: rgba(27,23,19,0.94) !important;
+  border-color: #8F6428 !important;
+}
+#cur-ring.is-over.has-label #cur-label, .cursor.is-over.has-label .cursor__label {
+  color: #F7F4ED !important;
+  opacity: 1 !important;
+}

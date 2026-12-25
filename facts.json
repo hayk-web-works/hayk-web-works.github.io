@@ -11,8 +11,8 @@
       "perf": 98,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2118,
-      "cls": 0.028,
+      "lcp_ms": 2068,
+      "cls": 0.065,
       "date": "Dec 25, 2026"
     },
     "rescue_hub": {
@@ -72,18 +72,18 @@
       "date": "Dec 25, 2026"
     },
     "crestline_a": {
-      "perf": 94,
+      "perf": 89,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2122,
+      "lcp_ms": 2129,
       "cls": 0,
       "date": "Dec 25, 2026"
     },
     "crestline_b": {
-      "perf": 91,
+      "perf": 85,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2122,
+      "lcp_ms": 2578,
       "cls": 0,
       "date": "Dec 25, 2026"
     },
@@ -96,11 +96,11 @@
       "date": "Dec 25, 2026"
     },
     "aurelia_home": {
-      "perf": 96,
+      "perf": 98,
       "a11y": 96,
       "bp": 100,
-      "lcp_ms": 2664,
-      "cls": 0.026,
+      "lcp_ms": 2194,
+      "cls": 0.0,
       "date": "Dec 25, 2026"
     },
     "aurelia_treatments": {
@@ -112,19 +112,19 @@
       "date": "Dec 25, 2026"
     },
     "nodeframe": {
-      "perf": 76,
+      "perf": 88,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 4135,
-      "cls": 0.001,
+      "lcp_ms": 1503,
+      "cls": 0.228,
       "date": "Dec 25, 2026"
     },
     "audit_showcase": {
-      "perf": 95,
+      "perf": 94,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 1897,
-      "cls": 0.13,
+      "lcp_ms": 2628,
+      "cls": 0.105,
       "date": "Dec 25, 2026"
     }
   }

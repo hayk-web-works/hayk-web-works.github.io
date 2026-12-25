@@ -850,22 +850,29 @@ cursor.classList.toggle('is-over', !!clicky);
 cursor.classList.toggle('is-active', !!clicky);
 let cursorText ='';
 if (clicky) {
-if (clicky.hasAttribute('data-cursor')) {
-cursorText = clicky.getAttribute('data-cursor');
-} else if (clicky.matches('.warm-ai-btn')) {
-cursorText ='Ask AI';
-} else if (clicky.matches('a[href^="#demo-call:"]')) {
-cursorText ='Call';
-} else if (clicky.matches('a[href="#book"]')) {
-cursorText ='Book';
-} else if (clicky.matches('button[type="submit"]')) {
-cursorText ='Send';
-} else if (clicky.matches('[data-c="map.directions"]')) {
-cursorText ='Maps';
-} else if (clicky.matches('.loc-branch-pill')) {
-cursorText ='Office';
+  if (clicky.hasAttribute('data-cursor')) {
+    cursorText = clicky.getAttribute('data-cursor') || '';
+  } else if (clicky.matches('.ai-verify-btn, .warm-ai-btn')) {
+    cursorText ='Ask AI';
+  } else if (clicky.matches('a[href^="#demo-call:"], a[href*="book-demo"]')) {
+    cursorText ='Call';
+  } else if (clicky.matches('a[href="#book"], [data-open-booking], .nav__cta, .btn-pill--teal')) {
+    cursorText ='Book';
+  } else if (clicky.matches('button[type="submit"]')) {
+    cursorText ='Send';
+  } else if (clicky.matches('[data-c="map.directions"]')) {
+    cursorText ='Maps';
+  } else if (clicky.matches('.loc-branch-pill')) {
+    cursorText ='Office';
+  } else if (clicky.matches('.js-linked-shade, [role="radio"], [role="option"], .cselect__opt, .hs-pill')) {
+    cursorText ='Choose';
+  } else if (clicky.matches('.arch-tooth-group')) {
+    cursorText ='Tooth';
+  } else if (clicky.matches('.nav a, footer a, .tx, .hs-card, .crestline-top-note a')) {
+    cursorText ='Open';
+  }
 }
-}
+cursor.classList.toggle('has-label', !!cursorText);
 if (label) label.textContent = cursorText;
 };
 const resetCursorState = () => {

@@ -867,17 +867,17 @@
             </div>
           </div>
 
-          <div class="split-viewport" id="split-viewport">
+          <div class="split-viewport" id="split-viewport" style="cursor:ew-resize;touch-action:none;">
             <div class="split-layer" id="split-left"></div>
             <div class="split-layer split-layer-right" id="split-right"></div>
-            <div class="split-handle" id="split-handle" role="separator" aria-label="Drag to compare directions" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0">
+            <div class="split-handle" id="split-handle" role="separator" aria-label="Drag to compare directions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
               <div class="split-knob">&harr;</div>
             </div>
           </div>
 
           <div class="split-range-bar">
             <span id="split-lbl-left" class="mono">Calm</span>
-            <input type="range" id="split-range" min="10" max="90" value="50" aria-label="Split divider position percentage" />
+            <input type="range" id="split-range" min="0" max="100" value="50" aria-label="Split divider position percentage" />
             <span id="split-lbl-right" class="mono">Bold</span>
           </div>
         </div>
@@ -1218,7 +1218,7 @@
       }
 
       function applySplit(pct) {
-        splitPct = Math.max(10, Math.min(90, pct));
+        splitPct = Math.max(0, Math.min(100, pct));
         document.getElementById('split-right').style.clipPath = 'inset(0 0 0 ' + splitPct + '%)';
         const handle = document.getElementById('split-handle');
         handle.style.left = splitPct + '%';
@@ -1277,15 +1277,17 @@
         applySplit(((clientX - rect.left) / rect.width) * 100);
       }
 
-      splitHandle.addEventListener('pointerdown', (e) => {
+      splitViewport.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button, a, select, input')) return;
         dragging = true;
-        splitHandle.setPointerCapture(e.pointerId);
+        splitViewport.setPointerCapture(e.pointerId);
         updateFromClientX(e.clientX);
       });
-      splitHandle.addEventListener('pointermove', (e) => {
+      splitViewport.addEventListener('pointermove', (e) => {
         if (dragging) updateFromClientX(e.clientX);
       });
-      splitHandle.addEventListener('pointerup', () => { dragging = false; });
+      splitViewport.addEventListener('pointerup', () => { dragging = false; });
+      splitViewport.addEventListener('pointercancel', () => { dragging = false; });
       splitHandle.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowLeft') { e.preventDefault(); applySplit(splitPct - 5); }
         if (e.key === 'ArrowRight') { e.preventDefault(); applySplit(splitPct + 5); }

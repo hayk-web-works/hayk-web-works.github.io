@@ -266,6 +266,11 @@
       object-fit: cover;
       object-position: top center;
       display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .build-card:hover .build-media img {
+      transform: scale(1.035);
     }
 
     .build-badge {
@@ -477,10 +482,7 @@
         <!-- 1. Rescue Lab (FIRST for Fix a Next.js app!) -->
         <article class="build-card" data-id="rescue-lab" data-goals="fix-next check-site">
           <a class="build-media" href="rescue-lab/index.html" aria-label="Open Rescue Lab before and after Next.js 15 app">
-            <picture>
-              <source srcset="proof/thumbs/rescue-lab.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/rescue-lab.webp" alt="Rescue Lab Next.js 15 before and after live comparison" width="760" height="475" fetchpriority="high" />
-            </picture>
+            <img src="proof/thumbs/rescue-lab.webp" alt="Rescue Lab Next.js 15 before and after live comparison" width="760" height="475" fetchpriority="high" />
             <span class="build-badge">Next.js 15 · Rescue</span>
           </a>
           <div class="build-body">
@@ -497,10 +499,7 @@
         <!-- 2. Directions Kit (Fernhill HVAC) -->
         <article class="build-card" data-id="directions-kit" data-goals="redesign">
           <a class="build-media" href="directions-kit/index.html" aria-label="Open Fernhill Heating and Air three homepage directions">
-            <picture>
-              <source srcset="proof/thumbs/directions-kit.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/directions-kit.webp" alt="Fernhill Heating and Air Calm Bold and Friendly directions preview" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/directions-kit.webp" alt="Fernhill Heating and Air Calm Bold and Friendly directions preview" width="760" height="475" loading="lazy" />
             <span class="build-badge">US Service Site · 3 Layouts</span>
           </a>
           <div class="build-body">
@@ -517,10 +516,7 @@
         <!-- 3. Interactive Quote Calculators (/calculators/) -->
         <article class="build-card" data-id="calculators" data-goals="calculator">
           <a class="build-media" href="calculators/index.html" aria-label="Open Interactive Quote Calculators">
-            <picture>
-              <source srcset="proof/thumbs/calculators.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/calculators.webp" alt="Three interactive quote calculators with live inbox lead preview" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/calculators.webp" alt="Three interactive quote calculators with live inbox lead preview" width="760" height="475" loading="lazy" />
             <span class="build-badge">3 Estimators · Live Lead</span>
           </a>
           <div class="build-body">
@@ -537,10 +533,7 @@
         <!-- 4. Pulseboard (Next.js 15 Founder SaaS) -->
         <article class="build-card" data-id="pulseboard" data-goals="fix-next">
           <a class="build-media" href="pulseboard/index.html" aria-label="Open Pulseboard Next.js 15 Founder Dashboard">
-            <picture>
-              <source srcset="proof/thumbs/pulseboard.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/pulseboard.webp" alt="Pulseboard Next.js 15 SaaS founder workspace preview" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/pulseboard.webp" alt="Pulseboard Next.js 15 SaaS founder workspace preview" width="760" height="475" loading="lazy" />
             <span class="build-badge">Next.js 15 · TypeScript</span>
           </a>
           <div class="build-body">
@@ -557,10 +550,7 @@
         <!-- 5. Crestline Dental Group (75-Page Dual-Hub) -->
         <article class="build-card" data-id="crestline" data-goals="redesign">
           <a class="build-media" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page dual-hub concept">
-            <picture>
-              <source srcset="proof/thumbs/crestline.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/crestline.webp" alt="Crestline Dental Group Design A vs Design B live divider" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/crestline.webp" alt="Crestline Dental Group Design A vs Design B live divider" width="760" height="475" loading="lazy" />
             <span class="build-badge">75 Pages · 301 SEO Map</span>
           </a>
           <div class="build-body">
@@ -577,10 +567,7 @@
         <!-- 6. Automated Website QA & Audit Engine -->
         <article class="build-card" data-id="audit-showcase" data-goals="check-site">
           <a class="build-media" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine">
-            <picture>
-              <source srcset="proof/thumbs/audit-showcase.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/audit-showcase.webp" alt="Automated Playwright QA engine catching five Rescue Lab faults" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/audit-showcase.webp" alt="Automated Playwright QA engine catching five Rescue Lab faults" width="760" height="475" loading="lazy" />
             <span class="build-badge">Python · Playwright QA</span>
           </a>
           <div class="build-body">
@@ -597,10 +584,7 @@
         <!-- 7. Aurelia Smile Atelier -->
         <article class="build-card" data-id="aurelia" data-goals="calculator">
           <a class="build-media" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier porcelain editorial concept">
-            <picture>
-              <source srcset="proof/thumbs/aurelia.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/aurelia.webp" alt="Aurelia porcelain white editorial dental atelier" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/aurelia.webp" alt="Aurelia porcelain white editorial dental atelier" width="760" height="475" loading="lazy" />
             <span class="build-badge">5 Pages · Unified Plan</span>
           </a>
           <div class="build-body">
@@ -617,10 +601,7 @@
         <!-- 8. Aura MedSpa -->
         <article class="build-card" data-id="aura-medspa" data-goals="redesign">
           <a class="build-media" href="aura-medspa/index.html" aria-label="Open Aura MedSpa dark luxury concept">
-            <picture>
-              <source srcset="proof/thumbs/aura-medspa.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/aura-medspa.webp" alt="Aura MedSpa dark evening brand concept with 3-tap matcher" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/aura-medspa.webp" alt="Aura MedSpa dark evening brand concept with 3-tap matcher" width="760" height="475" loading="lazy" />
             <span class="build-badge">5 Pages · 3-Tap Matcher</span>
           </a>
           <div class="build-body">
@@ -637,16 +618,13 @@
         <!-- 9. Nodeframe -->
         <article class="build-card" data-id="nodeframe" data-goals="fix-next">
           <a class="build-media" href="nodeframe/index.html" aria-label="Open Nodeframe spatial canvas workspace">
-            <picture>
-              <source srcset="proof/thumbs/nodeframe.webp" media="(prefers-reduced-motion: reduce)" />
-              <img src="proof/clips/nodeframe.webp" alt="Nodeframe interactive node canvas with 500-node stress test" width="760" height="475" loading="lazy" />
-            </picture>
+            <img src="proof/thumbs/nodeframe.webp" alt="Nodeframe interactive node canvas with 500-node stress test" width="760" height="475" loading="lazy" />
             <span class="build-badge">Canvas · 500-Node Test</span>
           </a>
           <div class="build-body">
             <div class="build-head"><h2>Nodeframe: Spatial Node Canvas</h2></div>
-            <p class="build-line">Zero-dependency canvas opening straight into a live wired plan with 5 workspaces, Kanban links, and phone reading view.</p>
-            <p class="try-this"><strong>Try this:</strong> Hit Load 500 nodes and drag the background while watching the live FPS counter.</p>
+            <p class="build-line">Zero-dependency spatial canvas with a clean Hub, toggleable Quick Guide, 5 workspaces, Kanban links, and 500-node stress test.</p>
+            <p class="try-this"><strong>Try this:</strong> Open Q1 SaaS Launch Plan from the Hub, hit Load 500 nodes, and watch the live FPS counter.</p>
             <div class="build-foot">
               <a class="build-open" href="nodeframe/index.html">Open Nodeframe &rarr;</a>
               <span class="build-lh" data-lh="nodeframe">Mobile LH · Dec 25, 2026</span>

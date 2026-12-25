@@ -3454,7 +3454,6 @@ function buildFolderCard(folder){
 
   card.appendChild(icon);
   card.appendChild(buildWorkspaceMiniMapSvg(ws));
-  card.appendChild(buildWorkspaceMiniMapSvg(ws));
   card.appendChild(nameInput);
   card.appendChild(meta);
   card.appendChild(delBtn);
@@ -3586,7 +3585,6 @@ function buildWorkspaceCard(ws, id){
   delBtn.addEventListener('pointerdown', function(e){ e.stopPropagation(); });
   delBtn.addEventListener('click', function(e){ e.stopPropagation(); deleteWorkspace(id); });
 
-  card.appendChild(buildWorkspaceMiniMapSvg(ws));
   card.appendChild(nameInput);
   card.appendChild(meta);
   card.appendChild(delBtn);
@@ -4875,7 +4873,7 @@ function init(){
       try {
         loadAppFromData(saved);
         setSyncStatus('Saved');
-        if (app.topLevelWorkspaceIds.length && (!app.navigationStack || !app.navigationStack.length)) { openWorkspace(app.topLevelWorkspaceIds[0]); }
+        showView('dashboard');
       } catch(e){
         seedStarterWorkspace();
         persistAppNow();
@@ -4884,7 +4882,7 @@ function init(){
     } else {
       seedStarterWorkspace();
       persistAppNow();
-      if (app.topLevelWorkspaceIds.length) { openWorkspace(app.topLevelWorkspaceIds[0]); } else { showView('dashboard'); }
+      showView('dashboard');
     }
     requestAnimationFrame(frame);
   });

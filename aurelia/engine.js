@@ -93,6 +93,13 @@ const Cursor = (() => {
     if (clicky.matches('.treatment-card')) {
       return clicky.classList.contains('is-selected') ? 'Added' : 'Select';
     }
+    if (clicky.matches('.ba-stage, .ba-divider')) return 'Drag';
+    if (clicky.matches('.plan-print-btn')) return 'Print';
+    if (clicky.matches('.luxury-select-trigger')) return 'Select';
+    if (clicky.matches('.luxury-select-option, [role="option"]')) return 'Pick';
+    if (clicky.matches('.goal-chip, [role="checkbox"], [role="radio"]')) return 'Choose';
+    if (clicky.matches('.nav-links a, .menu__link, .footer-links a')) return 'Open';
+    if (clicky.matches('.nav-wordmark')) return 'Home';
     if (clicky.matches('[data-modal-trigger], .play-btn')) return 'Film';
     if (clicky.matches('.gallery-item')) return 'View';
     if (clicky.matches('a[data-upwork-profile-link]')) return 'Upwork';
@@ -101,7 +108,7 @@ const Cursor = (() => {
     if (clicky.matches('[data-form-back]')) return 'Back';
     if (clicky.matches('.nav-cta, a.btn-primary[href*="booking"], a.btn-gold[href*="booking"]')) return 'Book';
     if (clicky.matches('a.btn-primary[href*="studio"], a.btn-gold[href*="studio"]')) return 'Tour';
-    if (clicky.matches('a.btn-primary[href*="treatments"], a.btn-gold[href*="treatments"], #new-services-grid > a')) return 'Explore';
+    if (clicky.matches('a.btn-primary[href*="treatments"], a.btn-gold[href*="treatments"], a.btn-outline-lux[href*="treatments"], #new-services-grid > a')) return 'Explore';
     return '';
   }
 
@@ -322,13 +329,15 @@ const Cursor = (() => {
       const setState = (el) => {
         const texty  = el && el.closest ? el.closest(TEXTY) : null;
         const clicky = !texty && el && el.closest ? el.closest(CLICKY) : null;
+        const txt    = clicky ? resolveCursorLabel(clicky) : '';
         dot.classList.toggle('is-text', !!texty);
         ring.classList.toggle('is-text', !!texty);
         dot.classList.toggle('is-over', !!clicky);
         ring.classList.toggle('is-over', !!clicky);
         ring.classList.toggle('is-active', !!clicky);
+        ring.classList.toggle('has-label', !!txt);
 
-        if (label) label.textContent = resolveCursorLabel(clicky);
+        if (label) label.textContent = txt;
       };
       setStateFn = setState;
 

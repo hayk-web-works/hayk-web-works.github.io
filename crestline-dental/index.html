@@ -27,7 +27,7 @@
   /* Live Draggable A vs B Split Divider */
   .cmp-box{margin-top:26px;background:var(--card);border:1.5px solid var(--rule);border-radius:16px;overflow:hidden}
   .cmp-head{padding:14px 20px;background:#EFEAE0;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
-  .cmp-stage{position:relative;height:460px;overflow:hidden;user-select:none;touch-action:pan-y}
+  .cmp-stage{position:relative;height:460px;overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize}
   .cmp-pane{position:absolute;inset:0;padding:28px;display:grid;grid-template-columns:1.1fr 0.9fr;gap:24px;align-items:center}
   .cmp-pane--a{background:#F7F4ED;color:#1B1713}
   .cmp-pane--b{background:#FBF7F1;color:#1E2623;clip-path:inset(0 0 0 50%)}
@@ -94,7 +94,7 @@
           <p style="font-size:14.5px;color:#524A40;margin-bottom:14px;">Wide margins, bronze rules (#7D561F), full-height architectural photography, and quiet serif rhythm.</p>
           <span style="font-size:12.5px;font-weight:600;color:#7D561F;">Fraunces + Inter &middot; #F7F4ED / #1B1713</span>
         </div>
-        <img src="a/images/a_hero.webp" alt="Editorial architectural stone studio in northern daylight" width="1080" height="810" />
+        <img src="a/images/suite_stone_daylight.webp" alt="Calm sunlit Chicago dental treatment suite with pale limestone walls and sleek ergonomic chair" width="1152" height="864" />
       </div>
 
       <div class="cmp-pane cmp-pane--b" id="hub-right-pane">
@@ -104,16 +104,16 @@
           <p style="font-size:14.5px;color:#47544F;margin-bottom:14px;">Soft rounded cards, teal and terracotta accents (#1F6F6B / #A24E33), warm timber lounges, and welcoming daytime photography.</p>
           <span style="font-size:12.5px;font-weight:600;color:#1F6F6B;">Fraunces + Plus Jakarta Sans &middot; #FBF7F1 / #1F6F6B</span>
         </div>
-        <img src="b/images/b_hero.webp" alt="Warm wooden neighborhood clinic lounge with plants" width="1080" height="810" />
+        <img src="b/images/lounge_oak_daylight.webp" alt="Warm sunlit dental reception lounge with natural oak woodwork, bouclé seating, and olive tree" width="1152" height="864" />
       </div>
 
-      <div class="cmp-handle" id="hub-handle" role="separator" aria-label="Drag to compare Design A and Design B" aria-valuemin="10" aria-valuemax="90" aria-valuenow="50" tabindex="0">
+      <div class="cmp-handle" id="hub-handle" role="separator" aria-label="Drag to compare Design A and Design B" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
         <div class="cmp-knob">&harr;</div>
       </div>
     </div>
     <div class="cmp-slider-row">
       <span>Design A</span>
-      <input type="range" id="hub-range" min="10" max="90" value="50" aria-label="Comparison split percentage" />
+      <input type="range" id="hub-range" min="0" max="100" value="50" aria-label="Comparison split percentage" />
       <span>Design B</span>
     </div>
   </section>
@@ -146,7 +146,7 @@
 
   <section class="redir-box" aria-labelledby="redir-h">
     <h2 id="redir-h" style="font-family:'Fraunces',Georgia,serif;font-weight:400;font-size:22px;">SEO Redirect Map (44 legacy URLs mapped 1-to-1)</h2>
-    <p style="margin-top:6px;color:var(--muted);font-size:14px;">A 44-rule redirect map, written for Cloudflare Pages, covers old slugs such as /veneers and /meet-the-doctor. Inspect the target pages below or review the full table in the redirect guide.</p>
+    <p style="margin-top:6px;color:var(--muted);font-size:14px;">A 44-rule redirect map, prepared for Cloudflare Pages, maps legacy paths such as /veneers and /meet-the-doctor to clean destinations (on GitHub Pages, the cards below open the destination pages directly; live 301 hops run on Cloudflare Pages).</p>
     <div class="redir-grid">
       <a class="redir-item" href="a/porcelain-veneers.html"><strong>/veneers &rarr;</strong><span>Porcelain Veneers guide</span></a>
       <a class="redir-item" href="a/doctor-profile.html"><strong>/meet-the-doctor &rarr;</strong><span>Dr. Mercer profile</span></a>
@@ -168,20 +168,27 @@
     const range = document.getElementById('hub-range');
     let pct = 50, dragging = false;
     function setPct(v) {
-      pct = Math.max(10, Math.min(90, v));
+      pct = Math.max(0, Math.min(100, v));
       rightPane.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
       handle.style.left = pct + '%';
       handle.setAttribute('aria-valuenow', String(Math.round(pct)));
       range.value = String(Math.round(pct));
     }
-    range.addEventListener('input', (e) => setPct(Number(e.target.value)));
-    handle.addEventListener('pointerdown', (e) => { dragging = true; handle.setPointerCapture(e.pointerId); });
-    handle.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
+    function updateFromEvent(e) {
       const r = stage.getBoundingClientRect();
+      if (!r.width) return;
       setPct(((e.clientX - r.left) / r.width) * 100);
+    }
+    range.addEventListener('input', (e) => setPct(Number(e.target.value)));
+    range.addEventListener('change', (e) => setPct(Number(e.target.value)));
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      stage.setPointerCapture(e.pointerId);
+      updateFromEvent(e);
     });
-    handle.addEventListener('pointerup', () => { dragging = false; });
+    stage.addEventListener('pointermove', (e) => { if (dragging) updateFromEvent(e); });
+    stage.addEventListener('pointerup', () => { dragging = false; });
+    stage.addEventListener('pointercancel', () => { dragging = false; });
     handle.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') { e.preventDefault(); setPct(pct - 5); }
       if (e.key === 'ArrowRight') { e.preventDefault(); setPct(pct + 5); }

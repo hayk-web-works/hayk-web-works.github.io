@@ -1348,3 +1348,79 @@ code, pre, #fps-badge, .zoom-indicator, .nf-mr-kicker {
   .nf-ws-sidebar, .nf-starter-hint { display: none !important; }
   #breadcrumb-bar { left: 14px; max-width: calc(100vw - 28px); }
 }
+
+/* Dismissible & Re-openable Quick Guide Card */
+.nf-guide-card {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(23, 21, 34, 0.92);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.nf-guide-card[hidden] { display: none !important; }
+.nf-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.nf-guide-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  color: #35E8E0;
+  font-weight: 700;
+}
+.nf-guide-head h2 {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #F4F2FA;
+}
+.nf-guide-close {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #E5E1F2;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nf-guide-close:hover { background: rgba(255, 255, 255, 0.14); }
+.nf-guide-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 960px) { .nf-guide-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .nf-guide-steps { grid-template-columns: 1fr; } }
+.nf-guide-step {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 12px 13px;
+}
+.nf-guide-step strong {
+  display: block;
+  font-size: 13px;
+  color: #F4F2FA;
+  margin-bottom: 4px;
+}
+.nf-guide-step span {
+  display: block;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #C4C0D6;
+}
+.nf-guide-step kbd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(167, 139, 250, 0.2);
+  color: #EDE9FE;
+}

@@ -22,6 +22,49 @@
     const mrCanvasBtn = document.getElementById('nf-mr-canvas-btn');
     const mrHubBtn = document.getElementById('nf-mr-hub-btn');
 
+    const guideCard = document.getElementById('nf-guide-card');
+    const guideClose = document.getElementById('nf-guide-close');
+    const guideHubBtn = document.getElementById('btn-guide-hub');
+    const guideCanvasBtn = document.getElementById('btn-guide-canvas');
+    const guideModal = document.getElementById('nf-guide-modal');
+    const guideModalClose = document.getElementById('nf-guide-modal-close');
+
+    // Toggleable Quick Guide (Hub card + Canvas modal)
+    const GUIDE_KEY = 'nf_guide_hidden_v2';
+    if (guideCard) {
+      try {
+        if (localStorage.getItem(GUIDE_KEY) === '1') guideCard.hidden = true;
+      } catch (e) {}
+    }
+    if (guideClose && guideCard) {
+      guideClose.addEventListener('click', () => {
+        guideCard.hidden = true;
+        try { localStorage.setItem(GUIDE_KEY, '1'); } catch (e) {}
+      });
+    }
+    if (guideHubBtn && guideCard) {
+      guideHubBtn.addEventListener('click', () => {
+        guideCard.hidden = !guideCard.hidden;
+        try { localStorage.setItem(GUIDE_KEY, guideCard.hidden ? '1' : '0'); } catch (e) {}
+      });
+    }
+    function closeGuideModal() {
+      if (!guideModal) return;
+      guideModal.hidden = true;
+      guideModal.style.display = 'none';
+    }
+    if (guideCanvasBtn && guideModal) {
+      guideCanvasBtn.addEventListener('click', () => {
+        guideModal.hidden = false;
+        guideModal.style.display = 'flex';
+      });
+    }
+    if (guideModalClose) guideModalClose.addEventListener('click', closeGuideModal);
+    if (guideModal) {
+      guideModal.addEventListener('click', (e) => { if (e.target === guideModal) closeGuideModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !guideModal.hidden) closeGuideModal(); });
+    }
+
     let is500Loaded = false;
     let savedNormalWsId = null;
     let userDismissedHint = false;

@@ -180,16 +180,49 @@
       </div>
     </section>
     <script>
-      document.addEventListener('input', function(e) {
-        if (!e.target.classList || !e.target.classList.contains('js-ba-range')) return;
-        var card = e.target.closest('.ba-card');
-        if (!card) return;
-        var v = Number(e.target.value);
-        var after = card.querySelector('.ba-after');
-        var div = card.querySelector('.ba-divider');
-        if (after) after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
-        if (div) div.style.left = v + '%';
-      });
+      (function () {
+        function setBaPos(card, pct) {
+          var v = Math.max(0, Math.min(100, Math.round(pct)));
+          var after = card.querySelector('.ba-after');
+          var div = card.querySelector('.ba-divider');
+          var range = card.querySelector('.js-ba-range');
+          if (after) after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+          if (div) div.style.left = v + '%';
+          if (range && Number(range.value) !== v) range.value = String(v);
+        }
+
+        document.addEventListener('input', function (e) {
+          if (!e.target.classList || !e.target.classList.contains('js-ba-range')) return;
+          var card = e.target.closest('.ba-card');
+          if (card) setBaPos(card, Number(e.target.value));
+        });
+
+        document.querySelectorAll('.ba-card').forEach(function (card) {
+          var range = card.querySelector('.js-ba-range');
+          if (range) { range.min = '0'; range.max = '100'; }
+          var stage = card.querySelector('.ba-stage');
+          if (!stage) return;
+          stage.style.cursor = 'ew-resize';
+          stage.style.touchAction = 'none';
+          var dragging = false;
+          function updateFromPointer(ev) {
+            var rect = stage.getBoundingClientRect();
+            if (!rect.width) return;
+            var pct = ((ev.clientX - rect.left) / rect.width) * 100;
+            setBaPos(card, pct);
+          }
+          stage.addEventListener('pointerdown', function (ev) {
+            dragging = true;
+            stage.setPointerCapture(ev.pointerId);
+            updateFromPointer(ev);
+          });
+          stage.addEventListener('pointermove', function (ev) {
+            if (dragging) updateFromPointer(ev);
+          });
+          stage.addEventListener('pointerup', function () { dragging = false; });
+          stage.addEventListener('pointercancel', function () { dragging = false; });
+        });
+      })();
     </script>
 
     <!-- ═══ PROCESS TIMELINE ═══ -->

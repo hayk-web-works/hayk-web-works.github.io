@@ -173,7 +173,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
       gap: 20px;
-      align-items: stretch;
+      align-items: start;
     }
 
     .screen-pane {
@@ -195,11 +195,16 @@
       background: #FFFFFF;
     }
 
+    .screen-scroll {
+      max-height: 640px;
+      overflow-y: auto;
+      background: #FFFFFF;
+    }
+
     .screen-canvas {
       position: relative;
-      background: #E9EEEB;
-      flex: 1;
-      overflow: hidden;
+      background: #FFFFFF;
+      width: 100%;
     }
 
     .screen-canvas img {
@@ -533,13 +538,15 @@
             <span class="mono" id="screen-url">/rescue-lab/before/</span>
             <span class="mono" id="screen-badge" style="color:var(--bad);font-weight:700;">FAIL · 5 faults caught</span>
           </div>
-          <div class="screen-canvas" id="screen-canvas">
-            <img id="screen-img" src="images/rescue-before-desktop.webp" alt="Rescue Lab Next.js 15 booking app before fixes with five numbered fault markers" width="1100" height="760" />
-            <button type="button" class="fault-pin is-active" data-pin="0" style="left:44%;top:14%;" aria-label="Inspect Fault 01: Hydration mismatch">01</button>
-            <button type="button" class="fault-pin" data-pin="1" style="left:66%;top:74%;" aria-label="Inspect Fault 02: Heavy client chart">02</button>
-            <button type="button" class="fault-pin" data-pin="2" style="left:48%;top:48%;" aria-label="Inspect Fault 03: Oversized 2.6 MB PNG">03</button>
-            <button type="button" class="fault-pin" data-pin="3" style="left:34%;top:82%;" aria-label="Inspect Fault 04: Filter lost on Back">04</button>
-            <button type="button" class="fault-pin" data-pin="4" style="left:74%;top:82%;" aria-label="Inspect Fault 05: Silent 404 form lie">05</button>
+          <div class="screen-scroll" id="screen-scroll">
+            <div class="screen-canvas" id="screen-canvas">
+              <img id="screen-img" src="images/rescue-before-desktop.webp" alt="Rescue Lab Next.js 15 booking app before fixes with five numbered fault markers" width="1040" height="1878" />
+              <button type="button" class="fault-pin is-active" data-pin="0" style="left:50%;top:8.8%;" aria-label="Inspect Fault 01: Hydration mismatch">01</button>
+              <button type="button" class="fault-pin" data-pin="1" style="left:68%;top:40%;" aria-label="Inspect Fault 02: Heavy client chart">02</button>
+              <button type="button" class="fault-pin" data-pin="2" style="left:52%;top:24%;" aria-label="Inspect Fault 03: Oversized 2.6 MB PNG">03</button>
+              <button type="button" class="fault-pin" data-pin="3" style="left:68%;top:48.5%;" aria-label="Inspect Fault 04: Filter lost on Back">04</button>
+              <button type="button" class="fault-pin" data-pin="4" style="left:68%;top:81.5%;" aria-label="Inspect Fault 05: Silent 404 form lie">05</button>
+            </div>
           </div>
           <div class="pin-callout" id="pin-callout" aria-live="polite"></div>
         </div>
@@ -750,7 +757,8 @@
           btn.addEventListener('click', () => {
             activeIdx = Number(btn.getAttribute('data-idx'));
             renderInspector();
-            document.getElementById('screen-canvas').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            const pin = document.querySelector('.fault-pin[data-pin="' + activeIdx + '"]');
+            if (pin) pin.scrollIntoView({ behavior: 'smooth', block: 'center' });
           });
         });
 

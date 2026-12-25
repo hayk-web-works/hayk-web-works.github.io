@@ -162,10 +162,8 @@
 <main id="top" data-lazy-sections>
 
   <section class="hero" aria-label="Introduction" data-c-bg="hero.bg">
-  <div class="wrap">
-    <div class="crestline-hero-split">
-      <div class="crestline-hero-copy">
-        <div class="hero__left">
+    <div class="wrap hero__grid">
+      <div class="hero__left">
         <div class="hero__badges">
           <span class="kicker" data-c="hero.eyebrow">Northbrook, IL · Since 2006</span>
           <a href="#location" class="hero__rating-pill" id="hero-proof-rating">&#9733; 4.9 sample rating · 1,000+ sample reviews</a>
@@ -179,7 +177,7 @@
 
         <p class="hero__sub" data-c="hero.lede">Cosmetic, implant, and specialist care led by Dr. Arthur H. Mercer, DMD, MAGD and our nine-doctor team in Northbrook and Oakridge.</p>
 
-        <div class="hero__actions" data-has-hours="1">
+        <div class="hero__actions">
           <a href="#book" class="btn-pill btn-pill--teal" id="hero-book-btn" data-cursor="Book">
             <span>Book a Visit</span>
             <span aria-hidden="true">&#8594;</span>
@@ -188,20 +186,126 @@
             <span>Call <span id="hero-call-num" data-c="book.phone">(555) 010-0100</span></span>
           </a>
         </div>
-<div class="crestline-hours-pill" id="crestline-live-hours">Open now until 5:00 PM · Northbrook &amp; Oakridge</div>
+
+        <div class="crestline-hours-pill" id="crestline-live-hours">Open now until 5:00 PM · Northbrook &amp; Oakridge</div>
 
         <p class="hero__scroll-note">
           <span data-c="hero.meta1">Consultations by appointment</span> ·
           <span data-c="hero.meta2">Mon – Fri 8:00 AM – 5:00 PM · Sat 8:00 AM – 1:00 PM</span>
         </p>
       </div>
-      </div>
-      <figure class="crestline-hero-photo">
-        <img src="images/b_hero.webp" alt="Warm wood neighborhood clinic lounge with indoor greenery" width="1080" height="810" fetchpriority="high" />
-      </figure>
+
+      <aside class="hero-atelier" aria-label="Practice Overview &amp; Clinical Care">
+        <div class="hero-atelier__mat">
+          <div class="hero-atelier__top">
+            <span>Comprehensive</span>
+            <span class="hero-atelier__top-tag">Northbrook, IL</span>
+          </div>
+
+          <div class="hero-atelier__stage">
+            <svg class="hero-atelier__svg" viewBox="0 0 480 264" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Upper dental arch treatment planning diagram">
+              
+              <rect x="12" y="10" width="456" height="244" rx="14" fill="var(--bg-cream)" fill-opacity="0.55" stroke="var(--border-warm)" stroke-width="1"/>
+              <rect x="20" y="18" width="440" height="228" rx="10" stroke="var(--border-warm)" stroke-width="0.65" stroke-dasharray="2 4"/>
+              <path d="M28 34 V24 H38 M452 34 V24 H442 M28 230 V240 H38 M452 230 V240 H442" stroke="var(--accent-terracotta)" stroke-width="1.35" stroke-linecap="round"/>
+
+              <line x1="20" y1="132" x2="460" y2="132" stroke="var(--border-warm)" stroke-width="0.75" stroke-dasharray="3 5"/>
+              <line x1="240" y1="18" x2="240" y2="246" stroke="var(--border-warm)" stroke-width="0.75" stroke-dasharray="3 5"/>
+              <line x1="158" y1="26" x2="158" y2="238" stroke="var(--terracotta-border)" stroke-width="0.65" stroke-dasharray="2 4"/>
+              <line x1="322" y1="26" x2="322" y2="238" stroke="var(--terracotta-border)" stroke-width="0.65" stroke-dasharray="2 4"/>
+
+              <text x="32" y="34" fill="var(--accent-teal)" font-size="7.5" font-weight="700" font-family="monospace" letter-spacing="1.2">ARCH PLANNER</text>
+              <text x="240" y="32" text-anchor="middle" fill="var(--text-muted)" font-size="7" font-family="monospace" letter-spacing="1.4">PROPORTION &amp; HARMONY</text>
+              <text x="448" y="34" text-anchor="end" fill="var(--accent-terracotta)" font-size="7.5" font-weight="700" font-family="monospace" letter-spacing="1.1">NATURAL SHADE</text>
+
+              <g class="hero-atelier__orbit" style="transform-origin:240px 132px">
+                <circle cx="240" cy="132" r="98" stroke="var(--terracotta-border)" stroke-width="1.15" stroke-dasharray="8 6 2 6"/>
+                <circle cx="240" cy="34" r="4" fill="var(--accent-terracotta)"/>
+                <circle cx="240" cy="230" r="3.5" fill="var(--accent-teal)"/>
+                <circle cx="142" cy="132" r="3" fill="var(--accent-teal)"/>
+                <circle cx="338" cy="132" r="3" fill="var(--accent-terracotta)"/>
+              </g>
+
+              <g class="hero-atelier__orbit-rev" style="transform-origin:240px 132px">
+                <circle cx="240" cy="132" r="78" stroke="var(--teal-border)" stroke-width="1.1" stroke-dasharray="4 7"/>
+                <circle cx="185" cy="77" r="3" fill="var(--accent-terracotta)"/>
+                <circle cx="295" cy="187" r="3" fill="var(--accent-teal)"/>
+              </g>
+
+              <circle cx="240" cy="132" r="64" fill="var(--surface-card)" stroke="var(--border-strong)" stroke-width="1.2"/>
+              <path d="M240 168 L194 94 M240 168 L216 82 M240 168 L240 76 M240 168 L264 82 M240 168 L286 94" stroke="var(--terracotta-border)" stroke-width="0.85" stroke-dasharray="2 2"/>
+              <path d="M180 156 C192 78, 288 78, 300 156" stroke="var(--accent-terracotta)" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+              <g class="hero-atelier__pulse" style="transform-origin:240px 132px">
+                
+                <rect x="223" y="76" width="15" height="19" rx="6" fill="var(--terracotta-soft)" stroke="var(--accent-terracotta)" stroke-width="1.5"/>
+                <rect x="242" y="76" width="15" height="19" rx="6" fill="var(--terracotta-soft)" stroke="var(--accent-terracotta)" stroke-width="1.5"/>
+                
+                <rect x="205" y="83" width="14" height="17" rx="5.5" transform="rotate(-16 205 83)" fill="var(--surface-card)" stroke="var(--accent-teal)" stroke-width="1.35"/>
+                <rect x="261" y="79" width="14" height="17" rx="5.5" transform="rotate(16 261 79)" fill="var(--surface-card)" stroke="var(--accent-teal)" stroke-width="1.35"/>
+                
+                <circle cx="196" cy="106" r="7.5" fill="var(--teal-soft)" stroke="var(--accent-teal)" stroke-width="1.35"/>
+                <circle cx="284" cy="106" r="7.5" fill="var(--teal-soft)" stroke="var(--accent-teal)" stroke-width="1.35"/>
+                
+                <circle cx="187" cy="126" r="7.5" fill="var(--surface-card)" stroke="var(--accent-teal)" stroke-width="1.25"/>
+                <circle cx="293" cy="126" r="7.5" fill="var(--surface-card)" stroke="var(--accent-teal)" stroke-width="1.25"/>
+                <circle cx="183" cy="147" r="8" fill="var(--surface-warm)" stroke="var(--border-strong)" stroke-width="1.2"/>
+                <circle cx="297" cy="147" r="8" fill="var(--surface-warm)" stroke="var(--border-strong)" stroke-width="1.2"/>
+
+                <path d="M226 118 C231 111, 236 113, 240 117 C244 113, 249 111, 254 118 C259 126, 257 141, 251 153 C248 158, 244 158, 242 152 C241 147, 240 144, 240 144 C240 144, 239 147, 238 152 C236 158, 232 158, 229 153 C223 141, 221 126, 226 118 Z" fill="var(--bg-cream)" stroke="var(--accent-teal)" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M232 127 C237 131, 243 131, 248 127" stroke="var(--accent-terracotta)" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="240" cy="168" r="3.5" fill="var(--accent-terracotta)"/>
+              </g>
+
+              <g>
+                <rect x="28" y="96" width="92" height="54" rx="8" fill="var(--surface-card)" stroke="var(--border-warm)" stroke-width="1"/>
+                <text x="38" y="113" fill="var(--text-muted)" font-size="6.8" font-family="monospace" letter-spacing="0.8">ENAMEL PREP</text>
+                <text x="38" y="129" fill="var(--accent-teal)" font-size="11" font-weight="700" font-family="Georgia, serif">Conservative</text>
+                <text x="38" y="141" fill="var(--accent-terracotta)" font-size="6.5" font-family="monospace">MINIMAL INVASIVE</text>
+                <line x1="120" y1="123" x2="176" y2="123" stroke="var(--accent-teal)" stroke-width="1" stroke-dasharray="2 2"/>
+                <circle cx="176" cy="123" r="2.5" fill="var(--accent-teal)"/>
+              </g>
+
+              <g>
+                <rect x="360" y="96" width="92" height="54" rx="8" fill="var(--surface-card)" stroke="var(--border-warm)" stroke-width="1"/>
+                <text x="370" y="113" fill="var(--text-muted)" font-size="6.8" font-family="monospace" letter-spacing="0.8">SHADE MATCH</text>
+                <text x="370" y="129" fill="var(--accent-terracotta)" font-size="11" font-weight="700" font-family="Georgia, serif">Shade-Matched</text>
+                <text x="370" y="141" fill="var(--accent-teal)" font-size="6.5" font-family="monospace">NATURAL TRANSLUCENCY</text>
+                <line x1="304" y1="123" x2="360" y2="123" stroke="var(--accent-terracotta)" stroke-width="1" stroke-dasharray="2 2"/>
+                <circle cx="304" cy="123" r="2.5" fill="var(--accent-terracotta)"/>
+              </g>
+
+              <g class="hero-atelier__scanline">
+                <line x1="136" y1="132" x2="344" y2="132" stroke="var(--accent-terracotta)" stroke-width="1.35" stroke-opacity="0.75"/>
+                <circle cx="136" cy="132" r="2.2" fill="var(--accent-terracotta)"/>
+                <circle cx="344" cy="132" r="2.2" fill="var(--accent-terracotta)"/>
+              </g>
+
+              <path d="M108 206 Q240 234 372 206" stroke="var(--teal-border)" stroke-width="1.15" fill="none"/>
+              <text x="240" y="236" text-anchor="middle" fill="var(--text-muted)" font-size="6.8" font-family="monospace" letter-spacing="1.2">CUSTOM OCCLUSAL &amp; FACIAL PROPORTION CALIBRATION</text>
+            </svg>
+
+            <div class="hero-atelier__pills">
+              <button type="button" class="hero-atelier__pill" id="hero-art-pill-1" data-pick-treatment data-cursor="Select">01 · Porcelain Veneers</button>
+              <button type="button" class="hero-atelier__pill" id="hero-art-pill-2" data-pick-treatment data-cursor="Select">02 · Smile Makeover</button>
+              <button type="button" class="hero-atelier__pill" id="hero-art-pill-3" data-pick-treatment data-cursor="Select">03 · Full Mouth Rehabilitation</button>
+            </div>
+          </div>
+
+          <div class="hero-atelier__foot">
+            <div class="hero-atelier__doc">
+              <strong class="hero-atelier__name" id="hero-doc-name" data-monogram-name>Dr. Arthur H. Mercer, DMD</strong>
+              <span class="hero-atelier__creds" id="hero-doc-creds" data-monogram-cred>DMD, Midwest School of Dental Medicine · AEGD Residency at the Great Lakes Dental College · Master of the Academy of General Dentistry (MAGD)</span>
+            </div>
+            <a href="#doctor" class="hero-atelier__link" data-cursor="Bio">
+              <span>Meet the Doctor</span>
+              <span aria-hidden="true">&#8594;</span>
+            </a>
+          </div>
+        </div>
+      </aside>
     </div>
-  </div>
-</section>
+  </section>
 
   <section class="proof" aria-label="Practice figures">
     <div class="proof__grid">
@@ -241,12 +345,12 @@
     <div class="wrap doctor__grid">
       <figure class="portrait reveal" data-portrait>
         <div class="portrait__frame">
-          <img class="hs-frame__img" src="images/b_waiting.webp" alt="Sunlit oak waiting room with greenery" width="1080" height="720" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          <svg class="hs-frame__img hs-frame__svg hs-doc-svg" viewBox="0 0 440 550" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dr. Arthur H. Mercer, DMD — FOUNDER · COSMETIC &amp; RESTORATIVE"><rect width="440" height="550" fill="#FBF8F3"/><rect x="16" y="16" width="408" height="518" rx="12" fill="#FFFFFF" fill-opacity="0.82" stroke="rgba(30,38,35,0.16)" stroke-width="1"/><rect x="26" y="26" width="388" height="498" rx="8" stroke="rgba(30,38,35,0.07)" stroke-width="0.9" stroke-dasharray="3 5"/><path d="M36 48 V36 H48 M404 48 V36 H392 M36 502 V514 H48 M404 502 V514 H392" stroke="#264B41" stroke-width="1.5" stroke-linecap="round"/><line x1="26" y1="210" x2="414" y2="210" stroke="rgba(30,38,35,0.07)" stroke-width="0.8" stroke-dasharray="3 6"/><line x1="220" y1="58" x2="220" y2="350" stroke="rgba(30,38,35,0.07)" stroke-width="0.8" stroke-dasharray="3 6"/><text x="50" y="50" fill="#264B41" font-family="ui-monospace,monospace" font-size="9.5" font-weight="600" letter-spacing="1.6">CLINICIAN PROFILE</text><text x="390" y="50" text-anchor="end" fill="#535E59" font-family="ui-monospace,monospace" font-size="9" letter-spacing="1.4">CRESTLINE · IL</text><circle cx="220" cy="210" r="118" stroke="rgba(30,38,35,0.07)" stroke-width="0.8"/><circle cx="220" cy="210" r="96" stroke="#264B41" stroke-opacity="0.45" stroke-width="1.1" stroke-dasharray="8 6 2 6"/><circle cx="220" cy="210" r="76" stroke="rgba(30,38,35,0.16)" stroke-width="0.95" stroke-dasharray="4 5"/><line x1="318.0" y1="210.0" x2="330.0" y2="210.0" stroke="#264B41" stroke-width="1.4"/><line x1="308.3" y1="261.0" x2="315.3" y2="265.0" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><line x1="271.0" y1="298.3" x2="275.0" y2="305.3" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><line x1="220.0" y1="308.0" x2="220.0" y2="320.0" stroke="#264B41" stroke-width="1.4"/><line x1="169.0" y1="298.3" x2="165.0" y2="305.3" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><line x1="131.7" y1="261.0" x2="124.7" y2="265.0" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><line x1="122.0" y1="210.0" x2="110.0" y2="210.0" stroke="#264B41" stroke-width="1.4"/><line x1="131.7" y1="159.0" x2="124.7" y2="155.0" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><line x1="169.0" y1="121.7" x2="165.0" y2="114.7" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><line x1="220.0" y1="112.0" x2="220.0" y2="100.0" stroke="#264B41" stroke-width="1.4"/><line x1="271.0" y1="121.7" x2="275.0" y2="114.7" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><line x1="308.3" y1="159.0" x2="315.3" y2="155.0" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><polygon points="220,90 225,101 215,101" fill="#264B41"/><circle cx="220" cy="306" r="3.4" fill="#A84E34"/><circle cx="124" cy="210" r="3" fill="#A84E34"/><circle cx="316" cy="210" r="3" fill="#264B41"/><circle cx="220" cy="210" r="58" fill="#FFFFFF" stroke="#264B41" stroke-width="1.7"/><circle cx="220" cy="210" r="51" stroke="rgba(30,38,35,0.16)" stroke-width="0.85"/><text x="220" y="224" text-anchor="middle" fill="#1E2623" font-family="'Fraunces',Georgia,serif" font-size="40" font-weight="400" letter-spacing="1.5">AM</text><line x1="68" y1="358" x2="372" y2="358" stroke="rgba(30,38,35,0.16)" stroke-width="0.9"/><rect x="216" y="354" width="8" height="8" transform="rotate(45 220 358)" fill="#264B41"/><text x="220" y="392" text-anchor="middle" fill="#264B41" font-family="ui-monospace,monospace" font-size="9.5" font-weight="600" letter-spacing="1.5">FOUNDER · COSMETIC &amp; RESTORATIVE</text><text x="220" y="428" text-anchor="middle" fill="#1E2623" font-family="'Fraunces',Georgia,serif" font-size="23" font-weight="400">Dr. Arthur H. Mercer, DMD</text><text x="220" y="454" text-anchor="middle" fill="#535E59" font-family="'Plus Jakarta Sans','Inter',system-ui,sans-serif" font-size="11.5">MAGD · 20+ Yrs Clinical Practice</text><line x1="48" y1="486" x2="392" y2="486" stroke="rgba(30,38,35,0.07)" stroke-width="0.9"/><text x="50" y="508" fill="#535E59" font-family="ui-monospace,monospace" font-size="8.8" letter-spacing="1.3">IN-HOUSE SPECIALIST</text><text x="390" y="508" text-anchor="end" fill="#A84E34" font-family="ui-monospace,monospace" font-size="8.8" font-weight="600" letter-spacing="1.3">NORTHBROOK · OAKRIDGE</text></svg>
           <div class="portrait__tint" aria-hidden="true"></div>
           <div class="portrait__ph" hidden>
             <div class="portrait__monogram-badge" data-monogram-initials>AM</div>
             <div class="portrait__ph-title" data-monogram-name>Dr. Arthur H. Mercer, DMD</div>
-            <div class="portrait__ph-cred" data-monogram-cred>Doctor of Dental Medicine · Advanced residency in general dentistry · Mastership in general dentistry</div>
+            <div class="portrait__ph-cred" data-monogram-cred>DMD, Midwest School of Dental Medicine · AEGD Residency at the Great Lakes Dental College · Master of the Academy of General Dentistry (MAGD)</div>
             <p class="portrait__ph-quote" data-monogram-quote>“Going to the dentist can be a genuinely positive experience when you feel listened to, respected, and in caring hands.”</p>
           </div>
         </div>
@@ -260,21 +364,21 @@
         <h2 class="display-lg" id="doctor-h">
           <span data-c="doctor.name">Dr. Arthur H. Mercer</span>
         </h2>
-        <p class="doctor__creds" data-c="doctor.creds">Doctor of Dental Medicine · Advanced residency in general dentistry · Mastership in general dentistry</p>
+        <p class="doctor__creds" data-c="doctor.creds">DMD, Midwest School of Dental Medicine · AEGD Residency at the Great Lakes Dental College · Master of the Academy of General Dentistry (MAGD)</p>
 
-        <p class="doctor__bio" data-c="doctor.bio1">Dr. Arthur H. Mercer founded Crestline Dental Group in 2006 and brings more than twenty years of clinical experience to patients in Northbrook and Oakridge, Illinois. After beginning his undergraduate studies at the undergraduate biological sciences, he earned his Doctor of Dental Medicine (DMD) from accredited dental school (Doctor of Dental Medicine) and completed an Advanced Education in General Dentistry (AEGD) residency at the an advanced residency program.</p>
-        <p class="doctor__bio" data-c="doctor.bio2">In 2010 Dr. Mercer earned Fellowship status and in 2015 achieved Mastership in the Academy of General Dentistry (MAGD), a distinction held by fewer than one percent of dentists nationwide. A certified certified in clear aligner therapy with international implant training and an advanced general dentistry residency program externship mentorship, he has been named a Top Dentist in local dental directories every year since 2012 and regional clinical listings since 2015.</p>
+        <p class="doctor__bio" data-c="doctor.bio1">Dr. Arthur H. Mercer founded Crestline Dental Group in 2006 and brings more than twenty years of clinical experience to patients in Northbrook and Oakridge, Illinois. After beginning his undergraduate studies at the University of California San Diego, he earned his Doctor of Dental Medicine (DMD) from Midwest School of Dental Medicine and completed an Advanced Education in General Dentistry (AEGD) residency at the Great Lakes Dental College.</p>
+        <p class="doctor__bio" data-c="doctor.bio2">In 2010 Dr. Mercer earned Fellowship status and in 2015 achieved Mastership in the Academy of General Dentistry (MAGD), a distinction held by fewer than one percent of dentists nationwide. A certified Clear Aligner Certified with international implant training and Great Lakes Dental College School of Dental Medicine externship mentorship, he has been named a Top Dentist in Local Dental Journal every year since 2012 and Illinois Magazine since 2015.</p>
 
         <blockquote class="doctor__quote" data-c="doctor.quote">Going to the dentist can be a genuinely positive experience when you feel listened to, respected, and in caring hands.</blockquote>
 
         <div class="schools">
           <div class="school__row">
             <svg class="school__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M2.5 7.5L10 3.5L17.5 7.5L10 11.5L2.5 7.5Z"/><path d="M5.5 9.5V14.2C5.5 15.5 7.5 16.5 10 16.5C12.5 16.5 14.5 15.5 14.5 14.2V9.5"/></svg><span class="school__k" data-c="doctor.school1.k">Doctorate</span>
-            <span class="school__v" data-c="doctor.school1.v">Doctor of Dental Medicine</span>
+            <span class="school__v" data-c="doctor.school1.v">DMD · Midwest School of Dental Medicine</span>
           </div>
           <div class="school__row">
             <svg class="school__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><path d="M10 2.5L16 5V9.8C16 13.6 13.4 16.4 10 17.5C6.6 16.4 4 13.6 4 9.8V5L10 2.5Z"/><path d="M7.5 10.2L9.2 11.9L12.8 8.3"/></svg><span class="school__k" data-c="doctor.school2.k">Residency</span>
-            <span class="school__v" data-c="doctor.school2.v">Advanced residency in general dentistry</span>
+            <span class="school__v" data-c="doctor.school2.v">AEGD · Great Lakes Dental College School of Dental Medicine</span>
           </div>
           <div class="school__row">
             <svg class="school__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="7.5" cy="7" r="2.5"/><circle cx="13" cy="7.5" r="2"/><path d="M3.5 15.5C3.5 13.3 5.3 11.8 7.5 11.8C9.7 11.8 11.5 13.3 11.5 15.5"/><path d="M11.5 15.5C11.7 13.7 13 12.5 14.8 12.5C16.2 12.5 17.2 13.3 17.5 14.8"/></svg><span class="school__k" data-c="doctor.school3.k">Mastership</span>
@@ -282,7 +386,7 @@
           </div>
           <div class="school__row">
             <svg class="school__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="2.5"/></svg><span class="school__k" data-c="doctor.school4.k">Memberships</span>
-            <span class="school__v" data-c="doctor.school4.v">General, restorative, and implant dentistry study groups</span>
+            <span class="school__v" data-c="doctor.school4.v">ADA · ISDA · AACD · AAID · SPEAR Education</span>
           </div>
         </div>
       </div>
@@ -303,7 +407,7 @@
 
       <div class="tx">
         <article class="tx__row reveal" data-tx="01" tabindex="0" role="button" data-cursor="Book">
-          <div class="tx__num">01</div><img class="tx-b-thumb" src="images/b_terracotta.webp" alt="Porcelain craft texture" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_terracotta.webp" alt="Porcelain craft texture" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_terracotta.webp" alt="Porcelain craft texture" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_terracotta.webp" alt="Porcelain craft texture" width="84" height="62" loading="lazy" />
+          <div class="tx__num">01</div>
           <div class="tx__main">
             <h3 class="tx__name" data-c="treatment.1.name">Porcelain Veneers</h3>
             <p class="tx__desc" data-c="treatment.1.note">Custom thin porcelain shells bonded to the front teeth to refine shade, shape, spacing, and symmetry in Northbrook and Oakridge.</p>
@@ -315,7 +419,7 @@
         </article>
 
         <article class="tx__row reveal" data-tx="02" tabindex="0" role="button" data-cursor="Book">
-          <div class="tx__num">02</div><img class="tx-b-thumb" src="images/b_hero.webp" alt="Warm clinic reception" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_hero.webp" alt="Warm clinic reception" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_hero.webp" alt="Warm clinic reception" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_hero.webp" alt="Warm clinic reception" width="84" height="62" loading="lazy" />
+          <div class="tx__num">02</div>
           <div class="tx__main">
             <h3 class="tx__name" data-c="treatment.2.name">Smile Makeover</h3>
             <p class="tx__desc" data-c="treatment.2.note">Coordinated cosmetic and restorative treatment plans combining veneers, whitening, Invisalign, and tooth-colored ceramics.</p>
@@ -327,7 +431,7 @@
         </article>
 
         <article class="tx__row reveal" data-tx="03" tabindex="0" role="button" data-cursor="Book">
-          <div class="tx__num">03</div><img class="tx-b-thumb" src="images/a_chair.webp" alt="Sunlit treatment suite" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/a_chair.webp" alt="Sunlit treatment suite" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/a_chair.webp" alt="Sunlit treatment suite" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/a_chair.webp" alt="Sunlit treatment suite" width="84" height="62" loading="lazy" />
+          <div class="tx__num">03</div>
           <div class="tx__main">
             <h3 class="tx__name" data-c="treatment.3.name">Full Mouth Rehabilitation</h3>
             <p class="tx__desc" data-c="treatment.3.note">Comprehensive functional and aesthetic reconstruction planned collaboratively by our cosmetic dentists, prosthodontist, and periodontist.</p>
@@ -339,7 +443,7 @@
         </article>
 
         <article class="tx__row reveal" data-tx="04" tabindex="0" role="button" data-cursor="Book">
-          <div class="tx__num">04</div><img class="tx-b-thumb" src="images/b_coffee.webp" alt="Morning porcelain cup on oak" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_coffee.webp" alt="Morning porcelain cup on oak" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_coffee.webp" alt="Morning porcelain cup on oak" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_coffee.webp" alt="Morning porcelain cup on oak" width="84" height="62" loading="lazy" />
+          <div class="tx__num">04</div>
           <div class="tx__main">
             <h3 class="tx__name" data-c="treatment.4.name">Professional Teeth Whitening</h3>
             <p class="tx__desc" data-c="treatment.4.note">Dentist-supervised chairside and custom take-home brightening designed to lift deep staining safely with minimal sensitivity.</p>
@@ -351,7 +455,7 @@
         </article>
 
         <article class="tx__row reveal" data-tx="05" tabindex="0" role="button" data-cursor="Book">
-          <div class="tx__num">05</div><img class="tx-b-thumb" src="images/b_room.webp" alt="Oak consultation desk" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_room.webp" alt="Oak consultation desk" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_room.webp" alt="Oak consultation desk" width="84" height="62" loading="lazy" /><img class="tx-b-thumb" src="images/b_room.webp" alt="Oak consultation desk" width="84" height="62" loading="lazy" />
+          <div class="tx__num">05</div>
           <div class="tx__main">
             <h3 class="tx__name" data-c="treatment.5.name">Dental Implants</h3>
             <p class="tx__desc" data-c="treatment.5.note">3D Sirona cone-beam planned implant placement and custom ceramic restorations completed entirely in-house.</p>
