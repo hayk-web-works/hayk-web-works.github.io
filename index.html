@@ -445,71 +445,69 @@
       footer { padding: 14px 0 22px; font-size: 12px; }
     }
 
-    /* Signature Contextual Luxury Cursor (Desktop Fine Pointer Only) */
-    #hub-cur-dot, #hub-cur-ring {
+    /* Warm Signature Filled-Orb Cursor (Crestline Warm B style · Desktop Fine Pointer Only) */
+    .cursor {
       position: fixed;
       top: 0;
       left: 0;
+      width: 16px;
+      height: 16px;
       border-radius: 50%;
-      pointer-events: none;
+      background: #735632;
       opacity: 0;
-      will-change: transform;
-      transform: translate(-100px, -100px);
-    }
-    #hub-cur-dot {
-      width: 6px;
-      height: 6px;
-      background: #1C1B19;
+      pointer-events: none;
       z-index: 9999;
-      transition: width 0.22s ease, height 0.22s ease, opacity 0.18s linear;
-    }
-    #hub-cur-ring {
-      width: 34px;
-      height: 34px;
-      border: 1.25px solid rgba(28, 27, 25, 0.42);
-      background: transparent;
-      z-index: 9998;
+      will-change: transform;
+      transform: translate(-100px, -100px) translate(-50%, -50%);
+      transition: opacity 0.24s ease, width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.24s ease, background-color 0.22s ease, box-shadow 0.24s ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, opacity 0.18s linear;
     }
-    #hub-cur-label {
-      font-family: var(--font-mono);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #F6F3EC;
-      opacity: 0;
-      white-space: nowrap;
-      user-select: none;
-      transition: opacity 0.18s ease;
+    html.cursor-on .cursor {
+      opacity: 0.62;
     }
-    html.hub-cursor-on #hub-cur-dot,
-    html.hub-cursor-on #hub-cur-ring { opacity: 1; }
-    #hub-cur-dot.is-over { width: 0; height: 0; }
-    #hub-cur-ring.is-over {
-      width: 40px;
-      height: 40px;
-      border-color: rgba(115, 86, 50, 0.72);
+    .cursor.is-over {
+      width: 26px;
+      height: 26px;
+      opacity: 0.82;
     }
-    #hub-cur-ring.is-active.has-label {
+    .cursor.is-active.has-label {
       width: 66px;
       height: 66px;
-      background: rgba(28, 27, 25, 0.94);
-      border-color: #8F6428;
-      box-shadow: 0 10px 26px rgba(28, 27, 25, 0.24);
+      opacity: 0.95;
+      background: #1C1B19;
+      box-shadow: 0 10px 26px rgba(28, 27, 25, 0.22), inset 0 0 0 1.5px rgba(194, 152, 92, 0.72);
     }
-    #hub-cur-ring.is-active.has-label #hub-cur-label { opacity: 1; }
+    .cursor.is-text {
+      width: 2px;
+      height: 26px;
+      border-radius: 0;
+      opacity: 0.8;
+      background: #735632;
+    }
+    .cursor__label {
+      color: #FAF8F3;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .cursor.is-active.has-label .cursor__label {
+      opacity: 1;
+    }
     @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-      #hub-cur-dot, #hub-cur-ring { display: none !important; }
+      .cursor { display: none !important; }
     }
   </style>
 </head>
 <body>
-  <span id="hub-cur-ring" aria-hidden="true"><span id="hub-cur-label"></span></span>
-  <span id="hub-cur-dot" aria-hidden="true"></span>
+  <div class="cursor" id="hub-cursor" aria-hidden="true"><span class="cursor__label" id="hub-cur-label"></span></div>
   <header class="nav">
     <div class="wrap nav-in">
       <a class="brand" href="#top" data-cursor="Top">
@@ -740,41 +738,50 @@
 
   <script>
     (function () {
-      // Signature Contextual Luxury Cursor (Desktop fine pointer, zero stuck state)
+      // Warm Signature Filled-Orb Cursor (Crestline Warm B style · Desktop fine pointer, zero stuck state)
       (function initHubCursor() {
         const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
         const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         if (!fine || reduced) return;
-        const dot = document.getElementById('hub-cur-dot');
-        const ring = document.getElementById('hub-cur-ring');
+        const cursor = document.getElementById('hub-cursor');
         const label = document.getElementById('hub-cur-label');
-        if (!dot || !ring || !label) return;
+        if (!cursor || !label) return;
 
         const root = document.documentElement;
         const hideStyle = document.createElement('style');
-        hideStyle.textContent = 'html.hub-cursor-on, html.hub-cursor-on * { cursor: none !important; }';
+        hideStyle.textContent = 'html.cursor-on, html.cursor-on * { cursor: none !important; }';
         document.head.appendChild(hideStyle);
 
         const m = { x: -100, y: -100 };
-        const d = { x: -100, y: -100 };
-        const r = { x: -100, y: -100 };
+        const p = { x: -100, y: -100 };
         let raf = null, live = false, off = false;
 
         const show = (on) => {
           const want = off ? false : on;
           if (want === live) return;
           live = want;
-          root.classList.toggle('hub-cursor-on', want);
+          root.classList.toggle('cursor-on', want);
+        };
+
+        const resolveLabel = (hit) => {
+          if (!hit) return '';
+          const direct = hit.getAttribute('data-cursor');
+          if (direct) return direct;
+          const card = hit.closest('.build-card[data-cursor]');
+          if (card) return card.getAttribute('data-cursor') || 'Open';
+          if (hit.matches('button.goal-btn')) return 'Filter';
+          if (hit.matches('a[data-upwork-profile-link]')) return 'Upwork';
+          return 'Open';
         };
 
         const setState = (el) => {
-          const hit = el && el.closest ? el.closest('a, button') : null;
-          const pic = el && el.closest ? el.closest('.build-media') : null;
-          const txt = pic ? (pic.getAttribute('data-cursor') || '') : '';
-          dot.classList.toggle('is-over', !!hit);
-          ring.classList.toggle('is-over', !!hit);
-          ring.classList.toggle('is-active', !!hit);
-          ring.classList.toggle('has-label', !!txt);
+          const texty = el && el.closest ? el.closest('input:not([type="hidden"]), textarea') : null;
+          const hit = !texty && el && el.closest ? el.closest('a, button, [role="button"]') : null;
+          const txt = hit ? resolveLabel(hit) : '';
+          cursor.classList.toggle('is-text', !!texty);
+          cursor.classList.toggle('is-over', !!hit);
+          cursor.classList.toggle('is-active', !!hit);
+          cursor.classList.toggle('has-label', !!txt);
           label.textContent = txt;
         };
 
@@ -786,13 +793,10 @@
         };
 
         const tick = () => {
-          d.x += (m.x - d.x) * 0.85;
-          d.y += (m.y - d.y) * 0.85;
-          r.x += (m.x - r.x) * 0.15;
-          r.y += (m.y - r.y) * 0.15;
-          dot.style.transform = `translate(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px) translate(-50%,-50%)`;
-          ring.style.transform = `translate(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px) translate(-50%,-50%)`;
-          const settled = Math.abs(m.x - r.x) < 0.15 && Math.abs(m.y - r.y) < 0.15;
+          p.x += (m.x - p.x) * 0.22;
+          p.y += (m.y - p.y) * 0.22;
+          cursor.style.transform = `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px) translate(-50%,-50%)`;
+          const settled = Math.abs(m.x - p.x) < 0.15 && Math.abs(m.y - p.y) < 0.15;
           raf = settled ? null : requestAnimationFrame(tick);
         };
 
@@ -800,6 +804,7 @@
           if (off) return;
           if (inGutter(e.clientX, e.clientY)) { reset(); return; }
           m.x = e.clientX; m.y = e.clientY;
+          if (!live) { p.x = m.x; p.y = m.y; }
           show(true);
           if (!raf) raf = requestAnimationFrame(tick);
         }, { passive: true });
@@ -811,6 +816,7 @@
         });
         document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) reset(); });
         document.addEventListener('mouseleave', reset);
+        document.addEventListener('pointerleave', reset);
         root.addEventListener('pointerleave', reset);
         document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); });
         window.addEventListener('blur', reset);
