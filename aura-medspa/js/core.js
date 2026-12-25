@@ -185,33 +185,74 @@
       return 'View';
     };
 
+    const parseRgba = (str) => {
+      if (!str || str === 'transparent') return null;
+      const m = str.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/);
+      if (!m) return null;
+      const a = m[4] === undefined ? 1 : parseFloat(m[4]);
+      if (a < 0.35) return null;
+      return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]) };
+    };
+
+    const isLightSurface = (el) => {
+      let node = el && el.nodeType === 1 ? el : (el && el.parentElement);
+      while (node && node.nodeType === 1) {
+        const forced = node.getAttribute && node.getAttribute('data-cursor-surface');
+        if (forced === 'light') return true;
+        if (forced === 'dark') return false;
+        const c = parseRgba(getComputedStyle(node).backgroundColor);
+        if (c) {
+          const lum = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
+          return lum >= 0.48;
+        }
+        node = node.parentElement;
+      }
+      return false;
+    };
+
     const setState = (el) => {
       const dotOnly = !!(el && el.closest && el.closest('[data-cursor-dot="true"]'));
+      const onLight = !!(el && isLightSurface(el));
       dot.classList.toggle('is-dot-only', dotOnly);
       ring.classList.toggle('is-dot-only', dotOnly);
       if (dotOnly) {
-        dot.classList.remove('is-text', 'is-over');
-        ring.classList.remove('is-text', 'is-over', 'is-active', 'has-label');
+        dot.classList.remove('is-text', 'is-over', 'is-slim');
+        ring.classList.remove('is-text', 'is-over', 'is-active', 'has-label', 'is-slim');
+        dot.classList.toggle('on-light', onLight);
+        ring.classList.toggle('on-light', onLight);
         if (label) label.textContent = '';
         return;
       }
       const texty = el && el.closest ? el.closest(TEXTY) : null;
       const clicky = !texty && el && el.closest ? el.closest(CLICKY) : null;
+      const slim = !!(clicky && clicky.closest('.aura-concept-bar'));
+      const hitLight = !!(el && isLightSurface(clicky || el));
       dot.classList.toggle('is-text', !!texty);
       ring.classList.toggle('is-text', !!texty);
       dot.classList.toggle('is-over', !!clicky);
       ring.classList.toggle('is-over', !!clicky);
       ring.classList.toggle('is-active', !!clicky);
+      dot.classList.toggle('is-slim', slim);
+      ring.classList.toggle('is-slim', slim);
+      dot.classList.toggle('on-light', hitLight);
+      ring.classList.toggle('on-light', hitLight);
 
-      const txt = clicky ? resolveLabel(clicky) : '';
+      const txt = (clicky && !slim) ? resolveLabel(clicky) : '';
       ring.classList.toggle('has-label', Boolean(txt));
       if (label) label.textContent = txt;
     };
 
     const resetCursorState = () => {
+      dot.classList.remove('on-light', 'is-slim');
+      ring.classList.remove('on-light', 'is-slim', 'has-label');
       setState(null);
       show(false);
     };
+
+    document.addEventListener('click', (e) => {
+      if (!live || off || blocked) return;
+      requestAnimationFrame(() => setState(e.target));
+    }, { passive: true });
 
     document.addEventListener('mouseover', (e) => {
       if (e.target && e.target.closest && e.target.closest('[data-cursor-off]')) {

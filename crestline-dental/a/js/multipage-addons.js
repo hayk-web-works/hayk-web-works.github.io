@@ -1277,7 +1277,7 @@ on(box,'mouseleave', function () { if (wc) wc.style.opacity =''; });
 function stampCursorLabels(scope) {
 var rootEl = scope || doc;
 qsa('a[href], button, label.cad-check, [role="radio"], [role="option"], [role="combobox"], .tx__row', rootEl).forEach(function (el) {
-if (el.hasAttribute('data-cursor') || closest(el,'.cal, [data-cursor-dot="true"]')) return;
+if (el.hasAttribute('data-cursor') || closest(el,'.cal, [data-cursor-dot="true"], .crestline-top-note')) return;
 var href = attr(el,'href','');
 var lbl ='';
 if (el.matches('label.cad-check')) lbl ='Choose';
@@ -1325,6 +1325,8 @@ var isDot = !!closest(e.target,'.cal, [data-cursor-dot="true"], input[type="rang
 setDot(isDot);
 if (isDot) {
 els.forEach(function (el) { el.classList.remove('is-text','is-over','is-active'); });
+if (curL) curL.textContent ='';
+} else if (closest(e.target,'.crestline-top-note')) {
 if (curL) curL.textContent ='';
 } else if (curL) {
 var hit = closest(e.target,'[data-cursor]');

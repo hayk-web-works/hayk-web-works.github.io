@@ -109,7 +109,36 @@ const Cursor = (() => {
     if (clicky.matches('.nav-cta, a.btn-primary[href*="booking"], a.btn-gold[href*="booking"]')) return 'Book';
     if (clicky.matches('a.btn-primary[href*="studio"], a.btn-gold[href*="studio"]')) return 'Tour';
     if (clicky.matches('a.btn-primary[href*="treatments"], a.btn-gold[href*="treatments"], a.btn-outline-lux[href*="treatments"], #new-services-grid > a')) return 'Explore';
+    if (clicky.matches('a.btn-primary, a.btn-gold, a.btn-outline-lux, a.btn-ghost')) return 'Open';
     return '';
+  }
+
+  function parseRgba(str) {
+    if (!str || str === 'transparent') return null;
+    const m = str.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/);
+    if (!m) return null;
+    const a = m[4] === undefined ? 1 : parseFloat(m[4]);
+    if (a < 0.35) return null;
+    return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]) };
+  }
+
+  function isDarkSurface(el) {
+    let node = el && el.nodeType === 1 ? el : (el && el.parentElement);
+    while (node && node.nodeType === 1) {
+      const forced = node.getAttribute && node.getAttribute('data-cursor-surface');
+      if (forced === 'dark') return true;
+      if (forced === 'light') return false;
+      const c = parseRgba(getComputedStyle(node).backgroundColor);
+      if (c) {
+        const lum = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
+        return lum < 0.48;
+      }
+      if (node.matches && node.matches('.gallery-item, .video-card, .ba-stage')) {
+        return true;
+      }
+      node = node.parentElement;
+    }
+    return false;
   }
 
   return {
@@ -329,17 +358,28 @@ const Cursor = (() => {
       const setState = (el) => {
         const texty  = el && el.closest ? el.closest(TEXTY) : null;
         const clicky = !texty && el && el.closest ? el.closest(CLICKY) : null;
-        const txt    = clicky ? resolveCursorLabel(clicky) : '';
+        const slim   = !!(clicky && clicky.closest('.concept-bar, .ref-concept-bar'));
+        const onDark = !!(el && isDarkSurface(clicky || el));
+        const txt    = (clicky && !slim) ? resolveCursorLabel(clicky) : '';
         dot.classList.toggle('is-text', !!texty);
         ring.classList.toggle('is-text', !!texty);
         dot.classList.toggle('is-over', !!clicky);
         ring.classList.toggle('is-over', !!clicky);
         ring.classList.toggle('is-active', !!clicky);
+        dot.classList.toggle('is-slim', slim);
+        ring.classList.toggle('is-slim', slim);
+        dot.classList.toggle('on-dark', onDark);
+        ring.classList.toggle('on-dark', onDark);
         ring.classList.toggle('has-label', !!txt);
 
         if (label) label.textContent = txt;
       };
       setStateFn = setState;
+
+      document.addEventListener('click', (e) => {
+        if (!live || off || blocked) return;
+        requestAnimationFrame(() => setState(e.target));
+      }, { passive: true });
 
       const resetCursorState = () => {
         setState(null);
@@ -392,8 +432,8 @@ const Cursor = (() => {
 
     resetState() {
       if (!dot || !ring) return;
-      dot.classList.remove('is-over', 'is-text');
-      ring.classList.remove('is-over', 'is-text', 'is-active');
+      dot.classList.remove('is-over', 'is-text', 'is-slim', 'on-dark');
+      ring.classList.remove('is-over', 'is-text', 'is-active', 'is-slim', 'on-dark', 'has-label');
       if (label) label.textContent = '';
     }
   };
@@ -519,7 +559,8 @@ const Router = (() => {
     });
   }
 
-  async function navigate(href) {
+  async function navigate(href, opts = {}) {
+    const push = opts.push !== false;
     try {
       await wipeIn();
 
@@ -548,10 +589,12 @@ const Router = (() => {
       document.title = doc.title || document.title;
 
       // Update URL
-      history.pushState({ href }, '', href);
+      if (push) {
+        history.pushState({ href }, '', href);
+      }
 
       // Update active nav link (desktop + mobile drawer) — strip query string when matching
-      const cleanHref = href.split('?')[0].split('#')[0];
+      const cleanHref = href.split('?')[0].split('#')[0].split('/').pop() || 'index.html';
       document.querySelectorAll('.nav-links a, .menu__link').forEach(link => {
         link.classList.remove('is-active');
         if (link.getAttribute('href') === cleanHref) {
@@ -575,13 +618,24 @@ const Router = (() => {
     }
   }
 
-  function isInternal(href) {
+  const AURELIA_PAGES = /^(?:index|treatments|results|studio|booking)\.html$/;
+
+  function isInternal(href, anchor) {
     try {
-      const url = new URL(href, window.location.origin);
-      return (
-        url.origin === window.location.origin &&
-        /\.html$|^\/$|^\/[^.]+$/.test(url.pathname)
-      );
+      if (anchor && (anchor.hasAttribute('data-no-spa') || anchor.closest('.concept-bar, .ref-concept-bar'))) {
+        return false;
+      }
+      const raw = anchor ? (anchor.getAttribute('href') || '') : String(href || '');
+      if (!raw || raw === '/' || raw.startsWith('../') || raw.startsWith('#')) {
+        return false;
+      }
+      const curUrl = new URL(window.location.href);
+      const url = new URL(href, curUrl);
+      if (url.origin !== curUrl.origin) return false;
+      const baseDir = curUrl.pathname.replace(/[^/]*$/, '');
+      if (!url.pathname.startsWith(baseDir)) return false;
+      const tail = url.pathname.slice(baseDir.length);
+      return AURELIA_PAGES.test(tail);
     } catch { return false; }
   }
 
@@ -591,7 +645,7 @@ const Router = (() => {
       if (!a || !a.href) return;
       if (a.target === '_blank') return;
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      if (!isInternal(a.href)) return;
+      if (!isInternal(a.href, a)) return;
       const href = a.getAttribute('href');
       if (href && href !== '#') { if (window.innerWidth <= 900) return;
         e.preventDefault();
@@ -603,7 +657,11 @@ const Router = (() => {
   function bindPopState() {
     window.addEventListener('popstate', e => {
       const href = e.state?.href || window.location.pathname;
-      navigate(href);
+      if (!isInternal(href)) {
+        window.location.reload();
+        return;
+      }
+      navigate(href, { push: false });
     });
   }
 

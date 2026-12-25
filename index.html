@@ -445,15 +445,16 @@
       footer { padding: 14px 0 22px; font-size: 12px; }
     }
 
-    /* Warm Signature Filled-Orb Cursor (Crestline Warm B style · Desktop Fine Pointer Only) */
+    /* Warm Signature Filled-Orb Cursor (Crestline Warm B style · Auto Dark/Light Polarity · Desktop Fine Pointer Only) */
     .cursor {
       position: fixed;
       top: 0;
       left: 0;
-      width: 16px;
-      height: 16px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: #735632;
+      box-shadow: 0 0 0 1.5px rgba(250, 248, 243, 0.72);
       opacity: 0;
       pointer-events: none;
       z-index: 9999;
@@ -465,26 +466,41 @@
       justify-content: center;
     }
     html.cursor-on .cursor {
-      opacity: 0.62;
+      opacity: 0.78;
+    }
+    .cursor.on-dark {
+      background: #E6CE92;
+      box-shadow: 0 0 0 1.5px rgba(28, 27, 25, 0.65);
     }
     .cursor.is-over {
       width: 26px;
       height: 26px;
-      opacity: 0.82;
+      opacity: 0.88;
     }
     .cursor.is-active.has-label {
-      width: 66px;
-      height: 66px;
-      opacity: 0.95;
+      width: 64px;
+      height: 64px;
+      opacity: 1;
       background: #1C1B19;
-      box-shadow: 0 10px 26px rgba(28, 27, 25, 0.22), inset 0 0 0 1.5px rgba(194, 152, 92, 0.72);
+      box-shadow: 0 10px 26px rgba(28, 27, 25, 0.26), inset 0 0 0 1.5px rgba(194, 152, 92, 0.85);
+    }
+    .cursor.is-active.has-label.on-dark {
+      background: #FAF8F3;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.46), inset 0 0 0 1.5px rgba(181, 146, 76, 0.9);
+    }
+    .cursor.is-active.has-label.on-dark .cursor__label {
+      color: #1C1B19;
     }
     .cursor.is-text {
       width: 2px;
       height: 26px;
       border-radius: 0;
-      opacity: 0.8;
+      opacity: 0.85;
       background: #735632;
+      box-shadow: none;
+    }
+    .cursor.is-text.on-dark {
+      background: #FAF8F3;
     }
     .cursor__label {
       color: #FAF8F3;
@@ -552,7 +568,7 @@
 
         <!-- 1. Rescue Lab (FIRST for Fix a Next.js app!) -->
         <article class="build-card" data-id="rescue-lab" data-goals="fix-next check-site" data-cursor="Compare">
-          <a class="build-media" href="rescue-lab/index.html" aria-label="Open Rescue Lab before and after Next.js 15 app" data-cursor="Compare">
+          <a class="build-media" href="rescue-lab/index.html" aria-label="Open Rescue Lab before and after Next.js 15 app" data-cursor="Compare" data-cursor-surface="light">
             <img src="proof/thumbs/rescue-lab.webp" srcset="proof/thumbs/rescue-lab.webp 760w, proof/thumbs/rescue-lab-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 640px" alt="Rescue Lab Next.js 15 before and after live comparison" width="760" height="475" fetchpriority="high" />
           </a>
           <div class="build-body">
@@ -569,7 +585,7 @@
 
         <!-- 2. Directions Kit (Fernhill HVAC) -->
         <article class="build-card" data-id="directions-kit" data-goals="redesign" data-cursor="Preview">
-          <a class="build-media" href="directions-kit/index.html" aria-label="Open Fernhill Heating and Air three homepage directions" data-cursor="Preview">
+          <a class="build-media" href="directions-kit/index.html" aria-label="Open Fernhill Heating and Air three homepage directions" data-cursor="Preview" data-cursor-surface="light">
             <img src="proof/thumbs/directions-kit.webp" srcset="proof/thumbs/directions-kit.webp 760w, proof/thumbs/directions-kit-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Fernhill Heating and Air Calm Bold and Friendly directions preview" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -586,7 +602,7 @@
 
         <!-- 3. Interactive Quote Calculators (/calculators/) -->
         <article class="build-card" data-id="calculators" data-goals="calculator" data-cursor="Estimate">
-          <a class="build-media" href="calculators/index.html" aria-label="Open Interactive Quote Calculators" data-cursor="Estimate">
+          <a class="build-media" href="calculators/index.html" aria-label="Open Interactive Quote Calculators" data-cursor="Estimate" data-cursor-surface="light">
             <img src="proof/thumbs/calculators.webp" srcset="proof/thumbs/calculators.webp 760w, proof/thumbs/calculators-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Three interactive quote calculators with live inbox lead preview" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -603,7 +619,7 @@
 
         <!-- 4. Pulseboard (Next.js 15 Founder SaaS) -->
         <article class="build-card" data-id="pulseboard" data-goals="fix-next" data-cursor="Explore">
-          <a class="build-media" href="pulseboard/index.html" aria-label="Open Pulseboard Next.js 15 Founder Dashboard" data-cursor="Explore">
+          <a class="build-media" href="pulseboard/index.html" aria-label="Open Pulseboard Next.js 15 Founder Dashboard" data-cursor="Explore" data-cursor-surface="dark">
             <img src="proof/thumbs/pulseboard.webp" srcset="proof/thumbs/pulseboard.webp 760w, proof/thumbs/pulseboard-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Pulseboard Next.js 15 SaaS founder workspace preview" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -620,7 +636,7 @@
 
         <!-- 5. Crestline Dental Group (75-Page Dual-Hub) -->
         <article class="build-card" data-id="crestline" data-goals="redesign" data-cursor="Split">
-          <a class="build-media" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page dual-hub concept" data-cursor="Split">
+          <a class="build-media" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page dual-hub concept" data-cursor="Split" data-cursor-surface="light">
             <img src="proof/thumbs/crestline.webp" srcset="proof/thumbs/crestline.webp 760w, proof/thumbs/crestline-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Crestline Dental Group Design A vs Design B live divider" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -637,7 +653,7 @@
 
         <!-- 6. Automated Website QA & Audit Engine -->
         <article class="build-card" data-id="audit-showcase" data-goals="check-site" data-cursor="Inspect">
-          <a class="build-media" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine" data-cursor="Inspect">
+          <a class="build-media" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine" data-cursor="Inspect" data-cursor-surface="dark">
             <img src="proof/thumbs/audit-showcase.webp" srcset="proof/thumbs/audit-showcase.webp 760w, proof/thumbs/audit-showcase-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Automated Playwright QA engine catching five Rescue Lab faults" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -654,7 +670,7 @@
 
         <!-- 7. Aurelia Smile Atelier -->
         <article class="build-card" data-id="aurelia" data-goals="calculator" data-cursor="Open">
-          <a class="build-media" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier porcelain editorial concept" data-cursor="Open">
+          <a class="build-media" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier porcelain editorial concept" data-cursor="Open" data-cursor-surface="light">
             <img src="proof/thumbs/aurelia.webp" srcset="proof/thumbs/aurelia.webp 760w, proof/thumbs/aurelia-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Aurelia porcelain white editorial dental atelier" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -671,7 +687,7 @@
 
         <!-- 8. Aura MedSpa -->
         <article class="build-card" data-id="aura-medspa" data-goals="redesign" data-cursor="Open">
-          <a class="build-media" href="aura-medspa/index.html" aria-label="Open Aura MedSpa dark luxury concept" data-cursor="Open">
+          <a class="build-media" href="aura-medspa/index.html" aria-label="Open Aura MedSpa dark luxury concept" data-cursor="Open" data-cursor-surface="dark">
             <img src="proof/thumbs/aura-medspa.webp" srcset="proof/thumbs/aura-medspa.webp 760w, proof/thumbs/aura-medspa-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Aura MedSpa dark evening brand concept with 3-tap matcher" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -688,7 +704,7 @@
 
         <!-- 9. Nodeframe -->
         <article class="build-card" data-id="nodeframe" data-goals="fix-next" data-cursor="Launch">
-          <a class="build-media" href="nodeframe/index.html" aria-label="Open Nodeframe spatial canvas workspace" data-cursor="Launch">
+          <a class="build-media" href="nodeframe/index.html" aria-label="Open Nodeframe spatial canvas workspace" data-cursor="Launch" data-cursor-surface="dark">
             <img src="proof/thumbs/nodeframe.webp" srcset="proof/thumbs/nodeframe.webp 760w, proof/thumbs/nodeframe-lg.webp 1360w" sizes="(max-width: 820px) 94vw, 550px" alt="Nodeframe interactive node canvas with 500-node stress test" width="760" height="475" loading="lazy" />
           </a>
           <div class="build-body">
@@ -774,18 +790,54 @@
           return 'Open';
         };
 
+        const parseRgba = (str) => {
+          if (!str || str === 'transparent') return null;
+          const m = str.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/);
+          if (!m) return null;
+          const a = m[4] === undefined ? 1 : parseFloat(m[4]);
+          if (a < 0.35) return null;
+          return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]) };
+        };
+
+        const isDarkSurface = (el) => {
+          let node = el && el.nodeType === 1 ? el : (el && el.parentElement);
+          while (node && node.nodeType === 1) {
+            const forced = node.getAttribute && node.getAttribute('data-cursor-surface');
+            if (forced === 'dark') return true;
+            if (forced === 'light') return false;
+            const c = parseRgba(getComputedStyle(node).backgroundColor);
+            if (c) {
+              const lum = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
+              return lum < 0.48;
+            }
+            node = node.parentElement;
+          }
+          return false;
+        };
+
         const setState = (el) => {
           const texty = el && el.closest ? el.closest('input:not([type="hidden"]), textarea') : null;
           const hit = !texty && el && el.closest ? el.closest('a, button, [role="button"]') : null;
+          const onDark = !!(el && isDarkSurface(hit || el));
           const txt = hit ? resolveLabel(hit) : '';
           cursor.classList.toggle('is-text', !!texty);
           cursor.classList.toggle('is-over', !!hit);
           cursor.classList.toggle('is-active', !!hit);
+          cursor.classList.toggle('on-dark', onDark);
           cursor.classList.toggle('has-label', !!txt);
           label.textContent = txt;
         };
 
-        const reset = () => { setState(null); show(false); };
+        const reset = () => {
+          cursor.classList.remove('on-dark');
+          setState(null);
+          show(false);
+        };
+
+        document.addEventListener('click', (e) => {
+          if (!live || off) return;
+          requestAnimationFrame(() => setState(e.target));
+        }, { passive: true });
 
         const inGutter = (x, y) => {
           const cw = root.clientWidth;

@@ -215,23 +215,52 @@ if (!raf) raf = requestAnimationFrame(tick);
 }, { passive: true }); 
 const CLICKY ='a, button, [role="radio"], [role="option"], [role="combobox"], label, summary, [data-magnetic], [data-cursor]';
 const TEXTY  ='input:not([type="hidden"]), textarea';
+const parseRgba = (str) => {
+  if (!str || str === 'transparent') return null;
+  const m = str.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)/);
+  if (!m) return null;
+  const a = m[4] === undefined ? 1 : parseFloat(m[4]);
+  if (a < 0.35) return null;
+  return { r: parseFloat(m[1]), g: parseFloat(m[2]), b: parseFloat(m[3]) };
+};
+const isDarkSurface = (el) => {
+  let node = el && el.nodeType === 1 ? el : (el && el.parentElement);
+  while (node && node.nodeType === 1) {
+    const forced = node.getAttribute && node.getAttribute('data-cursor-surface');
+    if (forced === 'dark') return true;
+    if (forced === 'light') return false;
+    const c = parseRgba(getComputedStyle(node).backgroundColor);
+    if (c) {
+      const lum = (0.299 * c.r + 0.587 * c.g + 0.114 * c.b) / 255;
+      return lum < 0.48;
+    }
+    node = node.parentElement;
+  }
+  return false;
+};
 const setState = (el) => {
 const texty  = el && el.closest ? el.closest(TEXTY) : null;
 const clicky = !texty && el && el.closest ? el.closest(CLICKY) : null;
+const slim   = !!(clicky && clicky.closest('.crestline-top-note'));
+const onDark = !!(el && isDarkSurface(clicky || el));
 dot.classList.toggle('is-text', !!texty);
 ring.classList.toggle('is-text', !!texty);
 dot.classList.toggle('is-over', !!clicky);
 ring.classList.toggle('is-over', !!clicky);
 ring.classList.toggle('is-active', !!clicky);
+dot.classList.toggle('is-slim', slim);
+ring.classList.toggle('is-slim', slim);
+dot.classList.toggle('on-dark', onDark);
+ring.classList.toggle('on-dark', onDark);
 let cursorText ='';
-if (clicky) {
+if (clicky && !slim) {
   if (clicky.hasAttribute('data-cursor')) {
     cursorText = clicky.getAttribute('data-cursor') || '';
   } else if (clicky.matches('.ai-verify-btn, .warm-ai-btn')) {
     cursorText ='Ask AI';
   } else if (clicky.matches('a[href^="#demo-call:"], a[href*="book-demo"]')) {
     cursorText ='Call';
-  } else if (clicky.matches('a[href="#book"], [data-open-booking], .nav__cta, .btn-pill--teal')) {
+  } else if (clicky.matches('a[href="#book"], [data-open-booking], .nav__cta, .btn-pill--teal, .btn--book')) {
     cursorText ='Book';
   } else if (clicky.matches('button[type="submit"]')) {
     cursorText ='Send';
@@ -243,7 +272,7 @@ if (clicky) {
     cursorText ='Choose';
   } else if (clicky.matches('.arch-tooth-group')) {
     cursorText ='Tooth';
-  } else if (clicky.matches('.nav a, footer a, .tx, .hs-card, .crestline-top-note a')) {
+  } else if (clicky.matches('.nav a, footer a, .tx, .hs-card, .btn, .btn--filled, .btn--line')) {
     cursorText ='Open';
   }
 }
@@ -251,9 +280,15 @@ ring.classList.toggle('has-label', !!cursorText);
 if (label) label.textContent = cursorText;
 };
 const resetCursorState = () => {
+dot.classList.remove('on-dark', 'is-slim');
+ring.classList.remove('on-dark', 'is-slim', 'has-label');
 setState(null);
 show(false);
-}; 
+};
+document.addEventListener('click', (e) => {
+if (!live || off || blocked) return;
+requestAnimationFrame(() => setState(e.target));
+}, { passive: true }); 
 document.addEventListener('mouseover', (e) => {
 if (e.target && e.target.closest && e.target.closest('[data-cursor-off]')) {
 blocked = true;

@@ -4303,26 +4303,100 @@ section.hero.hero--editorial {
   .hero-plate__foot { font-size: 11.5px; }
 }
 
-/* Crisp Labeled Custom Cursor (only expands when label exists!) */
-#cur-ring.is-over {
-  width: 38px !important;
-  height: 38px !important;
+/* Crisp Surface-Aware Labeled Custom Cursor (auto-inverts on dark/light, sleek compact ring on slim top bars) */
+#cur-dot,
+#cur-ring {
   mix-blend-mode: normal !important;
-  border-color: rgba(26, 21, 20, 0.55) !important;
-  background: transparent !important;
+}
+#cur-dot {
+  background: #1A1514 !important;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.72);
+  transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s linear;
+}
+#cur-dot.on-dark {
+  background: #FAF8F3 !important;
+  box-shadow: 0 0 0 1.5px rgba(26, 21, 20, 0.65);
+}
+#cur-ring {
+  width: 32px;
+  height: 32px;
+  border: 1.25px solid rgba(26, 21, 20, 0.45) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45);
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    opacity 0.2s linear;
+}
+#cur-ring.on-dark {
+  border-color: rgba(230, 206, 146, 0.78) !important;
+  box-shadow: 0 0 0 1px rgba(26, 21, 20, 0.45);
+}
+#cur-ring.is-over {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1.5px solid rgba(26, 21, 20, 0.68) !important;
+  background: rgba(255, 255, 255, 0.14) !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+#cur-ring.is-over.on-dark {
+  border-color: #E6CE92 !important;
+  background: rgba(230, 206, 146, 0.10) !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.42);
 }
 #cur-ring.is-over.has-label {
-  width: 64px !important;
-  height: 64px !important;
-  mix-blend-mode: normal !important;
-  background: rgba(26, 21, 20, 0.94) !important;
-  border-color: #7A5C12 !important;
-  box-shadow: 0 8px 24px rgba(26, 21, 20, 0.28);
+  width: 62px !important;
+  height: 62px !important;
+  background: #1A1514 !important;
+  border: 1.5px solid #B5924C !important;
+  box-shadow: 0 10px 26px rgba(26, 21, 20, 0.28);
 }
 #cur-ring.is-over.has-label #cur-label {
-  color: #FFFFFF !important;
+  color: #FAF8F3 !important;
   opacity: 1 !important;
   display: block !important;
+}
+#cur-ring.is-over.has-label.on-dark {
+  background: #FAF8F3 !important;
+  border: 1.5px solid #B5924C !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+}
+#cur-ring.is-over.has-label.on-dark #cur-label {
+  color: #1A1514 !important;
+}
+#cur-dot.is-over,
+#cur-dot.is-text,
+#cur-dot.is-slim {
+  width: 0 !important;
+  height: 0 !important;
+  opacity: 0 !important;
+  box-shadow: none !important;
+}
+#cur-ring.is-over.is-slim {
+  width: 24px !important;
+  height: 24px !important;
+  background: transparent !important;
+  border: 1.5px solid #E6CE92 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+#cur-ring.is-slim #cur-label {
+  opacity: 0 !important;
+  display: none !important;
+}
+#cur-ring.is-text {
+  background: #1A1514 !important;
+  border-width: 0 !important;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+}
+#cur-ring.is-text.on-dark {
+  background: #FAF8F3 !important;
+  box-shadow: 0 0 0 1px rgba(26, 21, 20, 0.55);
 }
 
 /* Make B/A stage and divider cleanly draggable anywhere on the image */
