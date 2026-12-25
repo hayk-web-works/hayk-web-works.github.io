@@ -516,7 +516,8 @@ return'Smile Plan: '+ est.label +' | Teeth '+ est.teeth.map(function (t) { retur
 function carryPlan() {
 var est = SMILE.estimate;
 if (!est) return;
-var text = SMILE.note;
+var carryEl = doc.getElementById('arch-carry-btn');
+var text = (carryEl && trim(attr(carryEl,'data-booking-note',''))) || SMILE.note;
 prefillConsultation(text, est.label, est.mode);
 if (openBooking({ note: text, label: est.label, mode: est.mode })) return;
 var target = doc.getElementById('book') || qs('[data-consultation]');

@@ -1122,7 +1122,7 @@ const vh = window.innerHeight || 800;
 entries.forEach((en) => {
 const item = figByEl.get(en.target);
 if (en.isIntersecting) nearFigs.add(item);
-else { nearFigs.delete(item); drawFig(item, en.boundingClientRect.top, vh); }
+else if (nearFigs.has(item)) { nearFigs.delete(item); drawFig(item, en.boundingClientRect.top, vh); }
 });
 }, { rootMargin:'50% 0px 50% 0px'});
 figItems.forEach((item) => figIO.observe(item.el));
