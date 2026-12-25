@@ -239,14 +239,14 @@
               id: nid,
               type: 'markdown',
               x: col * 240,
-              y: row * 150,
+              y: row * 182,
               width: 200,
-              height: 112,
+              height: 142,
               minimized: false,
               title: 'Node #' + (i + 1),
               z: i + 1,
               taskId: null,
-              content: 'Stress-test block ' + (i + 1) + ' of 500. Pan & zoom live.'
+              content: 'Block ' + (i + 1) + ' of 500'
             });
             if (col > 0) {
               edges.push({ id: 'e500-h-' + i, fromNode: 'b500-' + (i - 1), fromSide: 'right', toNode: nid, toSide: 'left' });

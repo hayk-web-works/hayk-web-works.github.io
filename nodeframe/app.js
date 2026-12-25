@@ -72,7 +72,7 @@ var THEMES = {
     portFill: '#13111d',
     portBorder: '#35e8e0',
     portGlow: '#8b5cf6',
-    panelBg: 'rgba(15,13,23,0.86)',
+    panelBg: 'rgba(15,13,23,0.96)',
     panelBorder: 'rgba(139,92,246,0.55)',
     panelText: '#efe9ff',
     accent: '#8b5cf6',
@@ -81,7 +81,7 @@ var THEMES = {
     selectionRing: '#35e8e0',
     scrollbarThumb: 'rgba(139,92,246,0.5)',
     headerBorder: 'rgba(255,255,255,0.08)',
-    chromeBg: 'rgba(20,18,28,0.72)',
+    chromeBg: 'rgba(20,18,28,0.96)',
     chromeBorder: 'rgba(255,255,255,0.12)',
     chromeBorderHover: 'rgba(255,255,255,0.24)',
     chromeOverlayWeak: 'rgba(255,255,255,0.04)',
@@ -114,7 +114,7 @@ var THEMES = {
     portFill: '#001433',
     portBorder: '#EDBB00',
     portGlow: '#A50044',
-    panelBg: 'rgba(0,17,40,0.82)',
+    panelBg: 'rgba(0,17,40,0.96)',
     panelBorder: 'rgba(165,0,68,0.52)',
     panelText: '#fdf3e0',
     accent: '#A50044',
@@ -123,7 +123,7 @@ var THEMES = {
     selectionRing: '#EDBB00',
     scrollbarThumb: 'rgba(0,77,152,0.55)',
     headerBorder: 'rgba(255,255,255,0.10)',
-    chromeBg: 'rgba(12,18,34,0.72)',
+    chromeBg: 'rgba(12,18,34,0.96)',
     chromeBorder: 'rgba(255,255,255,0.12)',
     chromeBorderHover: 'rgba(237,187,0,0.42)',
     chromeOverlayWeak: 'rgba(255,255,255,0.04)',
@@ -154,7 +154,7 @@ var THEMES = {
     portFill: '#070E1C',
     portBorder: '#2DD4BF',
     portGlow: '#818CF8',
-    panelBg: 'rgba(9,16,32,0.82)',
+    panelBg: 'rgba(9,16,32,0.96)',
     panelBorder: 'rgba(56,189,248,0.40)',
     panelText: '#F0F9FF',
     accent: '#818CF8',
@@ -163,7 +163,7 @@ var THEMES = {
     selectionRing: '#2DD4BF',
     scrollbarThumb: 'rgba(56,189,248,0.45)',
     headerBorder: 'rgba(255,255,255,0.10)',
-    chromeBg: 'rgba(11,20,38,0.74)',
+    chromeBg: 'rgba(11,20,38,0.96)',
     chromeBorder: 'rgba(148,163,184,0.18)',
     chromeBorderHover: 'rgba(45,212,191,0.42)',
     chromeOverlayWeak: 'rgba(255,255,255,0.04)',
@@ -396,7 +396,7 @@ function buildCustomThemeFromInputs(){
     portFill: baseBg,
     portBorder: glow,
     portGlow: accent,
-    panelBg: hexToRgba(nodeBg, 0.80),
+    panelBg: hexToRgba(nodeBg, 0.96),
     panelBorder: hexToRgba(accent, 0.45),
     panelText: baseIsLight ? '#17171a' : '#efe9ff',
     accent: accent,
@@ -405,7 +405,7 @@ function buildCustomThemeFromInputs(){
     selectionRing: glow,
     scrollbarThumb: hexToRgba(accent, 0.5),
     headerBorder: baseIsLight ? 'rgba(0,0,0,0.10)' : 'rgba(255,255,255,0.08)',
-    chromeBg: baseIsLight ? 'rgba(255,255,255,0.75)' : 'rgba(20,18,28,0.55)',
+    chromeBg: baseIsLight ? 'rgba(255,255,255,0.96)' : 'rgba(20,18,28,0.96)',
     chromeBorder: 'rgba(' + chromeRgbBase + ',0.10)',
     chromeBorderHover: 'rgba(' + chromeRgbBase + ',0.20)',
     chromeOverlayWeak: 'rgba(' + chromeRgbBase + ',0.04)',
@@ -2972,9 +2972,12 @@ function edgeStrokeStyle(theme, from, to){
   }
   return theme.edgeColor;
 }
+/* A blurred shadow on every wire is slow, so big boards get the wide soft stroke only. */
+var SOFT_WIRES_MAX = 80;
 function drawBezierEdge(from, fromSide, to, toSide, theme, isPending){
   var cps = computeBezierControlPoints(from, fromSide, to, toSide);
   var c1 = cps.c1, c2 = cps.c2;
+  var soft = state.edges.length <= SOFT_WIRES_MAX;
 
   ctx.save();
   if (theme.glow){
@@ -2984,7 +2987,7 @@ function drawBezierEdge(from, fromSide, to, toSide, theme, isPending){
     ctx.lineWidth = 6;
     ctx.strokeStyle = theme.edgeGlow;
     ctx.shadowColor = theme.edgeGlow;
-    ctx.shadowBlur = 18;
+    ctx.shadowBlur = soft ? 18 : 0;
     ctx.globalAlpha = isPending ? 0.35 : 0.5;
     if (isPending) ctx.setLineDash([8,6]);
     ctx.stroke();
@@ -2995,7 +2998,7 @@ function drawBezierEdge(from, fromSide, to, toSide, theme, isPending){
   ctx.lineWidth = theme.glow ? 2.2 : 1.6;
   ctx.strokeStyle = isPending ? theme.edgeColor : edgeStrokeStyle(theme, from, to);
   ctx.shadowColor = theme.glow ? theme.edgeColor : 'transparent';
-  ctx.shadowBlur = theme.glow ? 8 : 0;
+  ctx.shadowBlur = theme.glow && soft ? 8 : 0;
   ctx.globalAlpha = isPending ? 0.9 : 1;
   if (isPending) ctx.setLineDash([8,6]);
   ctx.stroke();
@@ -3074,6 +3077,9 @@ function drawEdges(){
     var toWorld = getPortWorldPos(toNode, edge.toSide);
     var fromScreen = worldToScreen(fromWorld.x, fromWorld.y);
     var toScreen = worldToScreen(toWorld.x, toWorld.y);
+    /* A wire bends at most 160 px past its ends, so anything further out is off screen. */
+    if (Math.max(fromScreen.x, toScreen.x) < -180 || Math.min(fromScreen.x, toScreen.x) > window.innerWidth + 180 ||
+        Math.max(fromScreen.y, toScreen.y) < -180 || Math.min(fromScreen.y, toScreen.y) > window.innerHeight + 180) continue;
     var isHovered = (!app.readerMode && hoveredEdgeId === edge.id);
     if (isHovered){
       var cpsH = computeBezierControlPoints(fromScreen, edge.fromSide, toScreen, edge.toSide);

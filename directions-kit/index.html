@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fernhill Heating &amp; Air — Three Homepage Directions (Calm, Bold, Friendly)</title>
-  <meta name="description" content="One fictional heating and cooling company, one content set, three distinct homepage directions: Calm, Bold, and Friendly. Compare side by side with a live divider or switch between phone and desktop." />
+  <meta name="description" content="One fictional heating and cooling company, the same services, three distinct homepage directions: Calm, Bold, and Friendly. Compare side by side with a live divider or switch between phone and desktop." />
   <meta property="og:title" content="Fernhill Heating &amp; Air — Three Homepage Directions" />
   <meta property="og:description" content="Compare Calm, Bold, and Friendly homepage directions side by side for a fictional US heating and air service business." />
   <meta property="og:image" content="https://hayk-web-works.github.io/proof/og/directions-kit.jpg" />
@@ -842,7 +842,24 @@
     <div class="stage-outer">
       <div class="stage-frame" id="stage-frame">
         <!-- SINGLE DIRECTION VIEW -->
-        <div id="single-mount"></div>
+        <div id="single-mount"><div class="dir-calm"><div class="d-wrap"><nav class="c-nav" aria-label="Fernhill navigation"><div class="c-brand">Fernhill Heating &amp; Air</div><div class="c-nav-links"><span>Seasonal Care</span><span>Replacements</span><span>Cedar Valley &amp; Eastside</span></div><button type="button" class="c-btn js-open-demo">Schedule Visit</button></nav>
+<section class="c-hero"><div><div class="c-kicker">Cedar Valley home comfort</div><h1>Quiet heating and clean air, kept right through winter.</h1>
+<p style="color:#465750;margin:0 0 22px;font-size:15.5px;">Licensed technicians serving Cedar Valley homes since 2011. Written quotes before any wrench turns, tidy work in every utility room.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px;"><button type="button" class="c-btn js-open-demo">Book Seasonal Tune-Up</button><button type="button" class="c-btn c-btn-sec js-open-demo">No-Heat Dispatch</button></div><div style="margin-top:16px;"><span class="price-pill" style="background:#E6DFD2;color:#23302B;">Tune-up from $129 (sample price)</span></div></div><div class="c-tall-photo"><img class="d-img" fetchpriority="high" src="images/living_warm.webp" alt="Sunlit living room kept warm and comfortable" width="1080" height="608" /></div></section>
+<section class="c-sec"><div class="c-kicker">Services and prices</div><h2 style="font-size:26px;margin:8px 0 4px;">Plain-English service, priced before work begins.</h2>
+<div class="c-ledger"><div class="c-row"><h3>Seasonal Furnace &amp; AC Tune-Up</h3>
+<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">21-point burner safety check, coil rinse, filter fit, and static pressure reading. <strong>Tune-up from $129 (sample price).</strong></p>
+</div><div class="c-row"><h3>Same-Day Emergency Repair</h3>
+<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">Marked vans stocked with igniters, capacitors, and blower motors for Cedar Valley winters. <strong>Diagnostic $89 (sample price).</strong></p>
+</div><div class="c-row"><h3>Boiler &amp; Heat Pump Replacement</h3>
+<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">Manual J room-by-room heat load calculation so your new unit runs quietly without short cycling. <strong>Installed from $6,400 (sample price).</strong></p>
+</div><div class="c-row"><h3>Service Areas</h3>
+<p style="color:#465750;font-size:14.5px;margin:0;">Cedar Valley · Northridge · Alder Creek · Eastside · Oak Park (fictional territory).</p>
+</div></div><div class="c-photo-strip"><div class="c-photo-box"><img class="d-img" loading="lazy" src="images/hvac_hands.webp" alt="Hand adjusting a digital wall thermostat" width="1080" height="720" /></div><div class="c-photo-box"><img class="d-img" loading="lazy" src="images/air_vent.webp" alt="Clean modern living room and fireplace" width="1080" height="720" /></div></div></section>
+<section class="c-sec" style="border-bottom:0;"><div class="c-kicker">Homeowner notes (fictional samples)</div><div class="c-ledger"><blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Showed us the cracked igniter on the spot, quoted the part upfront, and left the basement cleaner than they found it."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— R. Gallagher, Cedar Valley (sample note)</footer></blockquote>
+<blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Zero pressure to replace a 9-year-old furnace. One clean tune-up brought the airflow right back."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— T. Nguyen, Eastside (sample note)</footer></blockquote>
+</div></section>
+</div></div></div>
 
         <!-- SPLIT DIVIDER COMPARISON VIEW -->
         <div id="compare-mount" class="compare-panel" hidden>
@@ -891,7 +908,7 @@
         <div>
                     <h2>Tell us which one you like</h2>
           <p style="margin:4px 0 0;font-size:14px;color:#4B5A53;">
-            Same content, three finished homepages. Pick one, keep a detail from another, and paste the note into chat.
+            Same company, same services, three finished homepages. Pick one, keep a detail from another, and paste the note into chat.
           </p>
           <div class="choice-row">
             <select id="pick-dir" aria-label="Preferred direction">
@@ -950,72 +967,9 @@
 
   <script>
     (function () {
-      function renderCalm() {
-        return (
-          '<div class="dir-calm">' +
-            '<div class="d-wrap">' +
-              '<nav class="c-nav" aria-label="Fernhill navigation">' +
-                '<div class="c-brand">Fernhill Heating &amp; Air</div>' +
-                '<div class="c-nav-links">' +
-                  '<span>Seasonal Care</span><span>Replacements</span><span>Cedar Valley &amp; Eastside</span>' +
-                '</div>' +
-                '<button type="button" class="c-btn js-open-demo">Schedule Visit</button>' +
-              '</nav>' +
-
-              '<section class="c-hero">' +
-                '<div>' +
-                  '<div class="c-kicker">Cedar Valley home comfort</div>' +
-                  '<h1>Quiet heating and clean air, kept right through winter.</h1>' +
-                  '<p style="color:#465750;margin:0 0 22px;font-size:15.5px;">Licensed technicians serving Cedar Valley homes since 2011. Written quotes before any wrench turns, tidy work in every utility room.</p>' +
-                  '<div style="display:flex;flex-wrap:wrap;gap:10px;">' +
-                    '<button type="button" class="c-btn js-open-demo">Book Seasonal Tune-Up</button>' +
-                    '<button type="button" class="c-btn c-btn-sec js-open-demo">No-Heat Dispatch</button>' +
-                  '</div>' +
-                  '<div style="margin-top:16px;"><span class="price-pill" style="background:#E6DFD2;color:#23302B;">Tune-up from $129 (sample price)</span></div>' +
-                '</div>' +
-                '<div class="c-tall-photo">' +
-                  '<img class="d-img" src="images/living_warm.webp" alt="Sunlit living room kept warm and comfortable" width="1080" height="608" />' +
-                '</div>' +
-              '</section>' +
-
-              '<section class="c-sec">' +
-                '<div class="c-kicker">Services and prices</div>' +
-                '<h2 style="font-size:26px;margin:8px 0 4px;">Plain-English service, priced before work begins.</h2>' +
-                '<div class="c-ledger">' +
-                  '<div class="c-row">' +
-                    '<h3>Seasonal Furnace &amp; AC Tune-Up</h3>' +
-                    '<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">21-point burner safety check, coil rinse, filter fit, and static pressure reading. <strong>Tune-up from $129 (sample price).</strong></p>' +
-                  '</div>' +
-                  '<div class="c-row">' +
-                    '<h3>Same-Day Emergency Repair</h3>' +
-                    '<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">Marked vans stocked with igniters, capacitors, and blower motors for Cedar Valley winters. <strong>Diagnostic $89 (sample price).</strong></p>' +
-                  '</div>' +
-                  '<div class="c-row">' +
-                    '<h3>Boiler &amp; Heat Pump Replacement</h3>' +
-                    '<p style="color:#465750;font-size:14.5px;margin:0 0 8px;">Manual J room-by-room heat load calculation so your new unit runs quietly without short cycling. <strong>Installed from $6,400 (sample price).</strong></p>' +
-                  '</div>' +
-                  '<div class="c-row">' +
-                    '<h3>Service Areas</h3>' +
-                    '<p style="color:#465750;font-size:14.5px;margin:0;">Cedar Valley · Northridge · Alder Creek · Eastside · Oak Park (fictional territory).</p>' +
-                  '</div>' +
-                '</div>' +
-                '<div class="c-photo-strip">' +
-                  '<div class="c-photo-box"><img class="d-img" src="images/hvac_hands.webp" alt="Hand adjusting a digital wall thermostat" width="1080" height="720" /></div>' +
-                  '<div class="c-photo-box"><img class="d-img" src="images/air_vent.webp" alt="Clean modern living room and fireplace" width="1080" height="720" /></div>' +
-                '</div>' +
-              '</section>' +
-
-              '<section class="c-sec" style="border-bottom:0;">' +
-                '<div class="c-kicker">Homeowner notes (fictional samples)</div>' +
-                '<div class="c-ledger">' +
-                  '<blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Showed us the cracked igniter on the spot, quoted the part upfront, and left the basement cleaner than they found it."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— R. Gallagher, Cedar Valley (sample note)</footer></blockquote>' +
-                  '<blockquote style="margin:0;padding-left:16px;border-left:2px solid #3F5F4C;font-size:14.5px;color:#33423B;">"Zero pressure to replace a 9-year-old furnace. One clean tune-up brought the airflow right back."<footer style="margin-top:8px;font-size:12.5px;color:#5A6B63;">— T. Nguyen, Eastside (sample note)</footer></blockquote>' +
-                '</div>' +
-              '</section>' +
-            '</div>' +
-          '</div>'
-        );
-      }
+      // The Calm page ships in the HTML, so the first paint already has its final height.
+      const CALM_HTML = document.getElementById('single-mount').innerHTML;
+      function renderCalm() { return CALM_HTML; }
 
       function renderBold() {
         return (
@@ -1180,6 +1134,7 @@
 
       const RENDERERS = { calm: renderCalm, bold: renderBold, friendly: renderFriendly };
       let activeDir = 'calm';
+      let shownDir = 'calm';
       let compareMode = false;
       let splitPct = 50;
 
@@ -1196,13 +1151,18 @@
         });
       }
 
+      bindDemoButtons(singleMount);
+
       function renderView() {
         document.body.setAttribute('data-active-dir', activeDir);
         if (!compareMode) {
           singleMount.hidden = false;
           compareMount.hidden = true;
-          singleMount.innerHTML = RENDERERS[activeDir]();
-          bindDemoButtons(singleMount);
+          if (shownDir !== activeDir) {
+            singleMount.innerHTML = RENDERERS[activeDir]();
+            bindDemoButtons(singleMount);
+            shownDir = activeDir;
+          }
         } else {
           singleMount.hidden = true;
           compareMount.hidden = false;
