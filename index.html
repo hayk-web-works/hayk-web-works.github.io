@@ -434,12 +434,75 @@
       .studio-card p { font-size: 12.5px; line-height: 1.45; }
       footer { padding: 14px 0 22px; font-size: 12px; }
     }
+
+    /* Signature Contextual Luxury Cursor (Desktop Fine Pointer Only) */
+    #hub-cur-dot, #hub-cur-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform;
+      transform: translate(-100px, -100px);
+    }
+    #hub-cur-dot {
+      width: 6px;
+      height: 6px;
+      background: #1C1B19;
+      z-index: 9999;
+      transition: width 0.22s ease, height 0.22s ease, opacity 0.18s linear;
+    }
+    #hub-cur-ring {
+      width: 34px;
+      height: 34px;
+      border: 1.25px solid rgba(28, 27, 25, 0.42);
+      background: transparent;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), height 0.34s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.22s ease, border-color 0.22s ease, opacity 0.18s linear;
+    }
+    #hub-cur-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F6F3EC;
+      opacity: 0;
+      white-space: nowrap;
+      user-select: none;
+      transition: opacity 0.18s ease;
+    }
+    html.hub-cursor-on #hub-cur-dot,
+    html.hub-cursor-on #hub-cur-ring { opacity: 1; }
+    #hub-cur-dot.is-over { width: 0; height: 0; }
+    #hub-cur-ring.is-over {
+      width: 40px;
+      height: 40px;
+      border-color: rgba(115, 86, 50, 0.72);
+    }
+    #hub-cur-ring.is-active.has-label {
+      width: 66px;
+      height: 66px;
+      background: rgba(28, 27, 25, 0.94);
+      border-color: #8F6428;
+      box-shadow: 0 10px 26px rgba(28, 27, 25, 0.24);
+    }
+    #hub-cur-ring.is-active.has-label #hub-cur-label { opacity: 1; }
+    @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+      #hub-cur-dot, #hub-cur-ring { display: none !important; }
+    }
   </style>
 </head>
 <body>
+  <span id="hub-cur-ring" aria-hidden="true"><span id="hub-cur-label"></span></span>
+  <span id="hub-cur-dot" aria-hidden="true"></span>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top">
+      <a class="brand" href="#top" data-cursor="Top">
         <svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true">
           <rect x="2" y="2" width="24" height="24" rx="6" fill="none" stroke="#735632" stroke-width="1.6" />
           <path d="M8 20V8h5M20 8v12h-5M8 14h12" fill="none" stroke="#1C1B19" stroke-width="1.7" stroke-linecap="round" />
@@ -447,9 +510,9 @@
         <span class="brand-name">Hayk S. &middot; Web studio</span>
       </a>
       <nav class="nav-right" aria-label="Primary navigation">
-        <a class="nav-link" href="#builds">Nine Builds</a>
-        <a class="nav-link" href="#how-we-work">Two People</a>
-        <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true">Upwork Profile &rarr;</a>
+        <a class="nav-link" href="#builds" data-cursor="Jump">Nine Builds</a>
+        <a class="nav-link" href="#how-we-work" data-cursor="Jump">Two People</a>
+        <a class="cta-pill" href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" data-cursor="Upwork">Upwork Profile &rarr;</a>
       </nav>
     </div>
   </header>
@@ -468,11 +531,11 @@
 
       <div class="goal-bar" role="group" aria-label="Filter builds by what you need">
         <span class="goal-lbl">What do you need?</span>
-        <button type="button" class="goal-btn" data-goal="all" aria-pressed="true">All 9 builds</button>
-        <button type="button" class="goal-btn" data-goal="fix-next" aria-pressed="false">Fix a Next.js app</button>
-        <button type="button" class="goal-btn" data-goal="redesign" aria-pressed="false">Redesign a service site</button>
-        <button type="button" class="goal-btn" data-goal="calculator" aria-pressed="false">Add a quote calculator</button>
-        <button type="button" class="goal-btn" data-goal="check-site" aria-pressed="false">Check my site</button>
+        <button type="button" class="goal-btn" data-goal="all" aria-pressed="true" data-cursor="Filter">All 9 builds</button>
+        <button type="button" class="goal-btn" data-goal="fix-next" aria-pressed="false" data-cursor="Filter">Fix a Next.js app</button>
+        <button type="button" class="goal-btn" data-goal="redesign" aria-pressed="false" data-cursor="Filter">Redesign a service site</button>
+        <button type="button" class="goal-btn" data-goal="calculator" aria-pressed="false" data-cursor="Filter">Add a quote calculator</button>
+        <button type="button" class="goal-btn" data-goal="check-site" aria-pressed="false" data-cursor="Filter">Check my site</button>
       </div>
     </section>
 
@@ -480,8 +543,8 @@
       <div class="builds-grid" id="builds-grid">
 
         <!-- 1. Rescue Lab (FIRST for Fix a Next.js app!) -->
-        <article class="build-card" data-id="rescue-lab" data-goals="fix-next check-site">
-          <a class="build-media" href="rescue-lab/index.html" aria-label="Open Rescue Lab before and after Next.js 15 app">
+        <article class="build-card" data-id="rescue-lab" data-goals="fix-next check-site" data-cursor="Compare">
+          <a class="build-media" href="rescue-lab/index.html" aria-label="Open Rescue Lab before and after Next.js 15 app" data-cursor="Compare">
             <img src="proof/thumbs/rescue-lab.webp" alt="Rescue Lab Next.js 15 before and after live comparison" width="760" height="475" fetchpriority="high" />
             <span class="build-badge">Next.js 15 · Rescue</span>
           </a>
@@ -490,15 +553,15 @@
             <p class="build-line">Same booking app side by side: five real faults kept on purpose next to five clean fixes.</p>
             <p class="try-this"><strong>Try this:</strong> Filter by Facial, click Details, hit Back — compare Before vs After.</p>
             <div class="build-foot">
-              <a class="build-open" href="rescue-lab/index.html">Open Rescue Lab &rarr;</a>
+              <a class="build-open" href="rescue-lab/index.html" data-cursor="Compare">Open Rescue Lab &rarr;</a>
               <span class="build-lh" data-lh="rescue_after">After: 99 Perf · 100 A11y · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 2. Directions Kit (Fernhill HVAC) -->
-        <article class="build-card" data-id="directions-kit" data-goals="redesign">
-          <a class="build-media" href="directions-kit/index.html" aria-label="Open Fernhill Heating and Air three homepage directions">
+        <article class="build-card" data-id="directions-kit" data-goals="redesign" data-cursor="Preview">
+          <a class="build-media" href="directions-kit/index.html" aria-label="Open Fernhill Heating and Air three homepage directions" data-cursor="Preview">
             <img src="proof/thumbs/directions-kit.webp" alt="Fernhill Heating and Air Calm Bold and Friendly directions preview" width="760" height="475" loading="lazy" />
             <span class="build-badge">US Service Site · 3 Layouts</span>
           </a>
@@ -507,15 +570,15 @@
             <p class="build-line">One fictional US HVAC company built in three distinct layouts: Calm, Bold, and Friendly.</p>
             <p class="try-this"><strong>Try this:</strong> Click Compare Split, drag the divider, switch to Phone (390px), then Copy my choice.</p>
             <div class="build-foot">
-              <a class="build-open" href="directions-kit/index.html">Open 3 Directions &rarr;</a>
+              <a class="build-open" href="directions-kit/index.html" data-cursor="Preview">Open 3 Directions &rarr;</a>
               <span class="build-lh" data-lh="directions_kit">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 3. Interactive Quote Calculators (/calculators/) -->
-        <article class="build-card" data-id="calculators" data-goals="calculator">
-          <a class="build-media" href="calculators/index.html" aria-label="Open Interactive Quote Calculators">
+        <article class="build-card" data-id="calculators" data-goals="calculator" data-cursor="Estimate">
+          <a class="build-media" href="calculators/index.html" aria-label="Open Interactive Quote Calculators" data-cursor="Estimate">
             <img src="proof/thumbs/calculators.webp" alt="Three interactive quote calculators with live inbox lead preview" width="760" height="475" loading="lazy" />
             <span class="build-badge">3 Estimators · Live Lead</span>
           </a>
@@ -524,15 +587,15 @@
             <p class="build-line">Flooring by room &amp; sq ft, software scope, and a tooth-by-tooth planner fed from one price table.</p>
             <p class="try-this"><strong>Try this:</strong> Edit any price in the rate table and watch the owner inbox email update live.</p>
             <div class="build-foot">
-              <a class="build-open" href="calculators/index.html">Open 3 Calculators &rarr;</a>
+              <a class="build-open" href="calculators/index.html" data-cursor="Estimate">Open 3 Calculators &rarr;</a>
               <span class="build-lh" data-lh="calculators">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 4. Pulseboard (Next.js 15 Founder SaaS) -->
-        <article class="build-card" data-id="pulseboard" data-goals="fix-next">
-          <a class="build-media" href="pulseboard/index.html" aria-label="Open Pulseboard Next.js 15 Founder Dashboard">
+        <article class="build-card" data-id="pulseboard" data-goals="fix-next" data-cursor="Explore">
+          <a class="build-media" href="pulseboard/index.html" aria-label="Open Pulseboard Next.js 15 Founder Dashboard" data-cursor="Explore">
             <img src="proof/thumbs/pulseboard.webp" alt="Pulseboard Next.js 15 SaaS founder workspace preview" width="760" height="475" loading="lazy" />
             <span class="build-badge">Next.js 15 · TypeScript</span>
           </a>
@@ -541,15 +604,15 @@
             <p class="build-line">Clean SaaS analytics in Geist &amp; Geist Mono with URL-persisted filters, CSV export, and UI state tools.</p>
             <p class="try-this"><strong>Try this:</strong> Scrub across the MRR chart to update all 4 KPIs, or click a funnel step to filter accounts.</p>
             <div class="build-foot">
-              <a class="build-open" href="pulseboard/index.html">Open Pulseboard &rarr;</a>
+              <a class="build-open" href="pulseboard/index.html" data-cursor="Explore">Open Pulseboard &rarr;</a>
               <span class="build-lh" data-lh="pulseboard">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 5. Crestline Dental Group (75-Page Dual-Hub) -->
-        <article class="build-card" data-id="crestline" data-goals="redesign">
-          <a class="build-media" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page dual-hub concept">
+        <article class="build-card" data-id="crestline" data-goals="redesign" data-cursor="Split">
+          <a class="build-media" href="crestline-dental/index.html" aria-label="Open Crestline Dental Group 75-page dual-hub concept" data-cursor="Split">
             <img src="proof/thumbs/crestline.webp" alt="Crestline Dental Group Design A vs Design B live divider" width="760" height="475" loading="lazy" />
             <span class="build-badge">75 Pages · 301 SEO Map</span>
           </a>
@@ -558,15 +621,15 @@
             <p class="build-line">One fictional two-location practice built in Editorial Stone (A) and Warm Neighborhood (B) with 16 unique guides.</p>
             <p class="try-this"><strong>Try this:</strong> Drag the A vs B divider, then pick shade B1 in the arch planner to see teeth change color.</p>
             <div class="build-foot">
-              <a class="build-open" href="crestline-dental/index.html">Open Dual-Hub &rarr;</a>
+              <a class="build-open" href="crestline-dental/index.html" data-cursor="Split">Open Dual-Hub &rarr;</a>
               <span class="build-lh" data-lh="crestline_hub">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 6. Automated Website QA & Audit Engine -->
-        <article class="build-card" data-id="audit-showcase" data-goals="check-site">
-          <a class="build-media" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine">
+        <article class="build-card" data-id="audit-showcase" data-goals="check-site" data-cursor="Inspect">
+          <a class="build-media" href="audit-showcase/index.html" aria-label="Open Automated Website QA and Audit Engine" data-cursor="Inspect">
             <img src="proof/thumbs/audit-showcase.webp" alt="Automated Playwright QA engine catching five Rescue Lab faults" width="760" height="475" loading="lazy" />
             <span class="build-badge">Python · Playwright QA</span>
           </a>
@@ -575,15 +638,15 @@
             <p class="build-line">Real release gate catching console errors, oversized hero files, dead buttons, and leaks before launch.</p>
             <p class="try-this"><strong>Try this:</strong> Click any dark log finding to highlight it on the screenshot, then flip through the live PDF.</p>
             <div class="build-foot">
-              <a class="build-open" href="audit-showcase/index.html">Open QA Engine &rarr;</a>
+              <a class="build-open" href="audit-showcase/index.html" data-cursor="Inspect">Open QA Engine &rarr;</a>
               <span class="build-lh" data-lh="audit_showcase">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 7. Aurelia Smile Atelier -->
-        <article class="build-card" data-id="aurelia" data-goals="calculator">
-          <a class="build-media" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier porcelain editorial concept">
+        <article class="build-card" data-id="aurelia" data-goals="calculator" data-cursor="Open">
+          <a class="build-media" href="aurelia/index.html" aria-label="Open Aurelia Smile Atelier porcelain editorial concept" data-cursor="Open">
             <img src="proof/thumbs/aurelia.webp" alt="Aurelia porcelain white editorial dental atelier" width="760" height="475" loading="lazy" />
             <span class="build-badge">5 Pages · Unified Plan</span>
           </a>
@@ -592,15 +655,15 @@
             <p class="build-line">Porcelain-white editorial concept featuring ceramics atelier photography, 4 before/after sliders, and a portable plan.</p>
             <p class="try-this"><strong>Try this:</strong> Pick two protocols on Treatments, hit Book with this plan, and watch totals &amp; weeks carry over.</p>
             <div class="build-foot">
-              <a class="build-open" href="aurelia/index.html">Open Aurelia &rarr;</a>
+              <a class="build-open" href="aurelia/index.html" data-cursor="Open">Open Aurelia &rarr;</a>
               <span class="build-lh" data-lh="aurelia_home">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 8. Aura MedSpa -->
-        <article class="build-card" data-id="aura-medspa" data-goals="redesign">
-          <a class="build-media" href="aura-medspa/index.html" aria-label="Open Aura MedSpa dark luxury concept">
+        <article class="build-card" data-id="aura-medspa" data-goals="redesign" data-cursor="Open">
+          <a class="build-media" href="aura-medspa/index.html" aria-label="Open Aura MedSpa dark luxury concept" data-cursor="Open">
             <img src="proof/thumbs/aura-medspa.webp" alt="Aura MedSpa dark evening brand concept with 3-tap matcher" width="760" height="475" loading="lazy" />
             <span class="build-badge">5 Pages · 3-Tap Matcher</span>
           </a>
@@ -609,15 +672,15 @@
             <p class="build-line">Dark-luxury concept with live evening booking slots, a 3-tap protocol matcher, and a Day 0–90 skin-layer timeline.</p>
             <p class="try-this"><strong>Try this:</strong> Tap three preferences in the matcher and carry your matched session + evening slot into booking.</p>
             <div class="build-foot">
-              <a class="build-open" href="aura-medspa/index.html">Open Aura MedSpa &rarr;</a>
+              <a class="build-open" href="aura-medspa/index.html" data-cursor="Open">Open Aura MedSpa &rarr;</a>
               <span class="build-lh" data-lh="aura_medspa">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
         </article>
 
         <!-- 9. Nodeframe -->
-        <article class="build-card" data-id="nodeframe" data-goals="fix-next">
-          <a class="build-media" href="nodeframe/index.html" aria-label="Open Nodeframe spatial canvas workspace">
+        <article class="build-card" data-id="nodeframe" data-goals="fix-next" data-cursor="Launch">
+          <a class="build-media" href="nodeframe/index.html" aria-label="Open Nodeframe spatial canvas workspace" data-cursor="Launch">
             <img src="proof/thumbs/nodeframe.webp" alt="Nodeframe interactive node canvas with 500-node stress test" width="760" height="475" loading="lazy" />
             <span class="build-badge">Canvas · 500-Node Test</span>
           </a>
@@ -626,7 +689,7 @@
             <p class="build-line">Zero-dependency spatial canvas with a clean Hub, toggleable Quick Guide, 5 workspaces, Kanban links, and 500-node stress test.</p>
             <p class="try-this"><strong>Try this:</strong> Open Q1 SaaS Launch Plan from the Hub, hit Load 500 nodes, and watch the live FPS counter.</p>
             <div class="build-foot">
-              <a class="build-open" href="nodeframe/index.html">Open Nodeframe &rarr;</a>
+              <a class="build-open" href="nodeframe/index.html" data-cursor="Launch">Open Nodeframe &rarr;</a>
               <span class="build-lh" data-lh="nodeframe">Mobile LH · Dec 25, 2026</span>
             </div>
           </div>
@@ -661,12 +724,86 @@
 
     <footer>
       <span>Hayk S. &middot; Web studio &mdash; All sample businesses, names, and prices in these live demos are fictional.</span>
-      <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="font-weight:600;text-decoration:underline;">Message Hayk S. on Upwork &rarr;</a>
+      <a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" data-cursor="Upwork" style="font-weight:600;text-decoration:underline;">Message Hayk S. on Upwork &rarr;</a>
     </footer>
   </main>
 
   <script>
     (function () {
+      // Signature Contextual Luxury Cursor (Desktop fine pointer, zero stuck state)
+      (function initHubCursor() {
+        const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!fine || reduced) return;
+        const dot = document.getElementById('hub-cur-dot');
+        const ring = document.getElementById('hub-cur-ring');
+        const label = document.getElementById('hub-cur-label');
+        if (!dot || !ring || !label) return;
+
+        const root = document.documentElement;
+        const hideStyle = document.createElement('style');
+        hideStyle.textContent = 'html.hub-cursor-on, html.hub-cursor-on * { cursor: none !important; }';
+        document.head.appendChild(hideStyle);
+
+        const m = { x: -100, y: -100 };
+        const d = { x: -100, y: -100 };
+        const r = { x: -100, y: -100 };
+        let raf = null, live = false, off = false;
+
+        const show = (on) => {
+          const want = off ? false : on;
+          if (want === live) return;
+          live = want;
+          root.classList.toggle('hub-cursor-on', want);
+        };
+
+        const setState = (el) => {
+          const hit = el && el.closest ? el.closest('[data-cursor], a, button') : null;
+          const txt = hit ? (hit.getAttribute('data-cursor') || (hit.closest('[data-cursor]') ? hit.closest('[data-cursor]').getAttribute('data-cursor') : '') || '') : '';
+          dot.classList.toggle('is-over', !!hit);
+          ring.classList.toggle('is-over', !!hit);
+          ring.classList.toggle('is-active', !!hit);
+          ring.classList.toggle('has-label', !!txt);
+          label.textContent = txt;
+        };
+
+        const reset = () => { setState(null); show(false); };
+
+        const inGutter = (x, y) => {
+          const cw = root.clientWidth;
+          return (window.innerWidth > cw && x >= cw - 4) || x >= window.innerWidth - 15 || y <= 1 || y >= window.innerHeight - 1;
+        };
+
+        const tick = () => {
+          d.x += (m.x - d.x) * 0.85;
+          d.y += (m.y - d.y) * 0.85;
+          r.x += (m.x - r.x) * 0.15;
+          r.y += (m.y - r.y) * 0.15;
+          dot.style.transform = `translate(${d.x.toFixed(1)}px, ${d.y.toFixed(1)}px) translate(-50%,-50%)`;
+          ring.style.transform = `translate(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px) translate(-50%,-50%)`;
+          const settled = Math.abs(m.x - r.x) < 0.15 && Math.abs(m.y - r.y) < 0.15;
+          raf = settled ? null : requestAnimationFrame(tick);
+        };
+
+        window.addEventListener('mousemove', (e) => {
+          if (off) return;
+          if (inGutter(e.clientX, e.clientY)) { reset(); return; }
+          m.x = e.clientX; m.y = e.clientY;
+          show(true);
+          if (!raf) raf = requestAnimationFrame(tick);
+        }, { passive: true });
+
+        document.addEventListener('mouseover', (e) => {
+          if (off || inGutter(e.clientX, e.clientY)) { reset(); return; }
+          setState(e.target);
+          show(true);
+        });
+        document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) reset(); });
+        document.addEventListener('mouseleave', reset);
+        document.addEventListener('pointerleave', reset);
+        window.addEventListener('blur', reset);
+        window.addEventListener('touchstart', () => { off = true; reset(); hideStyle.remove(); }, { once: true, passive: true });
+      })();
       const GOAL_MAP = {
         'fix-next': ['rescue-lab', 'pulseboard'],
         'redesign': ['directions-kit', 'crestline'],

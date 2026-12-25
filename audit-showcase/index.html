@@ -527,8 +527,8 @@
           <span style="font-size:13px;color:var(--muted);">Click any numbered marker or log line</span>
         </div>
         <div class="toggle-pill" role="group" aria-label="Toggle Before or After">
-          <button type="button" id="btn-mode-before" class="is-before" aria-pressed="true">Before (Perf 75 · LCP 16.1s)</button>
-          <button type="button" id="btn-mode-after" class="is-after" aria-pressed="false">After (Perf 99 · LCP 2.0s)</button>
+          <button type="button" id="btn-mode-before" class="is-before" aria-pressed="true">Before (Perf 73 &middot; LCP 16.1s)</button>
+          <button type="button" id="btn-mode-after" class="is-after" aria-pressed="false">After (Perf 99 &middot; LCP 1.8s)</button>
         </div>
       </div>
 
@@ -536,16 +536,16 @@
         <div class="screen-pane">
           <div class="screen-head">
             <span class="mono" id="screen-url">/rescue-lab/before/</span>
-            <span class="mono" id="screen-badge" style="color:var(--bad);font-weight:700;">FAIL · 5 faults caught</span>
+            <span class="mono" id="screen-badge" style="color:var(--bad);font-weight:700;">FAIL &middot; 5 faults caught</span>
           </div>
           <div class="screen-scroll" id="screen-scroll">
             <div class="screen-canvas" id="screen-canvas">
               <img id="screen-img" src="images/rescue-before-desktop.webp" alt="Rescue Lab Next.js 15 booking app before fixes with five numbered fault markers" width="1040" height="1878" />
-              <button type="button" class="fault-pin is-active" data-pin="0" style="left:50%;top:8.8%;" aria-label="Inspect Fault 01: Hydration mismatch">01</button>
-              <button type="button" class="fault-pin" data-pin="1" style="left:68%;top:40%;" aria-label="Inspect Fault 02: Heavy client chart">02</button>
-              <button type="button" class="fault-pin" data-pin="2" style="left:52%;top:24%;" aria-label="Inspect Fault 03: Oversized 2.6 MB PNG">03</button>
-              <button type="button" class="fault-pin" data-pin="3" style="left:68%;top:48.5%;" aria-label="Inspect Fault 04: Filter lost on Back">04</button>
-              <button type="button" class="fault-pin" data-pin="4" style="left:68%;top:81.5%;" aria-label="Inspect Fault 05: Silent 404 form lie">05</button>
+              <button type="button" class="fault-pin is-active" data-pin="0" style="left:41%;top:8.8%;" aria-label="Inspect Fault 01: Hydration mismatch">01</button>
+              <button type="button" class="fault-pin" data-pin="1" style="left:50%;top:40.8%;" aria-label="Inspect Fault 02: Heavy client chart">02</button>
+              <button type="button" class="fault-pin" data-pin="2" style="left:50%;top:24.6%;" aria-label="Inspect Fault 03: Oversized 2.6 MB PNG">03</button>
+              <button type="button" class="fault-pin" data-pin="3" style="left:37.2%;top:48.4%;" aria-label="Inspect Fault 04: Filter lost on Back">04</button>
+              <button type="button" class="fault-pin" data-pin="4" style="left:50%;top:95.7%;" aria-label="Inspect Fault 05: Silent 404 form lie">05</button>
             </div>
           </div>
           <div class="pin-callout" id="pin-callout" aria-live="polite"></div>
@@ -661,6 +661,8 @@
       const FINDINGS = [
         {
           num: '01',
+          posBefore: { left: '41%', top: '8.8%' },
+          posAfter:  { left: '41%', top: '8.2%' },
           title: 'React hydration mismatch on next-slot date',
           beforeLog: 'CONSOLE ERROR · Text content did not match server HTML (UTC vs local timezone)',
           afterLog: 'PASS · Deterministic clinic timezone label ("11:30 AM EST"), 0 console errors',
@@ -669,6 +671,8 @@
         },
         {
           num: '02',
+          posBefore: { left: '50%', top: '40.8%' },
+          posAfter:  { left: '50%', top: '40.6%' },
           title: 'Heavy client chart blocking mobile taps',
           beforeLog: 'BLOCKING JS · 420 client-computed chart nodes inside route-level "use client" page (76ms TBT)',
           afterLog: 'PASS · Server-rendered 7-bar static SVG chart (28ms TBT, 0 KB chart library)',
@@ -677,14 +681,18 @@
         },
         {
           num: '03',
+          posBefore: { left: '50%', top: '24.6%' },
+          posAfter:  { left: '50%', top: '23.1%' },
           title: '2.6 MB PNG hero without dimensions',
-          beforeLog: 'ASSET FAIL · studio-booking-before.png = 2,604 KB · Mobile LCP 16.1s · Perf 75/100',
-          afterLog: 'PASS · studio-booking-after.webp = 40.7 KB with explicit 960x640 size · LCP 2.0s · Perf 99/100',
+          beforeLog: 'ASSET FAIL · studio-booking-before.png = 2,604 KB · Mobile LCP 16.1s · Perf 73/100',
+          afterLog: 'PASS · studio-booking-after.webp = 40.7 KB with explicit 960x640 size · LCP 1.8s · Perf 99/100',
           beforeNote: 'Fault 03: Uncompressed 2.6 MB PNG arrived last on mobile throttled networks (16.1s LCP).',
-          afterNote: 'Fix 03: 40.7 KB WebP with width/height attributes cut mobile LCP 8x (16.1s -> 2.0s) and lifted Perf to 99.'
+          afterNote: 'Fix 03: 40.7 KB WebP with width/height attributes cut mobile LCP ~9x (16.1s -> 1.8s) and lifted Perf to 99.'
         },
         {
           num: '04',
+          posBefore: { left: '37.2%', top: '48.4%' },
+          posAfter:  { left: '37.2%', top: '50.0%' },
           title: 'Category filter resets on browser Back',
           beforeLog: 'STATE FAIL · Selected filter ("Facial") vanished after opening a service and pressing Back',
           afterLog: 'PASS · URL query sync (?cat=facial) survives Back, Forward, and full page reload',
@@ -693,6 +701,8 @@
         },
         {
           num: '05',
+          posBefore: { left: '50%', top: '95.7%' },
+          posAfter:  { left: '50%', top: '96.0%' },
           title: 'Form claims "Sent!" when POST fails (404)',
           beforeLog: 'LEAD LOSS · POST /api/book-broken returned HTTP 404, UI still flashed green "Booking Sent!"',
           afterLog: 'PASS · Explicit status check preserves typed details and offers one-tap Retry on failure',
@@ -728,8 +738,8 @@
         logExit.textContent = isAfter ? 'EXIT 0' : 'EXIT 1';
         logExit.style.color = isAfter ? '#86EFAC' : '#FCA5A5';
         logSummary.textContent = isAfter
-          ? '0 console errors · 40.7 KB hero WebP · LCP 2.0s · Perf 99'
-          : '2 console errors · 2.6 MB hero PNG · LCP 16.1s · Perf 75';
+          ? '0 console errors · 40.7 KB hero WebP · LCP 1.8s · Perf 99'
+          : '2 console errors · 2.6 MB hero PNG · LCP 16.1s · Perf 73';
         logSummary.style.color = isAfter ? '#86EFAC' : '#FCA5A5';
 
         document.querySelectorAll('.fault-pin').forEach((pin) => {
@@ -738,6 +748,8 @@
           pin.classList.toggle('is-fixed', isAfter);
           const f = FINDINGS[i];
           if (f) {
+            const pos = isAfter ? f.posAfter : f.posBefore;
+            if (pos) { pin.style.left = pos.left; pin.style.top = pos.top; }
             pin.setAttribute('aria-label', (isAfter ? 'Inspect Fix ' : 'Inspect Fault ') + f.num + ': ' + f.title);
           }
         });

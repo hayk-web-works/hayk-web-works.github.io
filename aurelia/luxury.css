@@ -4286,9 +4286,10 @@ section.hero.hero--editorial {
   white-space: nowrap;
 }
 @media (max-width: 900px) {
-  section.hero.hero--editorial { padding-top: 112px !important; padding-bottom: 38px !important; }
+  .hero-atelier-geo { display: none !important; }
+  section.hero.hero--editorial { padding-top: 138px !important; padding-bottom: 42px !important; }
   .hero-split { grid-template-columns: 1fr; gap: 24px; }
-  .hero-editorial-h1 { font-size: clamp(2.1rem, 9.5vw, 2.85rem) !important; margin-bottom: 14px !important; }
+  .hero-editorial-h1 { font-size: clamp(2.1rem, 9.2vw, 2.85rem) !important; margin-bottom: 14px !important; }
   .hero-quote-rail { margin-bottom: 20px !important; }
   .hero-split__copy .hero__actions { flex-direction: column; align-items: stretch; }
   .hero-split__copy .hero__actions a { width: 100%; text-align: center; justify-content: center; white-space: nowrap; font-size: 11px; letter-spacing: 0.12em; padding-left: 16px; padding-right: 16px; }
