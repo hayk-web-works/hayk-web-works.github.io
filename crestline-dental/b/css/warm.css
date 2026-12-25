@@ -625,21 +625,25 @@ html.hs-modal-open .crestline-ref-pill {
 }
 
 
-/* === CRESTLINE FINAL POLISH: CLICKABLE ALL-DESIGNS BAR, HERO CLEARANCE, LABELED CURSOR === */
+/* === CRESTLINE B FINAL POLISH: STICKY ZERO-GAP HEADER, HERO CLEARANCE, LABELED CURSOR === */
 .crestline-top-note {
   position: relative !important;
-  z-index: 90 !important;
+  z-index: 65 !important;
   min-height: 32px;
 }
-.nav, header.nav {
-  top: 32px !important;
-  transition: top 0.22s ease, transform 0.3s ease, background 0.2s ease !important;
-}
-.nav.is-scrolled, .nav.scrolled, header.nav.is-scrolled, header.nav.scrolled {
+header.header {
+  position: sticky !important;
   top: 0 !important;
+  z-index: 60 !important;
+  transition: transform 0.32s ease, background 0.2s ease, border-color 0.2s ease !important;
+}
+header.header.is-hidden {
+  top: 0 !important;
+  transform: translateY(-110%) !important;
 }
 section.hero {
-  padding-top: clamp(136px, 16vh, 176px) !important;
+  padding-top: clamp(2.2rem, 4.5vh, 3.6rem) !important;
+  padding-bottom: clamp(2.2rem, 4.5vh, 3.6rem) !important;
 }
 .crestline-hours-pill {
   display: inline-flex;
@@ -648,7 +652,7 @@ section.hero {
   max-width: 100%;
   justify-self: start !important;
   align-self: flex-start !important;
-  margin-top: 16px;
+  margin-top: 12px;
   padding: 7px 14px;
   border-radius: 999px;
   background: rgba(255,255,255,0.9);

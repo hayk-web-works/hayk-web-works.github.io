@@ -15,7 +15,7 @@
   <noscript><link rel="stylesheet" href="/assets/fonts/cormorant-garamond.css" />
   <link rel="stylesheet" href="/assets/fonts/inter.css" />
   </noscript>
-  <link rel="stylesheet" href="luxury.css?v=13" />
+  <link rel="stylesheet" href="luxury.css?v=14" />
   <!-- CRITICAL: mobile overrides for the new services grid -->
   <style>
     @media (max-width: 900px) {
@@ -92,37 +92,85 @@
   <main id="main-content">
 
     <!-- ═══════════════════════════════════════
-         HERO (Editorial Porcelain Split — Clean Luxury)
+         HERO (Haute Couture Architectural Porcelain Split)
     ════════════════════════════════════════ -->
     <section class="hero hero--editorial" aria-labelledby="hero-headline">
-      <div class="container">
+      <div class="hero-atelier-geo" aria-hidden="true">
+        <svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="72" y1="0" x2="72" y2="760" stroke="#7A5C12" stroke-opacity="0.14" stroke-width="1"/>
+          <line x1="1368" y1="0" x2="1368" y2="760" stroke="#7A5C12" stroke-opacity="0.14" stroke-width="1"/>
+          <line x1="0" y1="96" x2="1440" y2="96" stroke="#1A1514" stroke-opacity="0.06" stroke-width="1"/>
+          <line x1="0" y1="686" x2="1440" y2="686" stroke="#1A1514" stroke-opacity="0.06" stroke-width="1"/>
+          <circle cx="1060" cy="380" r="320" stroke="#7A5C12" stroke-opacity="0.18" stroke-width="1"/>
+          <circle cx="1060" cy="380" r="230" stroke="#7A5C12" stroke-opacity="0.12" stroke-width="1" stroke-dasharray="4 7"/>
+          <circle cx="1060" cy="380" r="142" stroke="#1A1514" stroke-opacity="0.08" stroke-width="1"/>
+          <path d="M740 380 H1380 M1060 60 V700" stroke="#7A5C12" stroke-opacity="0.12" stroke-width="1"/>
+          <path d="M792 492 Q1060 608 1328 492" stroke="#9A7524" stroke-opacity="0.34" stroke-width="1.2"/>
+          <path d="M72 380 H128 M1312 380 H1368" stroke="#7A5C12" stroke-opacity="0.32" stroke-width="1"/>
+          <circle cx="72" cy="96" r="2.5" fill="#7A5C12" fill-opacity="0.45"/>
+          <circle cx="1368" cy="96" r="2.5" fill="#7A5C12" fill-opacity="0.45"/>
+          <circle cx="72" cy="686" r="2.5" fill="#7A5C12" fill-opacity="0.45"/>
+          <circle cx="1368" cy="686" r="2.5" fill="#7A5C12" fill-opacity="0.45"/>
+        </svg>
+      </div>
+
+      <div class="container" style="position:relative;z-index:2;">
         <div class="hero-split">
           <div class="hero-split__copy">
-            <p class="hero__tagline">Beverly Hills, California</p>
+            <p class="hero__tagline">Beverly Hills, California &middot; Private Atelier</p>
 
-            <h1 id="hero-headline" class="display-xl" style="margin-bottom:var(--space-4);">
-              We Do Not Just Treat Teeth. We Curate Confidence.
+            <h1 id="hero-headline" class="display-xl hero-editorial-h1">
+              We Do Not Just Treat Teeth.<br/>We Curate <em class="hero-accent">Confidence.</em>
             </h1>
 
-            <p class="hero__hook">
+            <p class="hero__hook hero-quote-rail">
               "The Architecture of a Flawless Smile."
             </p>
 
             <div class="hero__actions">
-              <a href="booking.html" class="btn-primary btn-magnetic" data-cursor="Book"><span class="btn-magnetic__text">Begin Your Atelier Journey</span></a>
+              <a href="booking.html" class="btn-primary btn-magnetic" data-cursor="Book"><span class="btn-magnetic__text">Begin Your Atelier Journey &rarr;</span></a>
               <a href="treatments.html" class="btn-outline-lux btn-magnetic" data-cursor="Explore"><span class="btn-magnetic__text">View Treatments</span></a>
+            </div>
+
+            <div class="hero-dossier" aria-label="Atelier craft specifications">
+              <div class="hero-dossier__item">
+                <span class="hero-dossier__val">0.3mm</span>
+                <span class="hero-dossier__lbl">Hand-Layered Porcelain</span>
+              </div>
+              <div class="hero-dossier__item">
+                <span class="hero-dossier__val">960&deg;C</span>
+                <span class="hero-dossier__lbl">In-House Ceramics Kiln</span>
+              </div>
+              <div class="hero-dossier__item">
+                <span class="hero-dossier__val">1 : 1</span>
+                <span class="hero-dossier__lbl">Private Suite Only</span>
+              </div>
             </div>
           </div>
 
-          <figure class="hero-split__media">
-            <img
-              src="images/atelier-treatment-suite.webp"
-              alt="Sunlit limestone cosmetic dentistry suite with minimalist alabaster chair and sheer linen drapes"
-              width="1200"
-              height="900"
-              loading="eager"
-              fetchpriority="high"
-            />
+          <figure class="hero-plate">
+            <span class="hero-plate__corner hero-plate__corner--tl" aria-hidden="true"></span>
+            <span class="hero-plate__corner hero-plate__corner--tr" aria-hidden="true"></span>
+            <span class="hero-plate__corner hero-plate__corner--bl" aria-hidden="true"></span>
+            <span class="hero-plate__corner hero-plate__corner--br" aria-hidden="true"></span>
+            <div class="hero-plate__meta">
+              <span>ATELIER SUITE 01</span>
+              <span>GOLDEN RATIO DSD</span>
+            </div>
+            <div class="hero-plate__img-wrap">
+              <img
+                src="images/atelier-treatment-suite.webp"
+                alt="Sunlit limestone cosmetic dentistry suite with minimalist alabaster chair and sheer linen drapes"
+                width="1200"
+                height="900"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="hero-plate__foot">
+              <span>Feldspathic Ceramics &middot; Natural B1 Translucency</span>
+              <span class="hero-plate__index">BH &middot; CA</span>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -616,7 +664,7 @@
   <div style="max-width:1280px;margin:18px auto 0;padding:14px 24px 0;border-top:1px solid rgba(197,160,89,0.2);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px;opacity:0.85;"><span>Reference concept &mdash; fictional brand and sample data.</span><a href="https://www.upwork.com/freelancers/~01f2f11ad0ebcc34f5" target="_blank" rel="noopener noreferrer" data-upwork-profile-link="true" style="color:#d5b473;text-decoration:none;font-weight:600;">View Upwork Profile &rarr;</a></div>
   </footer>
 
-  <script src="engine.js?v=11"></script>
+  <script src="engine.js?v=12"></script>
 
   <!-- FULLSCREEN LUXURY MOBILE MENU -->
   <div class="menu" id="mobile-menu" data-open="false" aria-hidden="true" inert>

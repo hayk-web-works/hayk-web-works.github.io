@@ -116,3 +116,5 @@ Every public raster image across `01_PORTFOLIO_PUBLIC` is verified EXIF-free, vi
 | `nodeframe/proof/cover.png` | Curated Unsplash / Licensed Royalty-Free Stock Photography (EXIF stripped, commercial use permitted) |
 | `rescue-lab/images/studio-booking-after.webp` | Self-captured portfolio screenshot / demo render (EXIF stripped) |
 | `rescue-lab/images/studio-booking-before.png` | Self-captured portfolio screenshot / demo render (EXIF stripped) |
+| `crestline-dental/images/split-design-a.webp` | Studio-rendered live build screenshot (Hayk S. Web Studio, Dec 25, 2026) | Rendered screenshot of our own Crestline Dental Design A homepage (Editorial Stone) | 0 EXIF |
+| `crestline-dental/images/split-design-b.webp` | Studio-rendered live build screenshot (Hayk S. Web Studio, Dec 25, 2026) | Rendered screenshot of our own Crestline Dental Design B homepage (Warm Neighborhood) | 0 EXIF |

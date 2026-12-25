@@ -1433,12 +1433,65 @@ function initMobileMenu() {
    Runs all modules. Called on DOMContentLoaded and after
    every SPA navigation to re-wire the new DOM content.
    ═══════════════════════════════════════════════════════════ */
+function initBeforeAfterSliders() {
+  const cards = document.querySelectorAll('.ba-card');
+  if (!cards.length) return;
+
+  function setBaPos(card, pct) {
+    const v = Math.max(0, Math.min(100, Math.round(pct)));
+    const after = card.querySelector('.ba-after');
+    const div = card.querySelector('.ba-divider');
+    const range = card.querySelector('.js-ba-range');
+    if (after) after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+    if (div) div.style.left = v + '%';
+    if (range && Number(range.value) !== v) range.value = String(v);
+  }
+
+  cards.forEach((card) => {
+    if (card._baBound) return;
+    card._baBound = true;
+
+    const range = card.querySelector('.js-ba-range');
+    const stage = card.querySelector('.ba-stage');
+    if (range) {
+      range.min = '0';
+      range.max = '100';
+      range.addEventListener('input', () => setBaPos(card, Number(range.value)));
+      range.addEventListener('change', () => setBaPos(card, Number(range.value)));
+    }
+    if (!stage) return;
+
+    stage.style.cursor = 'ew-resize';
+    stage.style.touchAction = 'none';
+    let dragging = false;
+
+    const updateFromClientX = (clientX) => {
+      const rect = stage.getBoundingClientRect();
+      if (!rect.width) return;
+      setBaPos(card, ((clientX - rect.left) / rect.width) * 100);
+    };
+
+    stage.addEventListener('pointerdown', (ev) => {
+      dragging = true;
+      try { stage.setPointerCapture(ev.pointerId); } catch (_) {}
+      updateFromClientX(ev.clientX);
+    });
+    stage.addEventListener('pointermove', (ev) => {
+      if (dragging) updateFromClientX(ev.clientX);
+    });
+    const stop = () => { dragging = false; };
+    stage.addEventListener('pointerup', stop);
+    stage.addEventListener('pointercancel', stop);
+  });
+}
+
 function initPageModules() {
   initNoise();
   initNav();
   initScrollReveals();
   initMarquee();
   initCalculator();
+  initBeforeAfterSliders();
   initLuxurySelects();
   initBookingForm();
   initModal();
