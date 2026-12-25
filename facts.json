@@ -64,28 +64,28 @@
       "date": "Dec 25, 2026"
     },
     "crestline_hub": {
-      "perf": 100,
+      "perf": 99,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 1589,
-      "cls": 0.03,
-      "date": "Dec 25, 2026"
+      "lcp_ms": 1186,
+      "cls": 0,
+      "date": "Dec 26, 2026"
     },
     "crestline_a": {
-      "perf": 91,
+      "perf": 95,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2134,
+      "lcp_ms": 1199,
       "cls": 0,
-      "date": "Dec 25, 2026"
+      "date": "Dec 26, 2026"
     },
     "crestline_b": {
-      "perf": 85,
+      "perf": 94,
       "a11y": 100,
       "bp": 100,
-      "lcp_ms": 2871,
+      "lcp_ms": 1157,
       "cls": 0,
-      "date": "Dec 25, 2026"
+      "date": "Dec 26, 2026"
     },
     "aura_medspa": {
       "perf": 99,
